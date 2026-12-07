@@ -36,6 +36,88 @@
       --note-font-size: 26px;
       --note-line-height: 1.6;
       --note-letter-spacing: 0.08em;
+
+      /* 操作介面語意變數（夜間模式） */
+      --ui-backdrop: rgba(0, 0, 0, 0.75);
+      --ui-panel: rgba(23, 23, 23, 0.95);
+      --ui-nav: rgba(10, 10, 10, 0.4);
+      --ui-surface: rgba(10, 10, 10, 0.42);
+      --ui-surface-alt: rgba(38, 38, 38, 0.4);
+      --ui-platter: rgba(10, 10, 10, 0.75);
+      --ui-card: rgba(23, 23, 23, 0.76);
+      --ui-card-hover: rgba(38, 38, 38, 0.8);
+      --ui-input: #0a0a0a;
+      --ui-btn: #262626;
+      --ui-btn-hover: #404040;
+      --ui-border: #262626;
+      --ui-border-strong: rgba(64, 64, 64, 0.85);
+      --ui-text: #f5f5f5;
+      --ui-text-secondary: #d4d4d4;
+      --ui-muted: #a3a3a3;
+      --ui-subtle: #737373;
+      --ui-accent: #fcd34d;
+      --ui-accent-border: #fbbf24;
+      --ui-accent-soft: rgba(245, 158, 11, 0.16);
+      --ui-chip-bg: rgba(23, 23, 23, 0.9);
+      --ui-chip-border: rgba(245, 158, 11, 0.35);
+      --ui-chip-hover-bg: rgba(23, 23, 23, 0.95);
+      --ui-chip-hover-border: rgba(251, 191, 36, 0.8);
+      --ui-chip-rm-bg: #262626;
+      --ui-chip-rm-text: #a3a3a3;
+      --ui-chip-rm-hover-bg: rgba(127, 29, 29, 0.7);
+      --ui-chip-rm-hover-text: #fecaca;
+      --ui-range-accent: #d4b475;
+      --ui-scroll-thumb: rgba(255, 255, 255, 0.18);
+      --ui-scroll-thumb-hover: rgba(255, 255, 255, 0.3);
+      --ui-danger-bg: rgba(69, 10, 10, 0.4);
+      --ui-danger-border: rgba(239, 68, 68, 0.5);
+      --ui-danger-text: #fca5a5;
+      --ui-warn-bg: rgba(69, 26, 3, 0.4);
+      --ui-warn-border: rgba(245, 158, 11, 0.5);
+      --ui-warn-text: #fcd34d;
+      --ui-ring-surface: #171717;
+    }
+
+    /* 操作介面語意變數（日間模式，獨立於投影配色與 Firestore） */
+    body.ui-light {
+      --ui-backdrop: rgba(15, 23, 42, 0.35);
+      --ui-panel: rgba(250, 248, 244, 0.97);
+      --ui-nav: #f3efe6;
+      --ui-surface: #f5f1e8;
+      --ui-surface-alt: #f5f1e8;
+      --ui-platter: #f3efe6;
+      --ui-card: #ffffff;
+      --ui-card-hover: #fdf9f0;
+      --ui-input: #ffffff;
+      --ui-btn: #e9e3d7;
+      --ui-btn-hover: #ddd5c5;
+      --ui-border: #dfd9cd;
+      --ui-border-strong: #cbc3b5;
+      --ui-text: #1c1917;
+      --ui-text-secondary: #292524;
+      --ui-muted: #57534e;
+      --ui-subtle: #78716c;
+      --ui-accent: #92400e;
+      --ui-accent-border: #b45309;
+      --ui-accent-soft: #fef3c7;
+      --ui-chip-bg: #ffffff;
+      --ui-chip-border: rgba(180, 83, 9, 0.45);
+      --ui-chip-hover-bg: #fffbeb;
+      --ui-chip-hover-border: #b45309;
+      --ui-chip-rm-bg: #ece6da;
+      --ui-chip-rm-text: #44403c;
+      --ui-chip-rm-hover-bg: #fee2e2;
+      --ui-chip-rm-hover-text: #b91c1c;
+      --ui-range-accent: #b45309;
+      --ui-scroll-thumb: rgba(28, 25, 23, 0.22);
+      --ui-scroll-thumb-hover: rgba(28, 25, 23, 0.38);
+      --ui-danger-bg: #fef2f2;
+      --ui-danger-border: #fca5a5;
+      --ui-danger-text: #b91c1c;
+      --ui-warn-bg: #fffbeb;
+      --ui-warn-border: #f59e0b;
+      --ui-warn-text: #92400e;
+      --ui-ring-surface: #faf8f4;
     }
 
     html, body {
@@ -174,16 +256,78 @@
       background: transparent;
     }
     .menu-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.18);
+      background: var(--ui-scroll-thumb);
       border-radius: 9999px;
     }
     .menu-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.3);
+      background: var(--ui-scroll-thumb-hover);
     }
 
     /* 自訂滑桿配色 */
     input[type="range"] {
-      accent-color: #d4b475;
+      accent-color: var(--ui-range-accent);
+    }
+
+    /* 語意介面元件樣式（自動跟隨日／夜間變數切換） */
+    .ui-backdrop { background-color: var(--ui-backdrop); }
+    .ui-panel { background-color: var(--ui-panel); border-color: var(--ui-border-strong); color: var(--ui-text); }
+    .ui-nav { background-color: var(--ui-nav); border-color: var(--ui-border); }
+    .ui-surface { background-color: var(--ui-surface); border-color: var(--ui-border); }
+    .ui-surface-alt { background-color: var(--ui-surface-alt); border-color: var(--ui-border); }
+    .ui-card { background-color: var(--ui-card); border-color: var(--ui-border-strong); }
+    .ui-border { border-color: var(--ui-border); }
+    .ui-border-strong { border-color: var(--ui-border-strong); }
+    .ui-text { color: var(--ui-text); }
+    .ui-text-secondary { color: var(--ui-text-secondary); }
+    .ui-muted { color: var(--ui-muted); }
+    .ui-accent { color: var(--ui-accent); }
+    .ui-badge-accent { background-color: var(--ui-accent-soft); color: var(--ui-accent); }
+
+    .ui-input {
+      background-color: var(--ui-input);
+      border-color: var(--ui-border-strong);
+      color: var(--ui-text);
+    }
+    .ui-input::placeholder { color: var(--ui-subtle); }
+    .ui-input:focus { border-color: var(--ui-accent-border); }
+
+    .ui-btn { background-color: var(--ui-btn); color: var(--ui-text); }
+    .ui-btn:hover { background-color: var(--ui-btn-hover); }
+    .ui-btn-danger-hover:hover { background-color: var(--ui-danger-bg); color: var(--ui-danger-text); }
+
+    /* 分頁標籤（以 aria-selected 驅動啟用外觀） */
+    .ui-tab {
+      border-bottom: 2px solid transparent;
+      color: var(--ui-muted);
+    }
+    .ui-tab:hover { color: var(--ui-text); }
+    .ui-tab[aria-selected="true"] {
+      border-bottom-color: var(--ui-accent-border);
+      color: var(--ui-accent);
+    }
+
+    .ui-alert-warn {
+      background-color: var(--ui-warn-bg);
+      border-color: var(--ui-warn-border);
+      color: var(--ui-warn-text);
+    }
+    .ui-alert-error {
+      background-color: var(--ui-danger-bg);
+      border-color: var(--ui-danger-border);
+      color: var(--ui-danger-text);
+    }
+
+    .source-doc-card {
+      background-color: var(--ui-card);
+      border-color: var(--ui-border);
+    }
+    .source-doc-card:hover {
+      background-color: var(--ui-card-hover);
+      border-color: var(--ui-accent-border);
+    }
+    .source-doc-card.is-active {
+      background-color: var(--ui-accent-soft);
+      border-color: var(--ui-accent-border);
     }
 
     /* 組合引用：拖放視覺回饋 */
@@ -214,6 +358,8 @@
       gap: 0.5rem;
       direction: rtl;
       align-content: start;
+      background-color: var(--ui-platter);
+      border-color: var(--ui-border-strong);
     }
     #combo-platter .combo-chip,
     #combo-platter .combo-empty {
@@ -222,6 +368,24 @@
     #combo-platter .combo-empty {
       grid-column: 1 / -1;
       grid-row: 1 / span 4;
+    }
+    #combo-platter .combo-chip {
+      background-color: var(--ui-chip-bg);
+      border-color: var(--ui-chip-border);
+      color: var(--ui-text);
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
+    }
+    #combo-platter .combo-chip:hover {
+      background-color: var(--ui-chip-hover-bg);
+      border-color: var(--ui-chip-hover-border);
+    }
+    #combo-platter .combo-chip [data-action="remove-combo"] {
+      background-color: var(--ui-chip-rm-bg);
+      color: var(--ui-chip-rm-text);
+    }
+    #combo-platter .combo-chip [data-action="remove-combo"]:hover {
+      background-color: var(--ui-chip-rm-hover-bg);
+      color: var(--ui-chip-rm-hover-text);
     }
 
     /* 雲端謄本：長按動作鈕（3 秒刪除／5 秒存成正本）與進度條動畫 */
@@ -247,10 +411,19 @@
     .btn-delete-hold {
       --hold-duration: 3s;
       --hold-fill: rgba(220, 38, 38, 0.85);
+      background-color: var(--ui-danger-bg);
+      border-color: var(--ui-danger-border);
+      color: var(--ui-danger-text);
     }
     .btn-promote-hold {
       --hold-duration: 5s;
       --hold-fill: rgba(217, 119, 6, 0.88);
+      background-color: var(--ui-warn-bg);
+      border-color: var(--ui-warn-border);
+      color: var(--ui-warn-text);
+    }
+    .btn-hold-action.is-holding {
+      color: #ffffff !important;
     }
 
     /* 字體與配色：右側即時圖例預覽框（真實套用目前直排樣式與配色變數） */
@@ -265,6 +438,7 @@
       justify-content: center;
       justify-content: safe center;
       align-items: stretch;
+      cursor: pointer;
       background-color: var(--bg-color);
       color: var(--text-color);
       font-family: var(--font-family);
@@ -272,7 +446,17 @@
       font-size: var(--font-size);
       line-height: var(--line-height);
       letter-spacing: var(--letter-spacing);
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    #appearance-preview-box.preview-bg-active {
+      border-color: rgba(251, 191, 36, 0.9) !important;
+      box-shadow: inset 0 0 0 2px rgba(251, 191, 36, 0.75);
+    }
+
+    .style-prop-disabled {
+      opacity: 0.38;
+      pointer-events: none;
     }
 
     #appearance-preview-box .preview-line {
@@ -439,216 +623,8 @@
       opacity: 1;
     }
 
-    /* ==========================================
-       控制台與浮動工具：日間模式（獨立於投影配色與 Firestore）
-       ========================================== */
-    body.ui-light #menu-overlay,
-    body.ui-light #confirm-modal {
-      background-color: rgba(15, 23, 42, 0.35);
-    }
-
-    body.ui-light #menu-panel,
-    body.ui-light #confirm-modal > div,
-    body.ui-light #editor-more-drawer,
-    body.ui-light #editor-floating-capsule > div:last-child {
-      background-color: rgba(250, 248, 244, 0.97);
-      border-color: #d6cfc3;
-      color: #1c1917;
-    }
-
-    body.ui-light #menu-panel nav {
-      background-color: #f3efe6;
-      border-color: #dfd9cd;
-    }
-
-    /* 日間模式：區塊底色層次與表單輸入框 */
-    body.ui-light #menu-panel .bg-neutral-950\/40,
-    body.ui-light #menu-panel .bg-neutral-950\/50,
-    body.ui-light #menu-panel .bg-neutral-800\/40 {
-      background-color: #f5f1e8;
-    }
-
-    body.ui-light #menu-panel .bg-neutral-950,
-    body.ui-light #menu-panel .bg-neutral-950\/75,
-    body.ui-light #menu-panel .bg-neutral-900\/70,
-    body.ui-light #menu-panel .bg-neutral-900\/75,
-    body.ui-light #menu-panel .bg-neutral-900\/80,
-    body.ui-light #menu-panel .bg-neutral-900\/90,
-    body.ui-light #menu-panel .bg-neutral-900\/95,
-    body.ui-light #confirm-modal .bg-neutral-950 {
-      background-color: #ffffff;
-    }
-
-    /* 日間模式：次要按鈕與膠囊按鈕底色 */
-    body.ui-light #menu-panel .bg-neutral-800,
-    body.ui-light #confirm-modal .bg-neutral-800,
-    body.ui-light #editor-floating-capsule .bg-neutral-800 {
-      background-color: #e9e3d7;
-      color: #1c1917;
-    }
-
-    body.ui-light #menu-panel .bg-neutral-800:hover,
-    body.ui-light #confirm-modal .bg-neutral-800:hover,
-    body.ui-light #editor-floating-capsule .bg-neutral-800:hover {
-      background-color: #ddd5c5;
-    }
-
-    /* 日間模式：邊框色調柔和清晰化 */
-    body.ui-light #menu-panel .border-neutral-800,
-    body.ui-light #menu-panel .border-neutral-800\/80,
-    body.ui-light #editor-more-drawer .border-neutral-800 {
-      border-color: #dfd9cd;
-    }
-
-    body.ui-light #menu-panel .border-neutral-700,
-    body.ui-light #menu-panel .border-neutral-700\/70,
-    body.ui-light #menu-panel .border-neutral-700\/80,
-    body.ui-light #menu-panel .border-neutral-700\/90,
-    body.ui-light #confirm-modal .border-neutral-700,
-    body.ui-light #confirm-modal .border-neutral-700\/80 {
-      border-color: #cbc3b5;
-    }
-
-    /* 日間模式：加深主要、次要與強調文字，確保淺底高對比易讀 */
-    body.ui-light #menu-panel .text-neutral-100,
-    body.ui-light #menu-panel .text-neutral-200,
-    body.ui-light #confirm-modal .text-neutral-100,
-    body.ui-light #confirm-modal .text-neutral-200,
-    body.ui-light #editor-floating-capsule .text-neutral-100,
-    body.ui-light #editor-floating-capsule .text-neutral-200 {
-      color: #1c1917;
-    }
-
-    body.ui-light #menu-panel .text-neutral-300,
-    body.ui-light #confirm-modal .text-neutral-300,
-    body.ui-light #editor-floating-capsule .text-neutral-300 {
-      color: #292524;
-    }
-
-    body.ui-light #menu-panel .text-neutral-400,
-    body.ui-light #menu-panel .text-neutral-500,
-    body.ui-light #menu-panel .text-neutral-600,
-    body.ui-light #editor-floating-capsule .text-neutral-400,
-    body.ui-light #editor-floating-capsule .text-neutral-500 {
-      color: #57534e;
-    }
-
-    body.ui-light #menu-panel .hover\:text-neutral-200:hover {
-      color: #1c1917;
-    }
-
-    body.ui-light #menu-panel .text-amber-300,
-    body.ui-light #menu-panel .text-amber-200,
-    body.ui-light #menu-panel .text-amber-200\/85,
-    body.ui-light #confirm-modal .text-amber-300,
-    body.ui-light #editor-floating-capsule .text-amber-300,
-    body.ui-light #editor-floating-capsule .text-amber-300\/90,
-    body.ui-light #editor-floating-capsule .text-amber-200\/90 {
-      color: #92400e;
-    }
-
-    body.ui-light #menu-panel .border-amber-400 {
-      border-color: #b45309;
-    }
-
-    body.ui-light #menu-panel #combo-tab-badge {
-      background-color: #fef3c7;
-      color: #92400e;
-    }
-
-    body.ui-light #menu-panel input::placeholder,
-    body.ui-light #confirm-modal input::placeholder {
-      color: #78716c;
-    }
-
-    body.ui-light input[type="range"] {
-      accent-color: #b45309;
-    }
-
-    /* 日間模式：文本選單卡片與當前投影高亮 */
-    body.ui-light #menu-panel .source-doc-card:hover {
-      background-color: #fdf9f0;
-      border-color: #d97706;
-    }
-
-    body.ui-light #menu-panel .source-doc-card.bg-amber-500\/15 {
-      background-color: #fef3c7;
-      border-color: #d97706;
-    }
-
-    /* 日間模式：組合區容器與組合內文本物件配色 */
-    body.ui-light #combo-platter {
-      background-color: #f3efe6;
-      border-color: #cbc3b5;
-    }
-
-    body.ui-light #combo-platter .combo-chip {
-      background-color: #ffffff;
-      border-color: rgba(180, 83, 9, 0.45);
-      color: #1c1917;
-      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
-    }
-
-    body.ui-light #combo-platter .combo-chip:hover {
-      background-color: #fffbeb;
-      border-color: #b45309;
-    }
-
-    body.ui-light #combo-platter .combo-chip [data-action="remove-combo"] {
-      background-color: #ece6da;
-      color: #44403c;
-    }
-
-    body.ui-light #combo-platter .combo-chip [data-action="remove-combo"]:hover {
-      background-color: #fee2e2;
-      color: #b91c1c;
-    }
-
-    /* 日間模式：長按刪除／存成正本按鈕與提示條 */
-    body.ui-light #menu-panel .source-doc-card .btn-delete-hold {
-      background-color: #fef2f2;
-      border-color: #fca5a5;
-      color: #b91c1c;
-    }
-
-    body.ui-light #menu-panel .btn-delete-hold.is-holding {
-      color: #ffffff;
-    }
-
-    body.ui-light #menu-panel .btn-promote-hold {
-      background-color: #fffbeb;
-      border-color: #f59e0b;
-      color: #92400e;
-    }
-    body.ui-light #menu-panel .btn-promote-hold.is-holding {
-      color: #ffffff;
-    }
-
-    body.ui-light #editor-punct-hint {
-      background-color: #fffbeb;
-      border-color: #f59e0b;
-      color: #92400e;
-    }
-
-    body.ui-light #editor-dirty-dot {
-      --tw-ring-color: #faf8f4;
-    }
-
-    body.ui-light #btn-editor-cancel:hover {
-      background-color: #fee2e2;
-      color: #b91c1c;
-    }
-
-    body.ui-light #firestore-feedback.bg-red-950\/40 {
-      background-color: #fef2f2;
-      border-color: #fca5a5;
-      color: #991b1b;
-    }
-
-    body.ui-light #firestore-feedback.bg-amber-950\/30 {
-      background-color: #fffbeb;
-      border-color: #fcd34d;
-      color: #92400e;
+    #editor-dirty-dot {
+      --tw-ring-color: var(--ui-ring-surface);
     }
 
     /* 配色方案按鈕內刪除鈕：確保在深色與淺色方案底色上皆維持清晰對比 */
@@ -668,13 +644,6 @@
     }
     .preset-card.preset-insert-bottom {
       box-shadow: 0 3px 0 0 #fbbf24;
-    }
-
-    body.ui-light .menu-scroll::-webkit-scrollbar-thumb {
-      background: rgba(28, 25, 23, 0.22);
-    }
-    body.ui-light .menu-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(28, 25, 23, 0.38);
     }
   </style>
 </head>
@@ -701,49 +670,43 @@
   <!-- 左下角自動淡化浮動膠囊與摺疊抽屜（獨立於編輯層，按住預覽時仍可持續操作） -->
   <div id="editor-floating-capsule" class="hidden fixed bottom-5 left-5 z-[45] flex flex-col items-start gap-2.5 select-none">
     <!-- 更多工具摺疊抽屜（向上展開） -->
-    <div id="editor-more-drawer" class="hidden w-72 sm:w-80 bg-neutral-900/95 backdrop-blur-md border border-neutral-700/80 rounded-2xl shadow-2xl p-3.5 text-neutral-100 space-y-3">
-      <div class="flex items-center justify-between gap-2 pb-2 border-b border-neutral-800">
-        <span id="editor-drawer-status" class="text-xs text-amber-300/90 truncate">編寫謄本</span>
-        <span class="text-[10px] text-neutral-500 shrink-0">長按 Alt 預覽</span>
+    <div id="editor-more-drawer" class="hidden w-72 sm:w-80 ui-panel backdrop-blur-md border rounded-2xl shadow-2xl p-3.5 space-y-3">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b ui-border">
+        <span id="editor-drawer-status" class="text-xs ui-accent truncate">編寫謄本</span>
+        <span class="text-[10px] ui-muted shrink-0">長按 Alt 預覽</span>
       </div>
 
       <!-- 當處於隱藏／古籍標點模式時的斷行提示 -->
-      <div id="editor-punct-hint" class="hidden text-[11px] px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-200/90 leading-relaxed">
+      <div id="editor-punct-hint" class="hidden text-[11px] px-2.5 py-1.5 rounded-lg border ui-alert-warn leading-relaxed">
         目前投影已調整標點顯示；編輯中會保留原始標點，請按住「預覽」核對實際斷行。
       </div>
 
       <!-- 低頻操作按鈕組 -->
       <div class="grid grid-cols-2 gap-1.5 text-xs">
-        <button id="btn-new-transcript" type="button" class="px-2.5 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-left transition">
-          新增空白謄本
-        </button>
-        <button id="btn-preload-current" type="button" class="px-2.5 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-amber-300 text-left transition">
-          載入目前投影
-        </button>
-        <button id="btn-export-txt" type="button" class="px-2.5 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-left transition">
+        <button id="btn-export-txt" type="button" class="ui-btn ui-text-secondary px-2.5 py-2 rounded-lg text-left transition">
           匯出 .txt
         </button>
-        <label class="px-2.5 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-left transition cursor-pointer">
+        <label class="ui-btn ui-text-secondary px-2.5 py-2 rounded-lg text-left transition cursor-pointer">
           匯入 .txt
           <input id="input-import-txt" type="file" accept=".txt,.md,text/plain" class="hidden" />
         </label>
-        <button id="btn-editor-to-menu" type="button" class="col-span-2 px-2.5 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-center transition">
+        <button id="btn-editor-to-menu" type="button" class="col-span-2 ui-btn px-2.5 py-2 rounded-lg text-center transition">
           開啟控制台
         </button>
       </div>
 
-      <div class="pt-1 border-t border-neutral-800 flex justify-end">
-        <button id="btn-editor-cancel" type="button" class="px-2.5 py-1 rounded-lg text-[11px] text-neutral-400 hover:text-red-300 hover:bg-red-950/40 transition">
+      <div class="pt-1 border-t ui-border flex justify-end">
+        <button id="btn-editor-cancel" type="button" class="ui-muted ui-btn-danger-hover px-2.5 py-1 rounded-lg text-[11px] transition">
           不套用直接返回主畫面
         </button>
       </div>
     </div>
 
     <!-- 常駐極簡膠囊列 -->
-    <div class="flex items-center gap-1.5 p-1.5 rounded-full bg-neutral-900/90 backdrop-blur-md border border-neutral-700/80 shadow-2xl text-neutral-100">
+    <div class="ui-panel flex items-center gap-1.5 p-1.5 rounded-full backdrop-blur-md border shadow-2xl">
       <!-- 按住透視預覽 -->
       <button id="btn-hold-preview" type="button" title="按住（或長按 Alt 鍵）即時透視投影排版"
-        class="px-3 py-1.5 rounded-full bg-neutral-800 hover:bg-neutral-700 active:bg-amber-500/30 active:text-amber-200 text-xs font-medium flex items-center gap-1.5 transition">
+        class="ui-btn px-3 py-1.5 rounded-full active:bg-amber-500/30 text-xs font-medium flex items-center gap-1.5 transition">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -755,7 +718,7 @@
       <button id="btn-save-firestore" type="button"
         class="relative px-3.5 py-1.5 rounded-full bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-medium transition">
         <span>儲存謄本</span>
-        <span id="editor-dirty-dot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-neutral-900"></span>
+        <span id="editor-dirty-dot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2"></span>
       </button>
 
       <!-- 套用至主畫面並退出編輯 -->
@@ -766,7 +729,7 @@
 
       <!-- 更多按鈕（展開抽屜） -->
       <button id="btn-editor-more" type="button" aria-label="更多工具" title="更多工具"
-        class="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 flex items-center justify-center transition">
+        class="ui-btn ui-text-secondary w-8 h-8 rounded-full flex items-center justify-center transition">
         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
           <path d="M6 10a2 2 0 11-4 0 2 2 0 014 0zm6 0a2 2 0 11-4 0 2 2 0 014 0zm6 0a2 2 0 11-4 0 2 2 0 014 0z" />
         </svg>
@@ -777,32 +740,33 @@
   <!-- ==========================================
        隱藏控制台選單（連按兩下觸發顯示）
        ========================================== -->
-  <div id="menu-overlay" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-6">
-    <div id="menu-panel" class="w-full max-w-6xl max-h-[88vh] bg-neutral-900/95 border border-neutral-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-neutral-100">
-      <!-- 功能分頁切換與全螢幕／關閉鈕 -->
-      <nav class="flex items-center justify-between gap-2 border-b border-neutral-800 bg-neutral-950/40 px-4 pt-2 shrink-0" role="tablist">
+  <div id="menu-overlay" class="hidden ui-backdrop fixed inset-0 z-50 items-center justify-center backdrop-blur-sm p-3 sm:p-6">
+    <div class="ui-panel w-full max-w-6xl max-h-[92vh] border rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- 功能分頁切換與現場捲速／日夜／全螢幕／關閉鈕 -->
+      <nav class="ui-nav flex flex-wrap items-center justify-between gap-2 border-b px-4 pt-2 shrink-0" role="tablist">
         <div class="flex items-center gap-1 overflow-x-auto menu-scroll">
-          <button data-tab="texts" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-amber-400 text-amber-300 transition shrink-0 flex items-center gap-1.5">
+          <button data-tab="texts" role="tab" aria-selected="true" class="tab-btn ui-tab px-4 py-2.5 text-sm font-medium rounded-t-lg transition shrink-0 flex items-center gap-1.5">
             <span>載入文本</span>
-            <span id="combo-tab-badge" class="hidden text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/25 text-amber-300 font-mono">0</span>
+            <span id="combo-tab-badge" class="hidden ui-badge-accent text-[10px] px-1.5 py-0.5 rounded-full font-mono">0</span>
           </button>
-          <button id="btn-open-fullscreen-editor" type="button" class="px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-amber-200/85 hover:text-amber-200 hover:bg-amber-500/10 transition shrink-0 flex items-center gap-1.5" title="展開 1:1 全螢幕編輯層">
-            <span>編寫謄本</span>
-            <span class="text-[11px] opacity-75">↗</span>
-          </button>
-          <button data-tab="appearance" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-neutral-400 hover:text-neutral-200 transition shrink-0">
+          <button data-tab="appearance" role="tab" aria-selected="false" class="tab-btn ui-tab px-4 py-2.5 text-sm font-medium rounded-t-lg transition shrink-0">
             字體與配色
           </button>
         </div>
         <div class="flex items-center gap-2 pb-2 shrink-0">
-          <button id="btn-ui-theme" type="button" class="px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition flex items-center gap-1.5" title="切換控制台日／夜間模式">
+          <label class="ui-card flex items-center gap-2 border px-2.5 py-1 rounded-lg text-xs" title="向左捲頁速度（主畫面空白鍵暫停，方向鍵 ↑ ↓ 調速）">
+            <span class="ui-text-secondary shrink-0">捲速</span>
+            <input id="range-autoscroll" type="range" min="0" max="6" step="0.5" value="0" class="w-16 sm:w-20" />
+            <span id="val-autoscroll" class="ui-accent font-mono w-7 text-right shrink-0">關閉</span>
+          </label>
+          <button id="btn-ui-theme" type="button" class="ui-btn px-3 py-1.5 text-xs sm:text-sm rounded-lg transition flex items-center gap-1.5" title="切換控制台日／夜間模式">
             <span id="ui-theme-icon" aria-hidden="true">☾</span>
             <span id="ui-theme-label">夜間</span>
           </button>
-          <button id="btn-fullscreen" type="button" class="px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition">
+          <button id="btn-fullscreen" type="button" class="ui-btn px-3 py-1.5 text-xs sm:text-sm rounded-lg transition">
             全螢幕
           </button>
-          <button id="btn-close-menu" type="button" class="p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 transition" aria-label="關閉選單">
+          <button id="btn-close-menu" type="button" class="ui-btn ui-text-secondary p-2 rounded-lg transition" aria-label="關閉選單">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -823,15 +787,15 @@
           <!-- 水平雙欄配置：左側文本清單（1/3 寬度）＋ 右側組合區（2/3 寬度） -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
             <!-- 區塊一：左側文本清單（佔面板 1/3 寬度，分頁切換正本／雲端謄本，支援拖放進／出右側組合） -->
-            <div id="combo-source-zone" class="lg:col-span-1 flex flex-col space-y-3 rounded-2xl border border-neutral-800 bg-neutral-950/40 p-3.5 transition-colors">
+            <div id="combo-source-zone" class="ui-surface lg:col-span-1 flex flex-col space-y-3 rounded-2xl border p-3.5 transition-colors">
               <!-- 分頁標籤首行：正本文庫，唯讀 ／ 雲端謄本 -->
-              <div id="text-source-tabs" class="flex items-center gap-1 border-b border-neutral-800 shrink-0" role="tablist">
+              <div id="text-source-tabs" class="flex items-center gap-1 border-b ui-border shrink-0" role="tablist">
                 <button type="button" data-source-tab="master" role="tab" aria-selected="true"
-                  class="source-tab-btn flex-1 px-2.5 py-2 text-xs font-medium border-b-2 border-amber-400 text-amber-300 transition truncate">
+                  class="source-tab-btn ui-tab flex-1 px-2.5 py-2 text-xs font-medium transition truncate">
                   正本文庫，唯讀
                 </button>
                 <button type="button" data-source-tab="transcript" role="tab" aria-selected="false"
-                  class="source-tab-btn flex-1 px-2.5 py-2 text-xs font-medium border-b-2 border-transparent text-neutral-400 hover:text-neutral-200 transition truncate">
+                  class="source-tab-btn ui-tab flex-1 px-2.5 py-2 text-xs font-medium transition truncate">
                   雲端謄本
                 </button>
               </div>
@@ -843,86 +807,73 @@
             </div>
 
             <!-- 區塊二：右側組合區（佔面板 2/3 寬度，由右向左水平排列，支援拖放進出與左右排序） -->
-            <div class="lg:col-span-2 flex flex-col justify-between gap-4 rounded-2xl border border-neutral-800 bg-neutral-950/40 p-4">
+            <div class="ui-surface lg:col-span-2 flex flex-col justify-between gap-4 rounded-2xl border p-4">
               <div class="flex flex-col flex-1 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span id="combo-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-neutral-800 text-neutral-300">0 段經文</span>
+                  <span id="combo-count-badge" class="ui-btn ui-text-secondary text-xs px-2 py-0.5 rounded-full">0 段經文</span>
                   <button id="btn-combo-clear" type="button"
-                    class="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-red-900/50 text-neutral-400 hover:text-red-200 text-xs transition">
+                    class="ui-btn ui-muted ui-btn-danger-hover px-2.5 py-1 rounded-lg text-xs transition">
                     清空組合
                   </button>
                 </div>
 
                 <!-- 組合容器：先水平往左排（每行最多 5 個），再往下一行向左排（20 個內不溢排，超過向下捲動） -->
                 <div id="combo-platter"
-                  class="h-[34vh] lg:h-[calc(54vh-114px)] min-h-[240px] w-full rounded-2xl border-2 border-dashed border-neutral-700/90 bg-neutral-950/75 p-2.5 overflow-y-auto overflow-x-hidden menu-scroll transition-colors">
+                  class="h-[34vh] lg:h-[calc(54vh-52px)] min-h-[240px] w-full rounded-2xl border-2 border-dashed p-2.5 overflow-y-auto overflow-x-hidden menu-scroll transition-colors">
                   <!-- 動態填入已拖入組合的經文物件 -->
                 </div>
               </div>
 
-              <!-- 組合命名、套用、存謄本、進編輯 -->
-              <div class="space-y-2.5 pt-3 border-t border-neutral-800/80">
-                <input id="combo-title" type="text" placeholder="為此組合謄本命名（例如：早課誦經組合）"
-                  class="w-full bg-neutral-950 border border-neutral-700 rounded-lg px-3.5 py-2.5 text-sm text-neutral-100 focus:outline-none focus:border-amber-400" />
-                <div class="flex flex-wrap items-center gap-2">
-                  <button id="btn-combo-apply" type="button"
-                    class="px-4 py-2.5 rounded-lg bg-amber-500/90 hover:bg-amber-400 text-neutral-950 font-medium text-sm transition">
-                    套用組合至主畫面
-                  </button>
-                  <button id="btn-combo-save" type="button"
-                    class="px-4 py-2.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white font-medium text-sm transition">
-                    存入雲端謄本
-                  </button>
-                  <button id="btn-combo-to-editor" type="button"
-                    class="px-3.5 py-2.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-sm transition">
-                    建立新謄本
-                  </button>
-                </div>
+              <!-- 組合出口：只排不存（直接投影／進編輯層微調與存檔） -->
+              <div class="flex flex-wrap items-center gap-2 pt-3 border-t ui-border">
+                <button id="btn-combo-apply" type="button"
+                  class="px-4 py-2.5 rounded-lg bg-amber-500/90 hover:bg-amber-400 text-neutral-950 font-medium text-sm transition">
+                  直接投影
+                </button>
+                <button id="btn-combo-to-editor" type="button"
+                  class="ui-btn px-3.5 py-2.5 rounded-lg text-sm transition">
+                  建立新謄本
+                </button>
               </div>
             </div>
           </div>
         </section>
 
         <!-- ======================================
-             分頁 2：字體與配色（投影配色主題 1/3 + 字型字色大小 1/3 + 即時圖例 1/3）
+             分頁 2：字體與配色（方案庫 1/3 + 屬性調整 1/3 + 即時圖例 1/3；100% 對應雲端 20 項數值）
              ====================================== -->
         <section id="tab-appearance" class="tab-panel hidden">
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-            <!-- 區塊一：投影配色主題（佔 1/3，仿文本選單：內建兩方案置頂無刪除鈕 + 雲端樣式方案庫） -->
-            <div class="lg:col-span-1 flex flex-col rounded-2xl border border-neutral-800 bg-neutral-950/40 p-3.5 space-y-3">
-              <div class="flex items-center justify-between gap-2 pb-2 border-b border-neutral-800 shrink-0">
-                <h3 class="text-sm font-medium text-neutral-200 truncate">投影配色主題</h3>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <label class="flex items-center gap-1.5 text-xs text-neutral-300 bg-neutral-900/80 border border-neutral-700/80 px-2 py-1 rounded-lg cursor-pointer" title="調整投影背景色">
-                    <span>背景色</span>
-                    <input id="input-bg-color" type="color" class="w-4 h-4 rounded cursor-pointer bg-transparent border-0" />
-                  </label>
-                  <button id="btn-save-style-preset" type="button"
-                    class="px-2.5 py-1 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-medium transition shrink-0">
-                    儲存方案
-                  </button>
-                </div>
+            <!-- 區塊一：投影配色主題（佔 1/3，純粹管理雲端樣式方案庫，支援拖放排序） -->
+            <div class="ui-surface lg:col-span-1 flex flex-col rounded-2xl border p-3.5 space-y-3">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b ui-border shrink-0">
+                <h3 class="text-sm font-medium ui-text truncate">投影配色主題</h3>
+                <button id="btn-save-style-preset" type="button"
+                  class="px-2.5 py-1 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-medium transition shrink-0">
+                  儲存方案
+                </button>
               </div>
 
-              <!-- 內建置頂 + 雲端樣式方案清單（底色＝方案背景色、字色＝方案標題字色，點選即套用） -->
+              <!-- 雲端樣式方案清單（底色＝方案背景色、字色＝方案標題字色，點選即套用，前四項無刪除鈕） -->
               <div id="style-preset-list" class="flex flex-col gap-2.5 h-[54vh] overflow-y-auto menu-scroll pr-1">
-                <!-- 動態填入內建與雲端樣式方案按鈕 -->
+                <!-- 動態填入雲端樣式方案按鈕 -->
               </div>
             </div>
 
-            <!-- 區塊二：字型字色大小（佔 1/3，合併標點符號顯示與向左捲頁速度） -->
-            <div id="shared-style-panel" class="lg:col-span-1 flex flex-col justify-between space-y-3.5 bg-neutral-800/40 border border-neutral-800 rounded-2xl p-4 transition-all">
+            <!-- 區塊二：字型字色大小（佔 1/3，純粹調整所選項目屬性與標點顯示） -->
+            <div id="shared-style-panel" class="ui-surface-alt lg:col-span-1 flex flex-col justify-between space-y-3.5 border rounded-2xl p-4 transition-all">
               <div class="space-y-3.5">
-                <div class="pb-2 border-b border-neutral-800/80">
-                  <h3 class="text-sm font-medium text-neutral-200">點選右側圖例項目，切換調整</h3>
+                <div class="flex items-center justify-between gap-2 pb-2 border-b ui-border">
+                  <h3 class="text-sm font-medium ui-text">點選右側圖例切換</h3>
+                  <span id="shared-style-target-label" class="ui-badge-accent text-xs px-2 py-0.5 rounded-full font-medium shrink-0">標準內文字</span>
                 </div>
 
                 <!-- 字型與顏色同行整併，其餘滑桿垂直羅列 -->
                 <div class="flex flex-col space-y-3">
                   <div class="flex items-end gap-2">
-                    <div class="flex-1 min-w-0 space-y-1">
-                      <label for="select-shared-font" class="text-xs text-neutral-300">字型選單</label>
-                      <select id="select-shared-font" data-style-prop="fontKey" class="w-full bg-neutral-950 border border-neutral-700 rounded-lg px-2.5 py-2 text-xs sm:text-sm text-neutral-100 focus:outline-none focus:border-amber-400">
+                    <div class="text-only-control flex-1 min-w-0 space-y-1 transition-opacity">
+                      <label for="select-shared-font" class="text-xs ui-text-secondary">字型選單</label>
+                      <select id="select-shared-font" data-style-prop="fontKey" class="ui-input w-full border rounded-lg px-2.5 py-2 text-xs sm:text-sm focus:outline-none">
                         <option value='"Noto Serif TC", "Songti TC", "PMingLiU", serif'>思源宋體（可變 200–900）</option>
                         <option value='"LXGW WenKai TC", "BiauKai", "DFKai-SB", "標楷體", "Kaiti TC", serif'>霞鶩文楷（300／400／700）</option>
                         <option value='"Noto Sans TC", sans-serif'>思源黑體（可變 100–900）</option>
@@ -932,86 +883,70 @@
                       </select>
                     </div>
 
-                    <div class="flex items-center justify-between gap-1.5 bg-neutral-900/70 border border-neutral-700/70 rounded-lg px-2 py-1.5 h-[36px] shrink-0">
-                      <span class="text-xs text-neutral-300">字色</span>
+                    <div class="ui-card flex items-center justify-between gap-1.5 border rounded-lg px-2 py-1.5 h-[36px] shrink-0">
+                      <span id="label-shared-color" class="text-xs ui-text-secondary">字色</span>
                       <label class="flex items-center gap-1.5 cursor-pointer">
-                        <span id="val-shared-color" class="text-[11px] font-mono text-amber-300 uppercase">#E8DEC8</span>
+                        <span id="val-shared-color" class="text-[11px] font-mono ui-accent uppercase">#E8DEC8</span>
                         <input id="input-shared-color" data-style-prop="colorKey" type="color" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0" />
                       </label>
                     </div>
                   </div>
 
-                  <div class="space-y-1">
-                    <div class="flex justify-between text-xs text-neutral-300">
+                  <div class="text-only-control space-y-1 transition-opacity">
+                    <div class="flex justify-between text-xs ui-text-secondary">
                       <span>文字大小</span>
-                      <span id="val-shared-font-size" class="text-amber-300 font-mono">42px</span>
+                      <span id="val-shared-font-size" class="ui-accent font-mono">42px</span>
                     </div>
                     <input id="range-shared-font-size" data-style-prop="sizeKey" data-numeric="true" type="range" min="14" max="96" step="2" value="42" class="w-full" />
                   </div>
 
-                  <div class="space-y-1">
-                    <div class="flex justify-between text-xs text-neutral-300">
+                  <div class="text-only-control space-y-1 transition-opacity">
+                    <div class="flex justify-between text-xs ui-text-secondary">
                       <span>字重（筆畫粗細）</span>
-                      <span id="val-shared-font-weight" class="text-amber-300 font-mono">400</span>
+                      <span id="val-shared-font-weight" class="ui-accent font-mono">400</span>
                     </div>
                     <input id="range-shared-font-weight" data-style-prop="weightKey" data-numeric="true" type="range" min="100" max="900" step="50" value="400" class="w-full" />
                   </div>
 
-                  <div class="space-y-1">
-                    <div class="flex justify-between text-xs text-neutral-300">
+                  <div class="text-only-control space-y-1 transition-opacity">
+                    <div class="flex justify-between text-xs ui-text-secondary">
                       <span>字距（上下字間距）</span>
-                      <span id="val-shared-letter-spacing" class="text-amber-300 font-mono">0.14em</span>
+                      <span id="val-shared-letter-spacing" class="ui-accent font-mono">0.14em</span>
                     </div>
                     <input id="range-shared-letter-spacing" data-style-prop="letterSpacingKey" data-numeric="true" type="range" min="0" max="0.5" step="0.02" value="0.14" class="w-full" />
                   </div>
 
-                  <div class="space-y-1">
-                    <div class="flex justify-between text-xs text-neutral-300">
+                  <div class="text-only-control space-y-1 transition-opacity">
+                    <div class="flex justify-between text-xs ui-text-secondary">
                       <span>行距（直行間距）</span>
-                      <span id="val-shared-line-height" class="text-amber-300 font-mono">1.9</span>
+                      <span id="val-shared-line-height" class="ui-accent font-mono">1.9</span>
                     </div>
                     <input id="range-shared-line-height" data-style-prop="lineHeightKey" data-numeric="true" type="range" min="1.2" max="3.0" step="0.1" value="1.9" class="w-full" />
                   </div>
                 </div>
               </div>
 
-              <!-- 合併：標點符號顯示、向左捲頁速度與恢復預設 -->
-              <div class="space-y-3 pt-3 border-t border-neutral-800/80">
-                <div class="space-y-1">
-                  <label for="select-punctuation" class="text-xs font-medium text-neutral-300">標點符號顯示</label>
-                  <select id="select-punctuation" class="w-full bg-neutral-950 border border-neutral-700 rounded-lg px-2.5 py-2 text-xs sm:text-sm text-neutral-100 focus:outline-none focus:border-amber-400">
-                    <option value="keep">保留原始標點</option>
-                    <option value="space">以空白取代標點（古籍句讀）</option>
-                    <option value="remove">完全去除標點</option>
-                  </select>
-                </div>
-
-                <div class="space-y-1">
-                  <div class="flex justify-between text-xs text-neutral-300">
-                    <span>向左捲頁速度（空白鍵暫停）</span>
-                    <span id="val-autoscroll" class="text-amber-300 font-mono">關閉</span>
-                  </div>
-                  <input id="range-autoscroll" type="range" min="0" max="6" step="0.5" value="0" class="w-full" />
-                </div>
-
-                <div class="flex justify-end pt-0.5">
-                  <button id="btn-reset-appearance" type="button" class="px-3 py-1.5 text-xs rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 transition">
-                    恢復預設外觀
-                  </button>
-                </div>
+              <!-- 標點符號顯示（納入雲端 20 項樣式方案） -->
+              <div class="space-y-1 pt-3 border-t ui-border">
+                <label for="select-punctuation" class="text-xs font-medium ui-text-secondary">標點符號顯示</label>
+                <select id="select-punctuation" class="ui-input w-full border rounded-lg px-2.5 py-2 text-xs sm:text-sm focus:outline-none">
+                  <option value="keep">保留原始標點</option>
+                  <option value="space">以空白取代標點（古籍句讀）</option>
+                  <option value="remove">完全去除標點</option>
+                </select>
               </div>
             </div>
 
-            <!-- 區塊三：即時圖例（佔 1/3：點選任一行即可切換中間共用工具調整該項目） -->
-            <div class="lg:col-span-1 flex flex-col rounded-2xl border border-neutral-800 bg-neutral-950/50 p-4 space-y-3">
+            <!-- 區塊三：即時圖例（佔 1/3：點選文字或空白底面即可切換中間調整對象） -->
+            <div class="ui-surface lg:col-span-1 flex flex-col rounded-2xl border p-4 space-y-3">
               <div class="flex items-center justify-between gap-2 shrink-0">
-                <h3 class="text-sm font-medium text-amber-300">即時圖例</h3>
-                <span class="text-[11px] text-neutral-400">點選項目切換調整</span>
+                <h3 class="text-sm font-medium ui-accent">即時圖例</h3>
+                <span class="text-[11px] ui-muted">點選文字或底面調整</span>
               </div>
-              <div id="appearance-preview-box" class="flex-1 min-h-[380px] max-h-[60vh] w-full rounded-xl border border-neutral-700/80 shadow-inner p-6 overflow-auto menu-scroll">
+              <div id="appearance-preview-box" title="點選空白底面調整投影背景色" class="flex-1 min-h-[380px] max-h-[60vh] w-full rounded-xl border ui-border-strong shadow-inner p-6 overflow-auto menu-scroll">
                 <div id="preview-sample-title" data-style-target="title" class="preview-line preview-title-line" title="點選調整標題字樣式">標題字</div>
                 <div id="preview-sample-sutra" data-style-target="sutra" class="preview-line preview-line-active" title="點選調整標準內文字樣式">標準內文字</div>
-                <div id="preview-sample-note" data-style-target="note" class="preview-line sutra-note-line" title="點選調整註解文字樣式">註解：點選各類文字可調整大小字型顏色</div>
+                <div id="preview-sample-note" data-style-target="note" class="preview-line sutra-note-line" title="點選調整註解文字樣式">註解：點選文字或底面可調整樣式配色</div>
               </div>
             </div>
           </div>
@@ -1021,18 +956,18 @@
   </div>
 
   <!-- 共用確認／命名視窗（覆蓋同名謄本 / 刪除雲端謄本 / 命名雲端樣式方案） -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-[55] items-center justify-center bg-black/75 backdrop-blur-sm p-4" style="writing-mode: horizontal-tb; font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;">
-    <div class="w-full max-w-md bg-neutral-900 border border-neutral-700/80 rounded-2xl shadow-2xl p-5 space-y-4 text-neutral-100">
+  <div id="confirm-modal" class="hidden ui-backdrop fixed inset-0 z-[55] items-center justify-center backdrop-blur-sm p-4" style="writing-mode: horizontal-tb; font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;">
+    <div class="ui-panel w-full max-w-md border rounded-2xl shadow-2xl p-5 space-y-4">
       <div class="space-y-1.5">
-        <h3 id="confirm-modal-title" class="text-base font-medium text-amber-300">確認操作</h3>
-        <p id="confirm-modal-message" class="text-sm text-neutral-300 leading-relaxed"></p>
+        <h3 id="confirm-modal-title" class="text-base font-medium ui-accent">確認操作</h3>
+        <p id="confirm-modal-message" class="text-sm ui-text-secondary leading-relaxed"></p>
       </div>
       <div id="confirm-modal-input-wrap" class="hidden">
         <input id="confirm-modal-input" type="text" placeholder="請輸入名稱"
-          class="w-full bg-neutral-950 border border-neutral-700 rounded-lg px-3.5 py-2 text-sm text-neutral-100 focus:outline-none focus:border-amber-400" />
+          class="ui-input w-full border rounded-lg px-3.5 py-2 text-sm focus:outline-none" />
       </div>
       <div class="flex items-center justify-end gap-2.5 pt-1">
-        <button id="btn-confirm-cancel" type="button" class="px-4 py-2 text-sm rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition">
+        <button id="btn-confirm-cancel" type="button" class="ui-btn px-4 py-2 text-sm rounded-lg transition">
           取消
         </button>
         <button id="btn-confirm-ok" type="button" class="px-4 py-2 text-sm rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 font-medium transition">
@@ -1099,6 +1034,25 @@
       CACHED_DEFAULT: "pj_sutra_cached_default_v1",
       CACHED_PRESET: "pj_sutra_cached_preset_v1",
       UI_THEME: "pj_sutra_ui_theme_v1"
+    };
+
+    // 本機儲存安全封裝（避免私密瀏覽或容量受限時拋出例外）
+    const safeStorage = {
+      get(key) {
+        try { return localStorage.getItem(key); } catch (_) { return null; }
+      },
+      set(key, value) {
+        try { localStorage.setItem(key, value); } catch (_) {}
+      },
+      remove(key) {
+        try { localStorage.removeItem(key); } catch (_) {}
+      },
+      getJSON(key) {
+        try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { return null; }
+      },
+      setJSON(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
+      }
     };
 
     const DEFAULT_APPEARANCE = {
@@ -1230,7 +1184,6 @@
     const uiThemeLabel = document.getElementById("ui-theme-label");
     const btnFullscreen = document.getElementById("btn-fullscreen");
     const btnCloseMenu = document.getElementById("btn-close-menu");
-    const btnOpenFullscreenEditor = document.getElementById("btn-open-fullscreen-editor");
 
     const firestoreFeedback = document.getElementById("firestore-feedback");
     const comboSourceZone = document.getElementById("combo-source-zone");
@@ -1240,15 +1193,15 @@
     const comboTabBadge = document.getElementById("combo-tab-badge");
     const btnComboClear = document.getElementById("btn-combo-clear");
     const comboPlatterEl = document.getElementById("combo-platter");
-    const comboTitleInput = document.getElementById("combo-title");
     const btnComboApply = document.getElementById("btn-combo-apply");
-    const btnComboSave = document.getElementById("btn-combo-save");
     const btnComboToEditor = document.getElementById("btn-combo-to-editor");
 
-    const inputBgColor = document.getElementById("input-bg-color");
     const btnSaveStylePreset = document.getElementById("btn-save-style-preset");
     const stylePresetListEl = document.getElementById("style-preset-list");
     const sharedStylePanel = document.getElementById("shared-style-panel");
+    const sharedStyleTargetLabel = document.getElementById("shared-style-target-label");
+    const labelSharedColor = document.getElementById("label-shared-color");
+    const textOnlyControls = sharedStylePanel.querySelectorAll(".text-only-control");
     const selectSharedFont = document.getElementById("select-shared-font");
     const inputSharedColor = document.getElementById("input-shared-color");
     const valSharedColor = document.getElementById("val-shared-color");
@@ -1263,7 +1216,6 @@
     const selectPunctuation = document.getElementById("select-punctuation");
     const rangeAutoscroll = document.getElementById("range-autoscroll");
     const valAutoscroll = document.getElementById("val-autoscroll");
-    const btnResetAppearance = document.getElementById("btn-reset-appearance");
     const appearancePreviewBox = document.getElementById("appearance-preview-box");
 
     const confirmModal = document.getElementById("confirm-modal");
@@ -1281,26 +1233,16 @@
       document.body.classList.toggle("ui-light", nextTheme === "light");
       if (uiThemeIcon) uiThemeIcon.textContent = nextTheme === "light" ? "☾" : "☀";
       if (uiThemeLabel) uiThemeLabel.textContent = nextTheme === "light" ? "夜間" : "日間";
-      if (save) {
-        try {
-          localStorage.setItem(STORAGE_KEYS.UI_THEME, nextTheme);
-        } catch (_) {}
-      }
+      if (save) safeStorage.set(STORAGE_KEYS.UI_THEME, nextTheme);
     }
 
     function loadSavedUiTheme() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEYS.UI_THEME);
-        if (saved === "light" || saved === "dark") {
-          applyUiTheme(saved, false);
-          return;
-        }
-      } catch (_) {}
-      applyUiTheme("light", false);
+      const saved = safeStorage.get(STORAGE_KEYS.UI_THEME);
+      applyUiTheme(saved === "dark" ? "dark" : "light", false);
     }
 
     // ==========================================
-    // 4. 共用工具（防 XSS、通知、確認／輸入視窗、滾輪水平捲動）
+    // 4. 共用工具（防 XSS、通知、視窗、長按防誤觸、Firestore 安全寫入、滾輪水平捲動）
     // ==========================================
     function escapeHtml(str) {
       return String(str ?? "")
@@ -1336,9 +1278,7 @@
     function showFeedback(message, type = "info") {
       firestoreFeedback.textContent = message;
       firestoreFeedback.className = `rounded-xl p-3.5 text-sm border ${
-        type === "error"
-          ? "bg-red-950/40 border-red-800/70 text-red-200"
-          : "bg-amber-950/30 border-amber-800/60 text-amber-200"
+        type === "error" ? "ui-alert-error" : "ui-alert-warn"
       }`;
       firestoreFeedback.classList.remove("hidden");
     }
@@ -1358,45 +1298,39 @@
       if (resolve) resolve(result);
     }
 
-    function showConfirmModal({ title = "確認操作", message = "", confirmText = "確認" } = {}) {
-      if (modalResolver) closeConfirmModal(false);
-      modalIsPrompt = false;
+    function openModal({
+      title = "確認操作",
+      message = "",
+      confirmText = "確認",
+      isPrompt = false,
+      defaultValue = "",
+      placeholder = "請輸入名稱"
+    } = {}) {
+      if (modalResolver) closeConfirmModal(modalIsPrompt ? null : false);
+      modalIsPrompt = isPrompt;
       confirmModalTitle.textContent = title;
       confirmModalMessage.textContent = message;
-      confirmModalInputWrap.classList.add("hidden");
       btnConfirmOk.textContent = confirmText;
+      confirmModalInputWrap.classList.toggle("hidden", !isPrompt);
+      if (isPrompt) {
+        confirmModalInput.value = defaultValue;
+        confirmModalInput.placeholder = placeholder;
+      }
       confirmModal.classList.remove("hidden");
       confirmModal.classList.add("flex");
+      if (isPrompt) {
+        setTimeout(() => {
+          confirmModalInput.focus();
+          confirmModalInput.select();
+        }, 30);
+      }
       return new Promise((resolve) => {
         modalResolver = resolve;
       });
     }
 
-    function showPromptModal({
-      title = "輸入名稱",
-      message = "",
-      defaultValue = "",
-      placeholder = "請輸入名稱",
-      confirmText = "確認"
-    } = {}) {
-      if (modalResolver) closeConfirmModal(null);
-      modalIsPrompt = true;
-      confirmModalTitle.textContent = title;
-      confirmModalMessage.textContent = message;
-      confirmModalInput.value = defaultValue;
-      confirmModalInput.placeholder = placeholder;
-      confirmModalInputWrap.classList.remove("hidden");
-      btnConfirmOk.textContent = confirmText;
-      confirmModal.classList.remove("hidden");
-      confirmModal.classList.add("flex");
-      setTimeout(() => {
-        confirmModalInput.focus();
-        confirmModalInput.select();
-      }, 30);
-      return new Promise((resolve) => {
-        modalResolver = resolve;
-      });
-    }
+    const showConfirmModal = (opts = {}) => openModal({ ...opts, isPrompt: false });
+    const showPromptModal = (opts = {}) => openModal({ title: "輸入名稱", ...opts, isPrompt: true });
 
     btnConfirmCancel.addEventListener("click", () => {
       closeConfirmModal(modalIsPrompt ? null : false);
@@ -1436,21 +1370,147 @@
       );
     }
 
+    // 共用長按防誤觸工具（支援倒數秒數、進度條動畫、放開取消與長按防右鍵）
+    function bindHoldAction(container, { selector, getConfig, onComplete }) {
+      let ctx = null;
+
+      function cancel(showNotice = true) {
+        if (!ctx) return;
+        clearInterval(ctx.tickTimer);
+        clearTimeout(ctx.doneTimer);
+        const { btn, defaultLabel, cancelMessage } = ctx;
+        if (btn) {
+          btn.classList.remove("is-holding");
+          const labelEl = btn.querySelector(".hold-label");
+          if (labelEl) labelEl.textContent = defaultLabel;
+        }
+        ctx = null;
+        if (showNotice && cancelMessage) showToast(cancelMessage, "info");
+      }
+
+      container.addEventListener("pointerdown", (e) => {
+        const btn = e.target.closest(selector);
+        if (!btn || btn.disabled) return;
+        if (e.button !== undefined && e.button !== 0) return;
+
+        const cfg = getConfig(btn);
+        if (!cfg) return;
+
+        e.stopPropagation();
+        e.preventDefault();
+        cancel(false);
+
+        const { durationSec, defaultLabel, cancelMessage, payload } = cfg;
+        btn.classList.add("is-holding");
+        const labelEl = btn.querySelector(".hold-label");
+        let remain = durationSec;
+        if (labelEl) labelEl.textContent = `按住 ${remain}s`;
+
+        const tickTimer = setInterval(() => {
+          remain -= 1;
+          if (remain > 0 && labelEl) labelEl.textContent = `按住 ${remain}s`;
+        }, 1000);
+
+        const doneTimer = setTimeout(async () => {
+          clearInterval(tickTimer);
+          btn.classList.remove("is-holding");
+          if (labelEl) labelEl.textContent = defaultLabel;
+          ctx = null;
+          await onComplete(payload, btn);
+        }, durationSec * 1000);
+
+        ctx = { btn, tickTimer, doneTimer, defaultLabel, cancelMessage };
+      });
+
+      container.addEventListener("pointerup", () => ctx && cancel(true));
+      container.addEventListener("pointerleave", () => ctx && cancel(true));
+      container.addEventListener("pointercancel", () => ctx && cancel(false));
+      container.addEventListener("contextmenu", (e) => {
+        if (e.target.closest(".btn-hold-action")) e.preventDefault();
+      });
+
+      return {
+        cancel,
+        isHolding: () => Boolean(ctx)
+      };
+    }
+
+    // 共用 Firestore 文件安全寫入（清洗 ID、偵測同名覆蓋並跳出確認視窗）
+    async function writeDocWithConfirm(
+      colName,
+      rawId,
+      buildPayload,
+      {
+        emptyWarn = "請先輸入名稱",
+        ignoreSameId = "",
+        confirmTitle = "覆蓋同名資料？",
+        confirmMessage = (id) => `「${id}」已存在，是否確定覆蓋？`,
+        confirmText = "覆蓋儲存",
+        errorPrefix = "儲存失敗"
+      } = {}
+    ) {
+      if (!db) {
+        showToast("尚未連線至雲端資料庫", "error");
+        return "";
+      }
+      const cleanId = String(rawId || "").trim().replace(/\//g, "／");
+      if (!cleanId) {
+        showToast(emptyWarn, "warn");
+        return "";
+      }
+      try {
+        const targetRef = doc(db, colName, cleanId);
+        const existing = await getDoc(targetRef);
+        if (existing.exists() && existing.id !== ignoreSameId) {
+          const ok = await showConfirmModal({
+            title: confirmTitle,
+            message: typeof confirmMessage === "function" ? confirmMessage(cleanId) : confirmMessage,
+            confirmText
+          });
+          if (!ok) return "";
+        }
+        const payload = typeof buildPayload === "function" ? buildPayload(cleanId, existing) : buildPayload;
+        await setDoc(targetRef, payload);
+        return cleanId;
+      } catch (err) {
+        console.error(`${errorPrefix}:`, err);
+        showToast(`${errorPrefix}：${err.message || err}`, "error");
+        return "";
+      }
+    }
+
     // ==========================================
     // 5. 外觀樣式與圖例連動
     // ==========================================
     function syncSharedStyleControls() {
+      const isBg = state.activeStyleTarget === "bg";
       const cfg = STYLE_TARGETS[state.activeStyleTarget] || STYLE_TARGETS.sutra;
       const ap = state.appearance;
+
+      sharedStyleTargetLabel.textContent = isBg ? "投影背景色" : cfg.label;
+      labelSharedColor.textContent = isBg ? "背景色" : "字色";
+
+      const colorHex = String((isBg ? ap.bgColor : ap[cfg.colorKey]) || "#e8dec8").toUpperCase();
+      inputSharedColor.value = colorHex;
+      valSharedColor.textContent = colorHex;
+
+      textOnlyControls.forEach((el) => el.classList.toggle("style-prop-disabled", isBg));
+      [
+        selectSharedFont,
+        rangeSharedFontSize,
+        rangeSharedFontWeight,
+        rangeSharedLetterSpacing,
+        rangeSharedLineHeight
+      ].forEach((input) => {
+        input.disabled = isBg;
+      });
+
+      if (isBg) return;
 
       selectSharedFont.value = ap[cfg.fontKey];
       if (!selectSharedFont.value && selectSharedFont.options.length > 0) {
         selectSharedFont.selectedIndex = 0;
       }
-
-      const colorHex = String(ap[cfg.colorKey] || "#e8dec8").toUpperCase();
-      inputSharedColor.value = colorHex;
-      valSharedColor.textContent = colorHex;
 
       rangeSharedFontSize.value = ap[cfg.sizeKey];
       valSharedFontSize.textContent = `${ap[cfg.sizeKey]}px`;
@@ -1466,9 +1526,10 @@
     }
 
     function selectStyleTarget(targetKey, highlight = true) {
-      if (!STYLE_TARGETS[targetKey]) return;
+      if (targetKey !== "bg" && !STYLE_TARGETS[targetKey]) return;
       state.activeStyleTarget = targetKey;
 
+      appearancePreviewBox.classList.toggle("preview-bg-active", targetKey === "bg");
       appearancePreviewBox.querySelectorAll("[data-style-target]").forEach((el) => {
         el.classList.toggle("preview-line-active", el.dataset.styleTarget === targetKey);
       });
@@ -1500,7 +1561,6 @@
         root.style.setProperty(cfg.cssVars.lineHeight, String(ap[cfg.lineHeightKey]));
       });
 
-      inputBgColor.value = ap.bgColor;
       selectPunctuation.value = ap.punctuation;
       rangeAutoscroll.value = ap.autoScrollSpeed;
       valAutoscroll.textContent = ap.autoScrollSpeed > 0 ? `${ap.autoScrollSpeed}x` : "關閉";
@@ -1512,32 +1572,20 @@
       syncSharedStyleControls();
       renderStage();
 
-      if (save) {
-        try {
-          localStorage.setItem(STORAGE_KEYS.APPEARANCE, JSON.stringify(ap));
-        } catch (_) {}
-      }
+      if (save) safeStorage.setJSON(STORAGE_KEYS.APPEARANCE, ap);
     }
 
     function loadSavedAppearance() {
-      let hasCustom = false;
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.APPEARANCE) || "null");
-        if (saved && typeof saved === "object") {
-          state.appearance = { ...DEFAULT_APPEARANCE, ...saved };
-          hasCustom = true;
+      const saved = safeStorage.getJSON(STORAGE_KEYS.APPEARANCE);
+      if (saved && typeof saved === "object") {
+        state.appearance = { ...DEFAULT_APPEARANCE, ...saved };
+      } else {
+        const cachedPreset = safeStorage.getJSON(STORAGE_KEYS.CACHED_PRESET);
+        if (cachedPreset?.id && cachedPreset?.data) {
+          state.activePresetId = cachedPreset.id;
+          applyStylePresetData(cachedPreset.data, false);
+          return;
         }
-      } catch (_) {}
-
-      if (!hasCustom) {
-        try {
-          const cachedPreset = JSON.parse(localStorage.getItem(STORAGE_KEYS.CACHED_PRESET) || "null");
-          if (cachedPreset?.id && cachedPreset?.data) {
-            state.activePresetId = cachedPreset.id;
-            applyStylePresetData(cachedPreset.data, false);
-            return;
-          }
-        } catch (_) {}
       }
 
       selectStyleTarget(state.activeStyleTarget, false);
@@ -1668,7 +1716,7 @@
       const list = isMaster ? state.masterDocs : state.transcriptDocs;
 
       if (list.length === 0) {
-        firestoreListEl.innerHTML = `<div class="text-xs text-neutral-500 text-center py-10 px-3">${
+        firestoreListEl.innerHTML = `<div class="text-xs ui-muted text-center py-10 px-3">${
           isMaster ? "目前正本文庫尚無資料" : "目前雲端謄本尚無資料"
         }</div>`;
         return;
@@ -1687,21 +1735,19 @@
         card.dataset.docId = item.id;
         card.dataset.source = item.source;
         card.className = `source-doc-card group rounded-xl border p-3 cursor-pointer transition select-none space-y-1 ${
-          isCurrentStage
-            ? "bg-amber-500/15 border-amber-400/80"
-            : "bg-neutral-900/75 border-neutral-800 hover:border-amber-400/60 hover:bg-neutral-800/75"
+          isCurrentStage ? "is-active" : ""
         }`;
 
         const actionBtns = isMaster
           ? ""
           : `<div class="flex items-center gap-1 shrink-0">
               <button type="button" data-action="promote-doc" title="按住超過 5 秒轉移至正本文庫"
-                class="btn-hold-action btn-promote-hold px-1.5 py-0.5 rounded border border-amber-500/50 bg-amber-950/40 text-amber-300 text-[10px] transition select-none">
+                class="btn-hold-action btn-promote-hold px-1.5 py-0.5 rounded border text-[10px] transition select-none">
                 <span class="hold-progress"></span>
                 <span class="hold-label relative z-10 pointer-events-none">存成正本</span>
               </button>
               <button type="button" data-action="delete-doc" title="按住超過 3 秒刪除雲端謄本"
-                class="btn-hold-action btn-delete-hold px-1.5 py-0.5 rounded border border-red-500/50 bg-red-950/40 text-red-300 text-[10px] transition select-none">
+                class="btn-hold-action btn-delete-hold px-1.5 py-0.5 rounded border text-[10px] transition select-none">
                 <span class="hold-progress"></span>
                 <span class="hold-label relative z-10 pointer-events-none">刪除</span>
               </button>
@@ -1709,10 +1755,10 @@
 
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-sm font-medium text-neutral-100 truncate">${escapeHtml(item.title)}</h4>
+            <h4 class="text-sm font-medium ui-text truncate">${escapeHtml(item.title)}</h4>
             ${actionBtns}
           </div>
-          <p class="text-xs text-neutral-400 truncate">${escapeHtml(preview || "（空白內容）")}</p>
+          <p class="text-xs ui-muted truncate">${escapeHtml(preview || "（空白內容）")}</p>
         `;
         fragment.appendChild(card);
       });
@@ -1723,13 +1769,7 @@
     function switchSourceTab(tab) {
       state.activeSourceTab = tab === "transcript" ? "transcript" : "master";
       textSourceTabs.querySelectorAll(".source-tab-btn").forEach((btn) => {
-        const active = btn.dataset.sourceTab === state.activeSourceTab;
-        btn.setAttribute("aria-selected", String(active));
-        btn.className = `source-tab-btn flex-1 px-2.5 py-2 text-xs font-medium border-b-2 transition truncate ${
-          active
-            ? "border-amber-400 text-amber-300"
-            : "border-transparent text-neutral-400 hover:text-neutral-200"
-        }`;
+        btn.setAttribute("aria-selected", String(btn.dataset.sourceTab === state.activeSourceTab));
       });
       renderFirestoreList();
     }
@@ -1779,17 +1819,12 @@
           null;
 
         if (defaultDoc) {
-          try {
-            localStorage.setItem(
-              STORAGE_KEYS.CACHED_DEFAULT,
-              JSON.stringify({
-                id: defaultDoc.id,
-                title: defaultDoc.title,
-                content: defaultDoc.content,
-                source: defaultDoc.source
-              })
-            );
-          } catch (_) {}
+          safeStorage.setJSON(STORAGE_KEYS.CACHED_DEFAULT, {
+            id: defaultDoc.id,
+            title: defaultDoc.title,
+            content: defaultDoc.content,
+            source: defaultDoc.source
+          });
 
           if (autoSelectDefault && !state.activeDoc.rawContent) {
             setActiveDocument({
@@ -1812,48 +1847,29 @@
     }
 
     async function saveTranscriptToCloud(rawTitle, rawContent, oldId = "") {
-      if (!db) {
-        showToast("尚未連線至雲端資料庫", "error");
-        return "";
-      }
-      const cleanTitle = String(rawTitle || "").trim().replace(/\//g, "／");
-      if (!cleanTitle) {
-        showToast("請先輸入謄本標題再儲存", "warn");
-        return "";
-      }
-
-      try {
-        const targetRef = doc(db, TRANSCRIPT_COLLECTION, cleanTitle);
-        const existing = await getDoc(targetRef);
-        if (existing.exists() && existing.id !== oldId) {
-          const ok = await showConfirmModal({
-            title: "覆蓋同名雲端謄本？",
-            message: `雲端謄本「${cleanTitle}」已存在，是否確定以目前內容覆蓋？`,
-            confirmText: "覆蓋儲存"
-          });
-          if (!ok) return "";
+      const cleanTitle = await writeDocWithConfirm(
+        TRANSCRIPT_COLLECTION,
+        rawTitle,
+        (id) => ({ title: id, content: String(rawContent || ""), updatedAt: serverTimestamp() }),
+        {
+          emptyWarn: "請先輸入謄本標題再儲存",
+          ignoreSameId: oldId,
+          confirmTitle: "覆蓋同名雲端謄本？",
+          confirmMessage: (id) => `雲端謄本「${id}」已存在，是否確定以目前內容覆蓋？`,
+          errorPrefix: "儲存雲端謄本失敗"
         }
+      );
+      if (!cleanTitle) return "";
 
-        await setDoc(targetRef, {
-          title: cleanTitle,
-          content: String(rawContent || ""),
-          updatedAt: serverTimestamp()
-        });
-
-        if (oldId && oldId !== cleanTitle) {
-          try {
-            await deleteDoc(doc(db, TRANSCRIPT_COLLECTION, oldId));
-          } catch (_) {}
-        }
-
-        await loadFirestoreCollection({ silent: true });
-        showToast(`已儲存至雲端謄本：${cleanTitle}`, "success");
-        return cleanTitle;
-      } catch (err) {
-        console.error("儲存雲端謄本失敗:", err);
-        showToast(`儲存失敗：${err.message || err}`, "error");
-        return "";
+      if (oldId && oldId !== cleanTitle) {
+        try {
+          await deleteDoc(doc(db, TRANSCRIPT_COLLECTION, oldId));
+        } catch (_) {}
       }
+
+      await loadFirestoreCollection({ silent: true });
+      showToast(`已儲存至雲端謄本：${cleanTitle}`, "success");
+      return cleanTitle;
     }
 
     async function deleteTranscriptFromCloud(docId) {
@@ -1878,47 +1894,40 @@
     }
 
     async function promoteTranscriptToMaster(docId) {
-      if (!db || !docId) return false;
+      if (!docId) return false;
       const item = state.transcriptDocs.find((d) => d.id === docId);
       if (!item) return false;
 
-      const cleanId = String(item.title || docId).trim().replace(/\//g, "／");
+      const cleanId = await writeDocWithConfirm(
+        MASTER_COLLECTION,
+        item.title || docId,
+        (id) => ({ title: id, content: item.content, promotedAt: serverTimestamp() }),
+        {
+          confirmTitle: "覆蓋同名正本？",
+          confirmMessage: (id) => `正本文庫中已存在「${id}」，是否確定以這份謄本覆蓋並從謄本區移除？`,
+          confirmText: "覆蓋轉入正本",
+          errorPrefix: "轉移至正本庫失敗"
+        }
+      );
+      if (!cleanId) return false;
+
       try {
-        const masterRef = doc(db, MASTER_COLLECTION, cleanId);
-        const existing = await getDoc(masterRef);
-        if (existing.exists()) {
-          const ok = await showConfirmModal({
-            title: "覆蓋同名正本？",
-            message: `正本文庫中已存在「${cleanId}」，是否確定以這份謄本覆蓋並從謄本區移除？`,
-            confirmText: "覆蓋轉入正本"
-          });
-          if (!ok) return false;
-        }
-
-        await setDoc(masterRef, {
-          title: cleanId,
-          content: item.content,
-          promotedAt: serverTimestamp()
-        });
-
         await deleteDoc(doc(db, TRANSCRIPT_COLLECTION, docId));
-
-        if (state.activeDoc.id === docId && state.activeDoc.source === "transcript") {
-          state.activeDoc.id = cleanId;
-          state.activeDoc.source = "master";
-        }
-        if (state.editorEditingDocId === docId) {
-          state.editorEditingDocId = "";
-        }
-
-        await loadFirestoreCollection({ silent: true });
-        showToast(`已轉存至正本文庫：${cleanId}`, "success");
-        return true;
       } catch (err) {
-        console.error("轉移至正本庫失敗:", err);
-        showToast(`轉移至正本庫失敗：${err.message || err}`, "error");
-        return false;
+        console.error("移除原雲端謄本失敗:", err);
       }
+
+      if (state.activeDoc.id === docId && state.activeDoc.source === "transcript") {
+        state.activeDoc.id = cleanId;
+        state.activeDoc.source = "master";
+      }
+      if (state.editorEditingDocId === docId) {
+        state.editorEditingDocId = "";
+      }
+
+      await loadFirestoreCollection({ silent: true });
+      showToast(`已轉存至正本文庫：${cleanId}`, "success");
+      return true;
     }
 
     // ==========================================
@@ -1944,9 +1953,9 @@
       updateComboControls();
       if (state.comboItems.length === 0) {
         comboPlatterEl.innerHTML = `
-          <div class="combo-empty flex flex-col items-center justify-center text-center text-xs text-neutral-500 select-none pointer-events-none gap-1">
+          <div class="combo-empty flex flex-col items-center justify-center text-center text-xs ui-muted select-none pointer-events-none gap-1">
             <span>拖放左側文本在此組合</span>
-            <span class="text-[11px] text-neutral-600">後讀◀ ── 先讀</span>
+            <span class="text-[11px] opacity-75">後讀◀ ── 先讀</span>
           </div>
         `;
         return;
@@ -1958,11 +1967,11 @@
         chip.draggable = true;
         chip.dataset.comboIndex = String(index);
         chip.className =
-          "combo-chip relative rounded-xl border border-amber-500/35 bg-neutral-900/90 hover:border-amber-400/80 px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-grab active:cursor-grabbing transition select-none overflow-hidden";
+          "combo-chip relative rounded-xl border px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-grab active:cursor-grabbing transition select-none overflow-hidden";
         chip.innerHTML = `
-          <span class="text-xs font-medium text-neutral-100 truncate">${escapeHtml(item.title)}</span>
+          <span class="text-xs font-medium ui-text truncate">${escapeHtml(item.title)}</span>
           <button type="button" data-action="remove-combo" data-combo-index="${index}" title="移出組合"
-            class="shrink-0 w-5 h-5 rounded-md bg-neutral-800 hover:bg-red-900/70 text-neutral-400 hover:text-red-200 text-xs flex items-center justify-center transition">
+            class="shrink-0 w-5 h-5 rounded-md text-xs flex items-center justify-center transition">
             ×
           </button>
         `;
@@ -2061,12 +2070,7 @@
     function syncFirstPresetCache() {
       const firstPreset = getAllStylePresets()[0] || null;
       if (!firstPreset) return;
-      try {
-        localStorage.setItem(
-          STORAGE_KEYS.CACHED_PRESET,
-          JSON.stringify({ id: firstPreset.id, data: firstPreset.data })
-        );
-      } catch (_) {}
+      safeStorage.setJSON(STORAGE_KEYS.CACHED_PRESET, { id: firstPreset.id, data: firstPreset.data });
     }
 
     async function persistStylePresetOrder(orderedPresets) {
@@ -2090,7 +2094,7 @@
       if (!stillExists) state.activePresetId = "";
 
       if (allPresets.length === 0) {
-        stylePresetListEl.innerHTML = `<div class="text-xs text-neutral-500 text-center py-10 px-3">目前沒有雲端樣式方案</div>`;
+        stylePresetListEl.innerHTML = `<div class="text-xs ui-muted text-center py-10 px-3">目前沒有雲端樣式方案</div>`;
         return;
       }
 
@@ -2146,23 +2150,12 @@
           data: d.data() || {}
         }));
 
-        const allPresets = getAllStylePresets();
-        const firstPreset = allPresets[0] || null;
-        if (firstPreset) {
-          try {
-            localStorage.setItem(STORAGE_KEYS.CACHED_PRESET, JSON.stringify({ id: firstPreset.id, data: firstPreset.data }));
-          } catch (_) {}
-        }
+        const firstPreset = getAllStylePresets()[0] || null;
+        syncFirstPresetCache();
 
-        if (autoApplyFirst && firstPreset) {
-          let hasCustom = false;
-          try {
-            hasCustom = Boolean(localStorage.getItem(STORAGE_KEYS.APPEARANCE));
-          } catch (_) {}
-          if (!hasCustom) {
-            state.activePresetId = firstPreset.id;
-            applyStylePresetData(firstPreset.data, false);
-          }
+        if (autoApplyFirst && firstPreset && !safeStorage.get(STORAGE_KEYS.APPEARANCE)) {
+          state.activePresetId = firstPreset.id;
+          applyStylePresetData(firstPreset.data, false);
         }
 
         renderStylePresetList();
@@ -2174,51 +2167,39 @@
     }
 
     async function saveStylePresetToCloud(rawName) {
-      if (!db) {
-        showToast("尚未連線至雲端資料庫", "error");
-        return "";
-      }
-      const cleanName = String(rawName || "").trim().replace(/\//g, "／");
-      if (!cleanName) {
-        showToast("請輸入樣式方案名稱", "warn");
-        return "";
-      }
-
-      try {
-        const targetRef = doc(db, STYLE_PRESETS_COLLECTION, cleanName);
-        const existing = await getDoc(targetRef);
-        let targetOrder = null;
-
-        if (existing.exists()) {
-          const ok = await showConfirmModal({
-            title: "覆蓋同名樣式方案？",
-            message: `雲端樣式方案「${cleanName}」已存在，是否確定以目前設定覆蓋？`,
-            confirmText: "覆蓋儲存"
-          });
-          if (!ok) return "";
-          const existingOrder = existing.data()?.order;
-          if (typeof existingOrder === "number" && Number.isFinite(existingOrder)) {
-            targetOrder = existingOrder;
+      const cleanName = await writeDocWithConfirm(
+        STYLE_PRESETS_COLLECTION,
+        rawName,
+        (_, existing) => {
+          let targetOrder = null;
+          if (existing.exists()) {
+            const existingOrder = existing.data()?.order;
+            if (typeof existingOrder === "number" && Number.isFinite(existingOrder)) {
+              targetOrder = existingOrder;
+            }
+          } else {
+            const allPresets = getAllStylePresets();
+            const maxOrder = allPresets.reduce((max, p) => {
+              const o = p.data?.order;
+              return typeof o === "number" && Number.isFinite(o) ? Math.max(max, o) : max;
+            }, -1);
+            targetOrder = Math.max(allPresets.length, maxOrder + 1);
           }
-        } else {
-          const allPresets = getAllStylePresets();
-          const maxOrder = allPresets.reduce((max, p) => {
-            const o = p.data?.order;
-            return typeof o === "number" && Number.isFinite(o) ? Math.max(max, o) : max;
-          }, -1);
-          targetOrder = Math.max(allPresets.length, maxOrder + 1);
+          return buildStylePresetPayload(targetOrder);
+        },
+        {
+          emptyWarn: "請輸入樣式方案名稱",
+          confirmTitle: "覆蓋同名樣式方案？",
+          confirmMessage: (id) => `雲端樣式方案「${id}」已存在，是否確定以目前設定覆蓋？`,
+          errorPrefix: "儲存樣式方案失敗"
         }
+      );
+      if (!cleanName) return "";
 
-        await setDoc(targetRef, buildStylePresetPayload(targetOrder));
-        state.activePresetId = cleanName;
-        await loadStylePresets({ silent: true });
-        showToast(`已儲存雲端樣式方案：${cleanName}`, "success");
-        return cleanName;
-      } catch (err) {
-        console.error("儲存雲端樣式方案失敗:", err);
-        showToast(`儲存樣式方案失敗：${err.message || err}`, "error");
-        return "";
-      }
+      state.activePresetId = cleanName;
+      await loadStylePresets({ silent: true });
+      showToast(`已儲存雲端樣式方案：${cleanName}`, "success");
+      return cleanName;
     }
 
     async function deleteStylePresetFromCloud(presetId) {
@@ -2354,34 +2335,6 @@
       editorMoreDrawer.classList.toggle("hidden");
     });
 
-    document.getElementById("btn-new-transcript").addEventListener("click", async () => {
-      if (state.editorDirty) {
-        const ok = await showConfirmModal({
-          title: "清空目前內容？",
-          message: "目前編輯中有尚未儲存的變更，確定要開新空白謄本嗎？",
-          confirmText: "開啟空白"
-        });
-        if (!ok) return;
-      }
-      openFullscreenEditor({ title: "", content: "", docId: "", isBlank: true });
-    });
-
-    document.getElementById("btn-preload-current").addEventListener("click", async () => {
-      if (state.editorDirty) {
-        const ok = await showConfirmModal({
-          title: "載入目前投影內容？",
-          message: "目前編輯中有尚未儲存的變更，確定要以主畫面投影內容覆蓋嗎？",
-          confirmText: "載入覆蓋"
-        });
-        if (!ok) return;
-      }
-      openFullscreenEditor({
-        title: state.activeDoc.title,
-        content: state.activeDoc.rawContent,
-        docId: state.activeDoc.source === "transcript" ? state.activeDoc.id : ""
-      });
-    });
-
     document.getElementById("btn-export-txt").addEventListener("click", () => {
       const title = editorTitleEl.value.trim() || "未命名謄本";
       const body = editorContentEl.value;
@@ -2444,8 +2397,8 @@
     }
 
     function closeMenu() {
-      cancelDocHoldAction(false);
-      cancelPresetHoldDelete(false);
+      docHoldController.cancel(false);
+      presetHoldController.cancel(false);
       state.menuOpen = false;
       menuOverlay.classList.add("hidden");
       menuOverlay.classList.remove("flex");
@@ -2453,12 +2406,7 @@
 
     function switchTab(tabName) {
       document.querySelectorAll(".tab-btn").forEach((btn) => {
-        const active = btn.dataset.tab === tabName;
-        btn.className = `tab-btn px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2 transition shrink-0 flex items-center gap-1.5 ${
-          active
-            ? "border-amber-400 text-amber-300"
-            : "border-transparent text-neutral-400 hover:text-neutral-200"
-        }`;
+        btn.setAttribute("aria-selected", String(btn.dataset.tab === tabName));
       });
       document.querySelectorAll(".tab-panel").forEach((panel) => {
         panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
@@ -2515,14 +2463,6 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    btnOpenFullscreenEditor.addEventListener("click", () => {
-      openFullscreenEditor({
-        title: state.activeDoc.title,
-        content: state.activeDoc.rawContent,
-        docId: state.activeDoc.source === "transcript" ? state.activeDoc.id : ""
-      });
-    });
-
     // 分頁 1：文本來源分頁切換
     textSourceTabs.addEventListener("click", (e) => {
       const btn = e.target.closest(".source-tab-btn");
@@ -2530,78 +2470,27 @@
     });
 
     // 文本清單：長按刪除（3s）與長按存成正本（5s）
-    let holdActionCtx = null;
-
-    function cancelDocHoldAction(showNotice = true) {
-      if (!holdActionCtx) return;
-      clearInterval(holdActionCtx.tickTimer);
-      clearTimeout(holdActionCtx.doneTimer);
-      const { btn, defaultLabel, durationSec } = holdActionCtx;
-      if (btn) {
-        btn.classList.remove("is-holding");
-        const labelEl = btn.querySelector(".hold-label");
-        if (labelEl) labelEl.textContent = defaultLabel;
-      }
-      holdActionCtx = null;
-      if (showNotice) {
-        showToast(`需按住超過 ${durationSec} 秒才會執行`, "info");
-      }
-    }
-
-    firestoreListEl.addEventListener("pointerdown", (e) => {
-      const holdBtn = e.target.closest('[data-action="delete-doc"], [data-action="promote-doc"]');
-      if (!holdBtn) return;
-      if (e.button !== undefined && e.button !== 0) return;
-      e.stopPropagation();
-      e.preventDefault();
-
-      const card = holdBtn.closest("[data-doc-id]");
-      if (!card) return;
-      const docId = card.dataset.docId;
-      const action = holdBtn.dataset.action;
-      const isPromote = action === "promote-doc";
-      const durationSec = isPromote ? 5 : 3;
-      const defaultLabel = isPromote ? "存成正本" : "刪除";
-
-      cancelDocHoldAction(false);
-      holdBtn.classList.add("is-holding");
-      const labelEl = holdBtn.querySelector(".hold-label");
-      let remain = durationSec;
-      if (labelEl) labelEl.textContent = `按住 ${remain}s`;
-
-      const tickTimer = setInterval(() => {
-        remain -= 1;
-        if (remain > 0 && labelEl) {
-          labelEl.textContent = `按住 ${remain}s`;
-        }
-      }, 1000);
-
-      const doneTimer = setTimeout(async () => {
-        clearInterval(tickTimer);
-        holdBtn.classList.remove("is-holding");
-        if (labelEl) labelEl.textContent = defaultLabel;
-        holdActionCtx = null;
+    const docHoldController = bindHoldAction(firestoreListEl, {
+      selector: '[data-action="delete-doc"], [data-action="promote-doc"]',
+      getConfig(btn) {
+        const card = btn.closest("[data-doc-id]");
+        if (!card) return null;
+        const isPromote = btn.dataset.action === "promote-doc";
+        const durationSec = isPromote ? 5 : 3;
+        return {
+          durationSec,
+          defaultLabel: isPromote ? "存成正本" : "刪除",
+          cancelMessage: `需按住超過 ${durationSec} 秒才會執行`,
+          payload: { docId: card.dataset.docId, isPromote }
+        };
+      },
+      async onComplete({ docId, isPromote }) {
         if (isPromote) {
           await promoteTranscriptToMaster(docId);
         } else {
           await deleteTranscriptFromCloud(docId);
         }
-      }, durationSec * 1000);
-
-      holdActionCtx = { btn: holdBtn, tickTimer, doneTimer, defaultLabel, durationSec };
-    });
-
-    firestoreListEl.addEventListener("pointerup", () => {
-      if (holdActionCtx) cancelDocHoldAction(true);
-    });
-    firestoreListEl.addEventListener("pointerleave", () => {
-      if (holdActionCtx) cancelDocHoldAction(true);
-    });
-    firestoreListEl.addEventListener("pointercancel", () => {
-      if (holdActionCtx) cancelDocHoldAction(false);
-    });
-    firestoreListEl.addEventListener("contextmenu", (e) => {
-      if (e.target.closest(".btn-hold-action")) e.preventDefault();
+      }
     });
 
     firestoreListEl.addEventListener("click", (e) => {
@@ -2631,7 +2520,7 @@
     let dragPayload = null;
 
     firestoreListEl.addEventListener("dragstart", (e) => {
-      if (holdActionCtx || e.target.closest(".btn-hold-action")) {
+      if (docHoldController.isHolding() || e.target.closest(".btn-hold-action")) {
         e.preventDefault();
         return;
       }
@@ -2753,7 +2642,7 @@
         showToast("請先將經文拖入組合區", "warn");
         return;
       }
-      const title = comboTitleInput.value.trim() || state.comboItems.map((i) => i.title).join("・");
+      const title = state.comboItems.map((i) => i.title).join("・");
       setActiveDocument({
         id: "",
         title,
@@ -2761,32 +2650,12 @@
         source: "combo"
       });
       closeMenu();
-      showToast(`已套用組合「${title}」`, "success");
-    });
-
-    btnComboSave.addEventListener("click", async () => {
-      if (state.comboItems.length === 0) {
-        showToast("請先將經文拖入組合區", "warn");
-        return;
-      }
-      let title = comboTitleInput.value.trim();
-      if (!title) {
-        const prompted = await showPromptModal({
-          title: "命名組合雲端謄本",
-          message: "請輸入要儲存至雲端謄本庫的標題名稱：",
-          defaultValue: state.comboItems.map((i) => i.title).join("・"),
-          confirmText: "儲存謄本"
-        });
-        if (!prompted) return;
-        title = prompted.trim();
-        comboTitleInput.value = title;
-      }
-      await saveTranscriptToCloud(title, buildCombinedText());
+      showToast(`已直接投影組合「${title}」`, "success");
     });
 
     btnComboToEditor.addEventListener("click", () => {
       if (state.comboItems.length > 0) {
-        const title = comboTitleInput.value.trim() || state.comboItems.map((i) => i.title).join("・");
+        const title = state.comboItems.map((i) => i.title).join("・");
         openFullscreenEditor({
           title,
           content: buildCombinedText(),
@@ -2823,70 +2692,21 @@
     });
 
     // 投影配色主題清單：點選套用、長按 3 秒刪除雲端方案（前四項隱藏刪除鈕）
-    let presetHoldCtx = null;
-
-    function cancelPresetHoldDelete(showNotice = true) {
-      if (!presetHoldCtx) return;
-      clearInterval(presetHoldCtx.tickTimer);
-      clearTimeout(presetHoldCtx.doneTimer);
-      const { btn } = presetHoldCtx;
-      if (btn) {
-        btn.classList.remove("is-holding");
-        const labelEl = btn.querySelector(".hold-label");
-        if (labelEl) labelEl.textContent = "刪除";
-      }
-      presetHoldCtx = null;
-      if (showNotice) {
-        showToast("需按住超過 3 秒才會刪除樣式方案", "info");
-      }
-    }
-
-    stylePresetListEl.addEventListener("pointerdown", (e) => {
-      const delBtn = e.target.closest('[data-action="delete-preset"]');
-      if (!delBtn || delBtn.disabled) return;
-      if (e.button !== undefined && e.button !== 0) return;
-      e.stopPropagation();
-      e.preventDefault();
-
-      const card = delBtn.closest("[data-preset-id]");
-      if (!card || card.dataset.protected === "true") return;
-      const presetId = card.dataset.presetId;
-
-      cancelPresetHoldDelete(false);
-      delBtn.classList.add("is-holding");
-      const labelEl = delBtn.querySelector(".hold-label");
-      let remain = 3;
-      if (labelEl) labelEl.textContent = `按住 ${remain}s`;
-
-      const tickTimer = setInterval(() => {
-        remain -= 1;
-        if (remain > 0 && labelEl) {
-          labelEl.textContent = `按住 ${remain}s`;
-        }
-      }, 1000);
-
-      const doneTimer = setTimeout(async () => {
-        clearInterval(tickTimer);
-        delBtn.classList.remove("is-holding");
-        if (labelEl) labelEl.textContent = "刪除";
-        presetHoldCtx = null;
+    const presetHoldController = bindHoldAction(stylePresetListEl, {
+      selector: '[data-action="delete-preset"]',
+      getConfig(btn) {
+        const card = btn.closest("[data-preset-id]");
+        if (!card || card.dataset.protected === "true") return null;
+        return {
+          durationSec: 3,
+          defaultLabel: "刪除",
+          cancelMessage: "需按住超過 3 秒才會刪除樣式方案",
+          payload: card.dataset.presetId
+        };
+      },
+      async onComplete(presetId) {
         await deleteStylePresetFromCloud(presetId);
-      }, 3000);
-
-      presetHoldCtx = { btn: delBtn, tickTimer, doneTimer };
-    });
-
-    stylePresetListEl.addEventListener("pointerup", () => {
-      if (presetHoldCtx) cancelPresetHoldDelete(true);
-    });
-    stylePresetListEl.addEventListener("pointerleave", () => {
-      if (presetHoldCtx) cancelPresetHoldDelete(true);
-    });
-    stylePresetListEl.addEventListener("pointercancel", () => {
-      if (presetHoldCtx) cancelPresetHoldDelete(false);
-    });
-    stylePresetListEl.addEventListener("contextmenu", (e) => {
-      if (e.target.closest(".btn-hold-action")) e.preventDefault();
+      }
     });
 
     stylePresetListEl.addEventListener("click", (e) => {
@@ -2913,7 +2733,7 @@
     }
 
     stylePresetListEl.addEventListener("dragstart", (e) => {
-      if (presetHoldCtx || e.target.closest(".btn-hold-action")) {
+      if (presetHoldController.isHolding() || e.target.closest(".btn-hold-action")) {
         e.preventDefault();
         return;
       }
@@ -2988,14 +2808,21 @@
 
     appearancePreviewBox.addEventListener("click", (e) => {
       const targetEl = e.target.closest("[data-style-target]");
-      if (targetEl) {
-        selectStyleTarget(targetEl.dataset.styleTarget, true);
+      selectStyleTarget(targetEl ? targetEl.dataset.styleTarget : "bg", true);
+    });
+
+    function handleSharedStyleChange(e) {
+      const propKey = e.target.dataset.styleProp;
+      if (!propKey) return;
+
+      if (state.activeStyleTarget === "bg") {
+        if (propKey === "colorKey") {
+          state.appearance.bgColor = e.target.value;
+          applyAppearance(true);
+        }
+        return;
       }
-    });
 
-    sharedStylePanel.addEventListener("input", (e) => {
-      const propKey = e.target.dataset.styleProp;
-      if (!propKey) return;
       const cfg = STYLE_TARGETS[state.activeStyleTarget] || STYLE_TARGETS.sutra;
       const stateKey = cfg[propKey];
       if (!stateKey) return;
@@ -3003,24 +2830,10 @@
       const rawVal = e.target.value;
       state.appearance[stateKey] = e.target.dataset.numeric === "true" ? Number(rawVal) : rawVal;
       applyAppearance(true);
-    });
+    }
 
-    sharedStylePanel.addEventListener("change", (e) => {
-      const propKey = e.target.dataset.styleProp;
-      if (!propKey) return;
-      const cfg = STYLE_TARGETS[state.activeStyleTarget] || STYLE_TARGETS.sutra;
-      const stateKey = cfg[propKey];
-      if (!stateKey) return;
-
-      const rawVal = e.target.value;
-      state.appearance[stateKey] = e.target.dataset.numeric === "true" ? Number(rawVal) : rawVal;
-      applyAppearance(true);
-    });
-
-    inputBgColor.addEventListener("input", (e) => {
-      state.appearance.bgColor = e.target.value;
-      applyAppearance(true);
-    });
+    sharedStylePanel.addEventListener("input", handleSharedStyleChange);
+    sharedStylePanel.addEventListener("change", handleSharedStyleChange);
 
     selectPunctuation.addEventListener("change", (e) => {
       state.appearance.punctuation = e.target.value;
@@ -3031,26 +2844,6 @@
       state.appearance.autoScrollSpeed = Number(e.target.value);
       state.autoScrollPaused = false;
       applyAppearance(true);
-    });
-
-    btnResetAppearance.addEventListener("click", () => {
-      try {
-        localStorage.removeItem(STORAGE_KEYS.APPEARANCE);
-      } catch (_) {}
-      const firstPreset = getAllStylePresets()[0] || null;
-      if (firstPreset) {
-        state.appearance = { ...DEFAULT_APPEARANCE };
-        state.activePresetId = firstPreset.id;
-        applyStylePresetData(firstPreset.data, false);
-        renderStylePresetList();
-        showToast(`已恢復預設外觀（${firstPreset.id}）`, "info");
-      } else {
-        state.appearance = { ...DEFAULT_APPEARANCE };
-        state.activePresetId = "";
-        applyAppearance(false);
-        renderStylePresetList();
-        showToast("已恢復預設外觀設定", "info");
-      }
     });
 
     // 全域鍵盤快捷鍵分流（依目前所在層級執行，互不干擾）
@@ -3083,6 +2876,14 @@
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
         stage.scrollBy({ left: stage.clientWidth * 0.85, behavior: "smooth" });
+      } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+        e.preventDefault();
+        const delta = e.key === "ArrowUp" ? 0.5 : -0.5;
+        const nextSpeed = Math.max(0, Math.min(6, Math.round((state.appearance.autoScrollSpeed + delta) * 2) / 2));
+        state.appearance.autoScrollSpeed = nextSpeed;
+        state.autoScrollPaused = false;
+        applyAppearance(true);
+        showToast(nextSpeed > 0 ? `向左捲頁速度：${nextSpeed}x` : "已關閉自動捲頁", "info");
       }
     });
 
@@ -3110,17 +2911,15 @@
       renderComboPlatter();
       renderStylePresetList();
 
-      try {
-        const cached = JSON.parse(localStorage.getItem(STORAGE_KEYS.CACHED_DEFAULT) || "null");
-        if (cached?.content) {
-          setActiveDocument({
-            id: cached.id || DEFAULT_PRELOAD_NAME,
-            title: cached.title || DEFAULT_PRELOAD_NAME,
-            rawContent: cached.content,
-            source: cached.source || "master"
-          });
-        }
-      } catch (_) {}
+      const cached = safeStorage.getJSON(STORAGE_KEYS.CACHED_DEFAULT);
+      if (cached?.content) {
+        setActiveDocument({
+          id: cached.id || DEFAULT_PRELOAD_NAME,
+          title: cached.title || DEFAULT_PRELOAD_NAME,
+          rawContent: cached.content,
+          source: cached.source || "master"
+        });
+      }
 
       loadFirestoreCollection({ autoSelectDefault: true, silent: true });
       loadStylePresets({ autoApplyFirst: true, silent: true });
