@@ -645,6 +645,70 @@
     .preset-card.preset-insert-bottom {
       box-shadow: 0 3px 0 0 #fbbf24;
     }
+
+    /* ==========================================
+       聲學跟讀：已唸字標注樣式（零版面位移）與舞台微光指示點
+       ========================================== */
+    .sutra-char {
+      transition: color 0.16s ease, opacity 0.16s ease, text-shadow 0.16s ease, text-decoration-color 0.16s ease;
+    }
+
+    /* 樣式一：柔和淡化（預設，相容所有深淺投影主題） */
+    #sutra-content.voice-mark-fade .sutra-char.is-read {
+      opacity: 0.4;
+    }
+    #sutra-content.voice-mark-fade .sutra-char.is-current {
+      opacity: 1;
+      text-shadow: 0 0 14px currentColor;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+    }
+
+    /* 樣式二：暖金著色 */
+    #sutra-content.voice-mark-accent .sutra-char.is-read {
+      color: #f59e0b;
+      opacity: 0.78;
+    }
+    #sutra-content.voice-mark-accent .sutra-char.is-current {
+      color: #fbbf24;
+      opacity: 1;
+      text-shadow: 0 0 14px rgba(251, 191, 36, 0.7);
+    }
+
+    /* 樣式三：側線標記（保留原字色與亮度） */
+    #sutra-content.voice-mark-underline .sutra-char.is-read {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.22em;
+      text-decoration-color: rgba(245, 158, 11, 0.55);
+    }
+    #sutra-content.voice-mark-underline .sutra-char.is-current {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.22em;
+      text-decoration-color: #fbbf24;
+    }
+
+    /* 舞台角落微光指示點（僅於啟用麥克風跟讀時顯現） */
+    #voice-stage-dot {
+      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.25s ease;
+    }
+    #voice-stage-dot.is-pulse {
+      transform: scale(1.65);
+      background-color: #fbbf24;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.9);
+    }
+    #voice-stage-dot.is-page-turn {
+      transform: scale(1.9);
+      background-color: #38bdf8;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.95);
+    }
+    #voice-stage-dot.is-paused {
+      background-color: #737373;
+      box-shadow: none;
+      opacity: 0.55;
+    }
   </style>
 </head>
 <body class="ui-light">
@@ -655,9 +719,12 @@
   <div id="projector-shell">
     <aside id="sutra-title-rail" aria-label="經文標題"></aside>
     <main id="stage" aria-label="直式經文顯示區">
-      <article id="sutra-content"></article>
+      <article id="sutra-content" class="voice-mark-fade"></article>
     </main>
   </div>
+
+  <!-- 聲學跟讀舞台微光指示點（未啟用時隱藏，不干擾投影純粹感） -->
+  <div id="voice-stage-dot" class="hidden fixed bottom-4 left-4 z-30 w-2.5 h-2.5 rounded-full bg-emerald-400/80 shadow-[0_0_8px_rgba(52,211,153,0.7)] pointer-events-none" aria-hidden="true"></div>
 
   <!-- ==========================================
        1:1 全螢幕編輯層（共用主畫面行高、字型與配色變數）
@@ -751,6 +818,10 @@
           </button>
           <button data-tab="appearance" role="tab" aria-selected="false" class="tab-btn ui-tab px-4 py-2.5 text-sm font-medium rounded-t-lg transition shrink-0">
             字體與配色
+          </button>
+          <button data-tab="voice" role="tab" aria-selected="false" class="tab-btn ui-tab px-4 py-2.5 text-sm font-medium rounded-t-lg transition shrink-0 flex items-center gap-1.5">
+            <span>聲學跟讀</span>
+            <span id="voice-tab-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           </button>
         </div>
         <div class="flex items-center gap-2 pb-2 shrink-0">
@@ -947,6 +1018,154 @@
                 <div id="preview-sample-title" data-style-target="title" class="preview-line preview-title-line" title="點選調整標題字樣式">標題字</div>
                 <div id="preview-sample-sutra" data-style-target="sutra" class="preview-line preview-line-active" title="點選調整標準內文字樣式">標準內文字</div>
                 <div id="preview-sample-note" data-style-target="note" class="preview-line sutra-note-line" title="點選調整註解文字樣式">註解：點選文字或底面可調整樣式配色</div>
+                <div id="preview-sample-note-bg" data-style-target="note" class="preview-line sutra-note-line" title="點選調整註解文字樣式">註解：點按背景選背景顏色</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================
+             分頁 3：聲學跟讀（唇齒音高頻 ∩ 音量峰 → 推進已唸字標注 → 達頁尾字自動換頁）
+             ====================================== -->
+        <section id="tab-voice" class="tab-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+            <!-- 左欄：麥克風啟停、即時雙特徵監看與標注進度 -->
+            <div class="ui-surface flex flex-col justify-between gap-4 rounded-2xl border p-4">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b ui-border">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <h3 class="text-sm font-medium ui-text">聲學雙條件引擎</h3>
+                    <span id="voice-status-badge" class="ui-btn ui-muted text-[11px] px-2 py-0.5 rounded-full shrink-0">待命中</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button id="btn-voice-calibrate" type="button"
+                      class="ui-btn px-2.5 py-1.5 rounded-lg text-xs transition" title="靜默 2.5 秒自動量測現場環境底噪並建議門檻">
+                      環境底噪校準
+                    </button>
+                    <button id="btn-voice-toggle" type="button"
+                      class="px-3.5 py-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-medium transition">
+                      啟用麥克風跟讀
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 雙特徵即時訊號監看條 -->
+                <div class="space-y-3.5">
+                  <!-- 特徵 A：音量峰 -->
+                  <div class="ui-card rounded-xl border p-3 space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="ui-text-secondary font-medium">條件 A：音量峰（RMS 起音突波）</span>
+                      <div class="flex items-center gap-2">
+                        <span id="voice-meter-vol-val" class="font-mono ui-accent">0</span>
+                        <span id="voice-led-vol" class="w-2.5 h-2.5 rounded-full bg-neutral-500/40 transition-colors" title="音量峰達標指示"></span>
+                      </div>
+                    </div>
+                    <div class="relative h-2.5 rounded-full bg-neutral-500/20 overflow-hidden">
+                      <div id="voice-meter-vol-bar" class="h-full bg-emerald-500 transition-[width] duration-75" style="width: 0%"></div>
+                      <div id="voice-meter-vol-marker" class="absolute top-0 bottom-0 w-0.5 bg-amber-400" style="left: 22%"></div>
+                    </div>
+                  </div>
+
+                  <!-- 特徵 B：唇齒音高頻特徵 -->
+                  <div class="ui-card rounded-xl border p-3 space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="ui-text-secondary font-medium">條件 B：唇齒高頻特徵（2.5k–8kHz）</span>
+                      <div class="flex items-center gap-2">
+                        <span id="voice-meter-high-val" class="font-mono ui-accent">0</span>
+                        <span id="voice-led-high" class="w-2.5 h-2.5 rounded-full bg-neutral-500/40 transition-colors" title="唇齒高頻達標指示"></span>
+                      </div>
+                    </div>
+                    <div class="relative h-2.5 rounded-full bg-neutral-500/20 overflow-hidden">
+                      <div id="voice-meter-high-bar" class="h-full bg-sky-500 transition-[width] duration-75" style="width: 0%"></div>
+                      <div id="voice-meter-high-marker" class="absolute top-0 bottom-0 w-0.5 bg-amber-400" style="left: 24%"></div>
+                    </div>
+                  </div>
+
+                  <!-- 交集命中與進度 -->
+                  <div class="ui-card rounded-xl border p-3 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                      <span id="voice-led-intersect" class="w-3 h-3 rounded-full bg-neutral-500/40 transition-all"></span>
+                      <div class="text-xs">
+                        <div class="ui-text font-medium">交集觸發（A ∩ B 換字訊號）</div>
+                        <div id="voice-intersect-hint" class="text-[11px] ui-muted">控制台開啟中僅測試燈號，關閉控制台後自動推進經文</div>
+                      </div>
+                    </div>
+                    <span id="voice-progress-text" class="ui-badge-accent text-xs font-mono px-2.5 py-1 rounded-full shrink-0">0 / 0 字</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 標注位置操作鈕 -->
+              <div class="flex flex-wrap items-center gap-2 pt-3 border-t ui-border">
+                <button id="btn-voice-step" type="button"
+                  class="px-3.5 py-2 rounded-lg bg-amber-500/90 hover:bg-amber-400 text-neutral-950 font-medium text-xs transition" title="模擬一次雙條件交集命中，驗證已唸標注與頁尾換頁">
+                  模擬換字（+1 字）
+                </button>
+                <button id="btn-voice-sync-page" type="button"
+                  class="ui-btn px-3 py-2 rounded-lg text-xs transition" title="將已唸標注對齊至目前投影畫面的第一個字">
+                  對齊目前頁首
+                </button>
+                <button id="btn-voice-reset" type="button"
+                  class="ui-btn ui-muted ui-btn-danger-hover px-3 py-2 rounded-lg text-xs transition">
+                  重設標注
+                </button>
+              </div>
+            </div>
+
+            <!-- 右欄：門檻參數與換頁／標注偏好（純本機儲存，不影響雲端 20 項樣式） -->
+            <div class="ui-surface-alt flex flex-col justify-between gap-4 rounded-2xl border p-4">
+              <div class="space-y-3.5">
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b ui-border">
+                  <h3 class="text-sm font-medium ui-text">靈敏度與標注設定</h3>
+                  <span class="text-[11px] ui-muted">本機記憶（不納入雲端樣式）</span>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="space-y-1">
+                    <div class="flex justify-between text-xs ui-text-secondary">
+                      <span>音量峰門檻（過濾靜音與環境低噪）</span>
+                      <span id="val-voice-vol-threshold" class="ui-accent font-mono">22</span>
+                    </div>
+                    <input id="range-voice-vol-threshold" type="range" min="5" max="80" step="1" value="22" class="w-full" />
+                  </div>
+
+                  <div class="space-y-1">
+                    <div class="flex justify-between text-xs ui-text-secondary">
+                      <span>唇齒高頻門檻（過濾純拖音與低頻敲擊）</span>
+                      <span id="val-voice-high-threshold" class="ui-accent font-mono">24</span>
+                    </div>
+                    <input id="range-voice-high-threshold" type="range" min="5" max="80" step="1" value="24" class="w-full" />
+                  </div>
+
+                  <div class="space-y-1">
+                    <div class="flex justify-between text-xs ui-text-secondary">
+                      <span>防連跳冷卻時間（最短換字間隔）</span>
+                      <span id="val-voice-cooldown" class="ui-accent font-mono">220 ms</span>
+                    </div>
+                    <input id="range-voice-cooldown" type="range" min="120" max="600" step="20" value="220" class="w-full" />
+                  </div>
+
+                  <div class="space-y-1">
+                    <label for="select-voice-mark-style" class="text-xs ui-text-secondary">已唸字標注樣式</label>
+                    <select id="select-voice-mark-style" class="ui-input w-full border rounded-lg px-2.5 py-2 text-xs sm:text-sm focus:outline-none">
+                      <option value="fade">柔和淡化＋當前字微光（推薦）</option>
+                      <option value="accent">暖金著色標注</option>
+                      <option value="underline">直行側線標記（保留原色）</option>
+                    </select>
+                  </div>
+
+                  <label class="ui-card flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 cursor-pointer">
+                    <div class="text-xs">
+                      <div class="ui-text font-medium">標注抵達頁尾字時自動換頁</div>
+                      <div class="text-[11px] ui-muted">自動平滑向左翻頁並將下一頁首字對齊右緣起點</div>
+                    </div>
+                    <input id="check-voice-auto-turn" type="checkbox" checked class="w-4 h-4 accent-amber-500 shrink-0" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="rounded-xl border ui-border p-3 text-[11px] ui-muted leading-relaxed">
+                提示：收音進行中於主畫面按 <span class="ui-accent font-mono">Space</span> 可暫停／恢復跟讀，按 <span class="ui-accent font-mono">PageDown</span> / <span class="ui-accent font-mono">PageUp</span> 人工翻頁時會自動對齊新頁首字，按 <span class="ui-accent font-mono">R</span> 可快速對齊目前頁首。
               </div>
             </div>
           </div>
@@ -1003,7 +1222,8 @@
     const MASTER_COLLECTION = "master_sutras";
     const TRANSCRIPT_COLLECTION = "User_transcript";
     const STYLE_PRESETS_COLLECTION = "style_presets";
-    const DEFAULT_PRELOAD_NAME = "使用說明";
+    const DEFAULT_PRELOAD_NAME = "使用說明持續修訂版";
+    const DEFAULT_PRELOAD_SOURCE = "transcript";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBfkLUJJthZI5-lPyPeKJTfab77UVeff2o",
@@ -1033,7 +1253,8 @@
       APPEARANCE: "pj_sutra_appearance_v1",
       CACHED_DEFAULT: "pj_sutra_cached_default_v1",
       CACHED_PRESET: "pj_sutra_cached_preset_v1",
-      UI_THEME: "pj_sutra_ui_theme_v1"
+      UI_THEME: "pj_sutra_ui_theme_v1",
+      VOICE_CONFIG: "pj_sutra_voice_config_v1"
     };
 
     // 本機儲存安全封裝（避免私密瀏覽或容量受限時拋出例外）
@@ -1159,7 +1380,20 @@
       },
       comboItems: [],
       stylePresets: [],
-      activePresetId: ""
+      activePresetId: "",
+      voice: {
+        listening: false,
+        paused: false,
+        calibrating: false,
+        turningPage: false,
+        cursorIdx: -1,
+        volumeThreshold: 22,
+        fricativeThreshold: 24,
+        cooldownMs: 220,
+        intersectWindowMs: 140,
+        markStyle: "fade",
+        autoPageTurn: true
+      }
     };
 
     // ==========================================
@@ -1168,6 +1402,8 @@
     const stage = document.getElementById("stage");
     const sutraTitleRail = document.getElementById("sutra-title-rail");
     const sutraContent = document.getElementById("sutra-content");
+    const voiceStageDot = document.getElementById("voice-stage-dot");
+    const voiceTabDot = document.getElementById("voice-tab-dot");
 
     const fullscreenEditorLayer = document.getElementById("fullscreen-editor-layer");
     const editorTitleEl = document.getElementById("editor-title");
@@ -1217,6 +1453,31 @@
     const rangeAutoscroll = document.getElementById("range-autoscroll");
     const valAutoscroll = document.getElementById("val-autoscroll");
     const appearancePreviewBox = document.getElementById("appearance-preview-box");
+
+    const voiceStatusBadge = document.getElementById("voice-status-badge");
+    const btnVoiceCalibrate = document.getElementById("btn-voice-calibrate");
+    const btnVoiceToggle = document.getElementById("btn-voice-toggle");
+    const voiceMeterVolVal = document.getElementById("voice-meter-vol-val");
+    const voiceMeterVolBar = document.getElementById("voice-meter-vol-bar");
+    const voiceMeterVolMarker = document.getElementById("voice-meter-vol-marker");
+    const voiceLedVol = document.getElementById("voice-led-vol");
+    const voiceMeterHighVal = document.getElementById("voice-meter-high-val");
+    const voiceMeterHighBar = document.getElementById("voice-meter-high-bar");
+    const voiceMeterHighMarker = document.getElementById("voice-meter-high-marker");
+    const voiceLedHigh = document.getElementById("voice-led-high");
+    const voiceLedIntersect = document.getElementById("voice-led-intersect");
+    const voiceProgressText = document.getElementById("voice-progress-text");
+    const btnVoiceStep = document.getElementById("btn-voice-step");
+    const btnVoiceSyncPage = document.getElementById("btn-voice-sync-page");
+    const btnVoiceReset = document.getElementById("btn-voice-reset");
+    const rangeVoiceVolThreshold = document.getElementById("range-voice-vol-threshold");
+    const valVoiceVolThreshold = document.getElementById("val-voice-vol-threshold");
+    const rangeVoiceHighThreshold = document.getElementById("range-voice-high-threshold");
+    const valVoiceHighThreshold = document.getElementById("val-voice-high-threshold");
+    const rangeVoiceCooldown = document.getElementById("range-voice-cooldown");
+    const valVoiceCooldown = document.getElementById("val-voice-cooldown");
+    const selectVoiceMarkStyle = document.getElementById("select-voice-mark-style");
+    const checkVoiceAutoTurn = document.getElementById("check-voice-auto-turn");
 
     const confirmModal = document.getElementById("confirm-modal");
     const confirmModalTitle = document.getElementById("confirm-modal-title");
@@ -1596,6 +1857,8 @@
     // 6. 主投影舞台渲染（標點模式、「標題：」與「註：」解析）
     // ==========================================
     const PUNCTUATION_REGEX = /[，。、；：？！「」『』（）《》〈〉【】…—,.!?;:"'()\[\]]+/g;
+    const NON_SPOKEN_CHAR_REGEX = /^[\s\u3000，。、；：？！「」『』（）《》〈〉【】…—,.!?;:"'()\[\]・●○◇◆□■※－–-]$/;
+    let stageCharEls = [];
 
     function formatTextByPunctuation(text, mode) {
       if (!text || mode === "keep") return text;
@@ -1608,13 +1871,41 @@
       return text;
     }
 
-    function renderStageWith(titleText, rawContent) {
+    function appendTrackableText(container, text, charCollector) {
+      const str = String(text || "");
+      if (!charCollector) {
+        container.appendChild(document.createTextNode(str));
+        return;
+      }
+      let plainBuf = "";
+      const flushPlain = () => {
+        if (!plainBuf) return;
+        container.appendChild(document.createTextNode(plainBuf));
+        plainBuf = "";
+      };
+      for (const ch of str) {
+        if (NON_SPOKEN_CHAR_REGEX.test(ch)) {
+          plainBuf += ch;
+        } else {
+          flushPlain();
+          const span = document.createElement("span");
+          span.className = "sutra-char";
+          span.textContent = ch;
+          container.appendChild(span);
+          charCollector.push(span);
+        }
+      }
+      flushPlain();
+    }
+
+    function renderStageWith(titleText, rawContent, { trackChars = true } = {}) {
       const cleanTitle = String(titleText || "").trim();
       sutraTitleRail.textContent = cleanTitle;
 
       const mode = state.appearance.punctuation;
       const lines = String(rawContent || "").replace(/\r\n/g, "\n").split("\n");
       const fragment = document.createDocumentFragment();
+      const collectedChars = trackChars ? [] : null;
 
       lines.forEach((rawLine) => {
         const trimmed = rawLine.trim();
@@ -1632,12 +1923,12 @@
         if (titleMatch) {
           const div = document.createElement("div");
           div.className = "sutra-title-line";
-          div.textContent = titleMatch[1] || " ";
+          appendTrackableText(div, titleMatch[1] || " ", collectedChars);
           fragment.appendChild(div);
           return;
         }
 
-        // 整行註解（以「註：」開頭，直排靠下對齊）
+        // 整行註解（以「註：」開頭，直排靠下對齊；註解不納入誦念跟讀字元）
         const fullNoteMatch = trimmed.match(/^註\s*[：:]\s*(.*)$/);
         if (fullNoteMatch) {
           const div = document.createElement("div");
@@ -1653,7 +1944,7 @@
           const sutraPart = rawLine.slice(0, inlineNoteIdx);
           const notePart = rawLine.slice(inlineNoteIdx).replace(/^註\s*[：:]\s*/, "");
           const div = document.createElement("div");
-          div.textContent = formatTextByPunctuation(sutraPart, mode);
+          appendTrackableText(div, formatTextByPunctuation(sutraPart, mode), collectedChars);
           const noteSpan = document.createElement("span");
           noteSpan.className = "sutra-note-inline";
           noteSpan.textContent = formatTextByPunctuation(notePart, mode);
@@ -1664,19 +1955,30 @@
 
         // 一般經文行
         const div = document.createElement("div");
-        div.textContent = formatTextByPunctuation(rawLine, mode) || " ";
+        const formatted = formatTextByPunctuation(rawLine, mode);
+        if (formatted) {
+          appendTrackableText(div, formatted, collectedChars);
+        } else {
+          div.textContent = " ";
+        }
         fragment.appendChild(div);
       });
 
       sutraContent.replaceChildren(fragment);
+      if (trackChars) {
+        stageCharEls = collectedChars;
+        applyVoiceAnnotations();
+      }
     }
 
     function renderStage() {
-      renderStageWith(state.activeDoc.title, state.activeDoc.rawContent);
+      renderStageWith(state.activeDoc.title, state.activeDoc.rawContent, { trackChars: true });
     }
 
     function setActiveDocument({ id = "", title = "", rawContent = "", source = "master" } = {}) {
       state.activeDoc = { id, title, rawContent, source };
+      state.voice.cursorIdx = -1;
+      state.voice.turningPage = false;
       renderStage();
       stage.scrollLeft = 0;
     }
@@ -1813,9 +2115,10 @@
         );
 
         const defaultDoc =
+          state.transcriptDocs.find((d) => d.title === DEFAULT_PRELOAD_NAME || d.id === DEFAULT_PRELOAD_NAME) ||
           state.masterDocs.find((d) => d.title === DEFAULT_PRELOAD_NAME || d.id === DEFAULT_PRELOAD_NAME) ||
-          state.masterDocs[0] ||
           state.transcriptDocs[0] ||
+          state.masterDocs[0] ||
           null;
 
         if (defaultDoc) {
@@ -1826,7 +2129,11 @@
             source: defaultDoc.source
           });
 
-          if (autoSelectDefault && !state.activeDoc.rawContent) {
+          const isStillPreloadDoc =
+            !state.activeDoc.rawContent ||
+            (state.activeDoc.id === defaultDoc.id && state.activeDoc.source === defaultDoc.source);
+
+          if (autoSelectDefault && isStillPreloadDoc) {
             setActiveDocument({
               id: defaultDoc.id,
               title: defaultDoc.title,
@@ -2275,7 +2582,7 @@
       if (!state.editorOpen || state.editorPeeking) return;
       state.editorPeeking = true;
       const scrollRatio = editorContentEl.scrollLeft;
-      renderStageWith(editorTitleEl.value.trim(), editorContentEl.value);
+      renderStageWith(editorTitleEl.value.trim(), editorContentEl.value, { trackChars: false });
       stage.scrollLeft = scrollRatio;
       fullscreenEditorLayer.classList.add("editor-peeking");
     }
@@ -2846,6 +3153,523 @@
       applyAppearance(true);
     });
 
+    // ==========================================
+    // 11.5 聲學跟讀與頁尾自動換頁引擎（Web Audio API：唇齒音高頻 ∩ 音量峰）
+    // ==========================================
+    const audioEngine = {
+      ctx: null,
+      stream: null,
+      source: null,
+      analyser: null,
+      timeData: null,
+      freqData: null,
+      rafId: 0,
+      emaVol: 0,
+      lastVolPeakTs: 0,
+      lastLabiodentalTs: 0,
+      lastTriggerTs: 0,
+      intersectFlashTimer: 0,
+      stageDotTimer: 0,
+      pageTurnTimer: 0,
+      calibVols: [],
+      calibHighs: []
+    };
+
+    function applyVoiceMarkClass() {
+      sutraContent.classList.remove("voice-mark-fade", "voice-mark-accent", "voice-mark-underline");
+      const mode = state.voice.markStyle;
+      sutraContent.classList.add(
+        mode === "accent" ? "voice-mark-accent" : mode === "underline" ? "voice-mark-underline" : "voice-mark-fade"
+      );
+    }
+
+    function updateVoiceProgressUI() {
+      const total = stageCharEls.length;
+      const current = Math.max(0, Math.min(total, state.voice.cursorIdx + 1));
+      if (voiceProgressText) {
+        voiceProgressText.textContent = `${current} / ${total} 字`;
+      }
+    }
+
+    function applyVoiceAnnotations() {
+      applyVoiceMarkClass();
+      const total = stageCharEls.length;
+      if (state.voice.cursorIdx >= total) {
+        state.voice.cursorIdx = total - 1;
+      }
+      const cur = state.voice.cursorIdx;
+      for (let i = 0; i < total; i++) {
+        const el = stageCharEls[i];
+        el.classList.toggle("is-read", i <= cur);
+        el.classList.toggle("is-current", i === cur);
+      }
+      updateVoiceProgressUI();
+    }
+
+    function flashStageDot(type = "pulse") {
+      if (!voiceStageDot || !state.voice.listening) return;
+      voiceStageDot.classList.remove("is-pulse", "is-page-turn");
+      void voiceStageDot.offsetWidth;
+      voiceStageDot.classList.add(type === "page" ? "is-page-turn" : "is-pulse");
+      clearTimeout(audioEngine.stageDotTimer);
+      audioEngine.stageDotTimer = setTimeout(() => {
+        voiceStageDot.classList.remove("is-pulse", "is-page-turn");
+      }, type === "page" ? 420 : 180);
+    }
+
+    function scrollCharToPageStart(charEl) {
+      if (!charEl) return;
+      const stageRect = stage.getBoundingClientRect();
+      const charRect = charEl.getBoundingClientRect();
+      const padRight = parseFloat(getComputedStyle(sutraContent).paddingRight) || 24;
+      const targetRight = stageRect.right - padRight;
+      const deltaLeft = charRect.right - targetRight;
+      if (Math.abs(deltaLeft) > 2) {
+        stage.scrollBy({ left: deltaLeft, behavior: "smooth" });
+      }
+    }
+
+    function checkEndOfPageAndTurn(curIdx) {
+      if (!state.voice.autoPageTurn || state.voice.turningPage) return;
+      const curEl = stageCharEls[curIdx];
+      if (!curEl) return;
+
+      const stageRect = stage.getBoundingClientRect();
+      const curRect = curEl.getBoundingClientRect();
+      const nextEl = stageCharEls[curIdx + 1] || null;
+      const edgeTolerance = 6;
+
+      // 判定是否抵達目前畫面最左側之「頁尾字」（下一字已超出左邊界，或當前字已貼近／越過左邊界）
+      const nextBeyondLeft = nextEl && nextEl.getBoundingClientRect().left < stageRect.left + edgeTolerance;
+      const curBeyondLeft = curRect.left < stageRect.left + edgeTolerance && curRect.right < stageRect.right;
+
+      if (!nextBeyondLeft && !curBeyondLeft) return;
+
+      const alignTarget = nextBeyondLeft ? nextEl : curEl;
+      state.voice.turningPage = true;
+      flashStageDot("page");
+
+      clearTimeout(audioEngine.pageTurnTimer);
+      // 保留 140ms 讓頁尾字標注先被看見，再平滑翻頁並對齊下一頁首字至右緣起點
+      setTimeout(() => {
+        scrollCharToPageStart(alignTarget);
+        audioEngine.pageTurnTimer = setTimeout(() => {
+          state.voice.turningPage = false;
+        }, 520);
+      }, 140);
+    }
+
+    function advanceVoiceChar() {
+      const total = stageCharEls.length;
+      if (total === 0) return;
+
+      const prevIdx = state.voice.cursorIdx;
+      const nextIdx = prevIdx + 1;
+      if (nextIdx >= total) {
+        showToast("已誦至經文結尾", "info");
+        return;
+      }
+
+      if (prevIdx >= 0 && stageCharEls[prevIdx]) {
+        stageCharEls[prevIdx].classList.remove("is-current");
+        stageCharEls[prevIdx].classList.add("is-read");
+      }
+
+      state.voice.cursorIdx = nextIdx;
+      const curEl = stageCharEls[nextIdx];
+      if (curEl) {
+        curEl.classList.add("is-read", "is-current");
+      }
+      updateVoiceProgressUI();
+      flashStageDot("pulse");
+      checkEndOfPageAndTurn(nextIdx);
+    }
+
+    function syncCursorToVisiblePageStart(showNotice = true) {
+      const total = stageCharEls.length;
+      if (total === 0) return;
+
+      const stageRect = stage.getBoundingClientRect();
+      let firstVisibleIdx = -1;
+      for (let i = 0; i < total; i++) {
+        const rect = stageCharEls[i].getBoundingClientRect();
+        if (rect.right <= stageRect.right + 6 && rect.left >= stageRect.left - 4) {
+          firstVisibleIdx = i;
+          break;
+        }
+      }
+      if (firstVisibleIdx === -1) {
+        firstVisibleIdx = 0;
+      }
+
+      state.voice.cursorIdx = firstVisibleIdx - 1;
+      state.voice.turningPage = false;
+      applyVoiceAnnotations();
+      if (showNotice) {
+        showToast(`已將標注對齊至目前頁首（第 ${firstVisibleIdx + 1} 字前）`, "info");
+      }
+    }
+
+    function resetVoiceCursor(scrollToStart = true) {
+      state.voice.cursorIdx = -1;
+      state.voice.turningPage = false;
+      applyVoiceAnnotations();
+      if (scrollToStart) {
+        stage.scrollTo({ left: 0, behavior: "smooth" });
+      }
+    }
+
+    function syncVoiceControls() {
+      const v = state.voice;
+      rangeVoiceVolThreshold.value = v.volumeThreshold;
+      valVoiceVolThreshold.textContent = String(v.volumeThreshold);
+      voiceMeterVolMarker.style.left = `${Math.min(100, Math.max(0, v.volumeThreshold))}%`;
+
+      rangeVoiceHighThreshold.value = v.fricativeThreshold;
+      valVoiceHighThreshold.textContent = String(v.fricativeThreshold);
+      voiceMeterHighMarker.style.left = `${Math.min(100, Math.max(0, v.fricativeThreshold))}%`;
+
+      rangeVoiceCooldown.value = v.cooldownMs;
+      valVoiceCooldown.textContent = `${v.cooldownMs} ms`;
+
+      selectVoiceMarkStyle.value = v.markStyle;
+      checkVoiceAutoTurn.checked = v.autoPageTurn;
+      applyVoiceMarkClass();
+      updateVoiceProgressUI();
+    }
+
+    function updateVoiceStatusUI() {
+      const { listening, paused, calibrating } = state.voice;
+      voiceTabDot.classList.toggle("hidden", !listening);
+      voiceStageDot.classList.toggle("hidden", !listening);
+      voiceStageDot.classList.toggle("is-paused", listening && paused);
+
+      if (calibrating) {
+        voiceStatusBadge.textContent = "底噪校準中…";
+        voiceStatusBadge.className = "ui-badge-accent text-[11px] px-2 py-0.5 rounded-full shrink-0";
+      } else if (listening && paused) {
+        voiceStatusBadge.textContent = "已暫停收音";
+        voiceStatusBadge.className = "ui-btn ui-muted text-[11px] px-2 py-0.5 rounded-full shrink-0";
+      } else if (listening) {
+        voiceStatusBadge.textContent = "收音監聽中";
+        voiceStatusBadge.className = "bg-emerald-500/20 text-emerald-500 text-[11px] px-2 py-0.5 rounded-full shrink-0 font-medium";
+      } else {
+        voiceStatusBadge.textContent = "待命中";
+        voiceStatusBadge.className = "ui-btn ui-muted text-[11px] px-2 py-0.5 rounded-full shrink-0";
+      }
+
+      if (listening) {
+        btnVoiceToggle.textContent = "停止麥克風跟讀";
+        btnVoiceToggle.className = "px-3.5 py-1.5 rounded-lg bg-red-600/90 hover:bg-red-500 text-white text-xs font-medium transition";
+      } else {
+        btnVoiceToggle.textContent = "啟用麥克風跟讀";
+        btnVoiceToggle.className = "px-3.5 py-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-medium transition";
+      }
+    }
+
+    function saveVoiceSettings() {
+      const { volumeThreshold, fricativeThreshold, cooldownMs, markStyle, autoPageTurn } = state.voice;
+      safeStorage.setJSON(STORAGE_KEYS.VOICE_CONFIG, {
+        volumeThreshold,
+        fricativeThreshold,
+        cooldownMs,
+        markStyle,
+        autoPageTurn
+      });
+    }
+
+    function loadVoiceSettings() {
+      const saved = safeStorage.getJSON(STORAGE_KEYS.VOICE_CONFIG);
+      if (saved && typeof saved === "object") {
+        if (Number.isFinite(Number(saved.volumeThreshold))) state.voice.volumeThreshold = Number(saved.volumeThreshold);
+        if (Number.isFinite(Number(saved.fricativeThreshold))) state.voice.fricativeThreshold = Number(saved.fricativeThreshold);
+        if (Number.isFinite(Number(saved.cooldownMs))) state.voice.cooldownMs = Number(saved.cooldownMs);
+        if (saved.markStyle === "fade" || saved.markStyle === "accent" || saved.markStyle === "underline") {
+          state.voice.markStyle = saved.markStyle;
+        }
+        if (typeof saved.autoPageTurn === "boolean") state.voice.autoPageTurn = saved.autoPageTurn;
+      }
+      syncVoiceControls();
+      updateVoiceStatusUI();
+    }
+
+    function flashIntersectLed() {
+      voiceLedIntersect.className = "w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.9)] transition-all scale-125";
+      clearTimeout(audioEngine.intersectFlashTimer);
+      audioEngine.intersectFlashTimer = setTimeout(() => {
+        voiceLedIntersect.className = "w-3 h-3 rounded-full bg-neutral-500/40 transition-all";
+      }, 190);
+    }
+
+    function voiceAnalysisLoop() {
+      if (!state.voice.listening || !audioEngine.analyser) return;
+
+      const { analyser, timeData, freqData, ctx } = audioEngine;
+      const now = performance.now();
+
+      // 1. 時域 RMS 音量與起音峰偵測
+      analyser.getFloatTimeDomainData(timeData);
+      let sumSq = 0;
+      for (let i = 0; i < timeData.length; i++) {
+        sumSq += timeData[i] * timeData[i];
+      }
+      const rms = Math.sqrt(sumSq / timeData.length);
+      const vol = Math.min(100, Math.round(Math.pow(rms, 0.65) * 165));
+      const prevEma = audioEngine.emaVol;
+      audioEngine.emaVol = prevEma * 0.9 + vol * 0.1;
+
+      const isVolPeak =
+        vol >= state.voice.volumeThreshold &&
+        vol > prevEma * 1.07 &&
+        vol - prevEma >= 1.8;
+
+      // 2. 頻域唇齒音／摩擦音高頻特徵偵測（2.5kHz–8kHz 相對 150Hz–1.4kHz 唱腔基音帶）
+      analyser.getByteFrequencyData(freqData);
+      const binHz = ctx.sampleRate / analyser.fftSize;
+      const lowStart = Math.max(1, Math.floor(150 / binHz));
+      const lowEnd = Math.min(freqData.length - 1, Math.ceil(1400 / binHz));
+      const highStart = Math.max(1, Math.floor(2500 / binHz));
+      const highEnd = Math.min(freqData.length - 1, Math.ceil(8000 / binHz));
+
+      let lowSum = 0;
+      for (let i = lowStart; i <= lowEnd; i++) lowSum += freqData[i];
+      const lowAvg = lowSum / Math.max(1, lowEnd - lowStart + 1);
+
+      let highSum = 0;
+      for (let i = highStart; i <= highEnd; i++) highSum += freqData[i];
+      const highAvg = highSum / Math.max(1, highEnd - highStart + 1);
+
+      const highRatio = highAvg / (lowAvg * 0.45 + 18);
+      const highScore = Math.min(100, Math.round(highRatio * 42 + Math.max(0, highAvg - 6) * 0.65));
+      const hasLabiodental = highScore >= state.voice.fricativeThreshold && highAvg >= 6;
+
+      // 若正執行環境底噪校準，收集樣本
+      if (state.voice.calibrating) {
+        audioEngine.calibVols.push(vol);
+        audioEngine.calibHighs.push(highScore);
+      }
+
+      // 3. 雙特徵短時間窗交集（涵蓋唇齒音略早於母音音量峰 30–100ms 之自然發音時序）
+      if (isVolPeak) audioEngine.lastVolPeakTs = now;
+      if (hasLabiodental) audioEngine.lastLabiodentalTs = now;
+
+      const winMs = state.voice.intersectWindowMs;
+      const volInWin = now - audioEngine.lastVolPeakTs <= winMs;
+      const highInWin = now - audioEngine.lastLabiodentalTs <= winMs;
+
+      // 更新控制台即時量表（僅於控制台開啟時繪製以節省效能）
+      if (state.menuOpen) {
+        voiceMeterVolVal.textContent = String(vol);
+        voiceMeterVolBar.style.width = `${vol}%`;
+        voiceLedVol.className = volInWin
+          ? "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] transition-colors"
+          : "w-2.5 h-2.5 rounded-full bg-neutral-500/40 transition-colors";
+
+        voiceMeterHighVal.textContent = String(highScore);
+        voiceMeterHighBar.style.width = `${highScore}%`;
+        voiceLedHigh.className = highInWin
+          ? "w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.9)] transition-colors"
+          : "w-2.5 h-2.5 rounded-full bg-neutral-500/40 transition-colors";
+      }
+
+      // 4. 交集命中且通過冷卻間隔 → 觸發換字
+      if (
+        !state.voice.calibrating &&
+        volInWin &&
+        highInWin &&
+        now - audioEngine.lastTriggerTs >= state.voice.cooldownMs
+      ) {
+        audioEngine.lastTriggerTs = now;
+        audioEngine.lastVolPeakTs = 0;
+        audioEngine.lastLabiodentalTs = 0;
+
+        if (state.menuOpen) {
+          flashIntersectLed();
+        } else if (!state.editorOpen && !state.voice.paused) {
+          advanceVoiceChar();
+        }
+      }
+
+      audioEngine.rafId = requestAnimationFrame(voiceAnalysisLoop);
+    }
+
+    async function startVoiceListening() {
+      if (state.voice.listening) return true;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("目前瀏覽器環境不支援麥克風收音", "error");
+        return false;
+      }
+
+      try {
+        let stream;
+        try {
+          // 關閉瀏覽器過度壓縮與降噪，保留唇齒音高頻細節與真實音量峰
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+          });
+        } catch (_) {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        }
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        if (ctx.state === "suspended") await ctx.resume();
+
+        const source = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.25;
+        source.connect(analyser);
+
+        audioEngine.ctx = ctx;
+        audioEngine.stream = stream;
+        audioEngine.source = source;
+        audioEngine.analyser = analyser;
+        audioEngine.timeData = new Float32Array(analyser.fftSize);
+        audioEngine.freqData = new Uint8Array(analyser.frequencyBinCount);
+        audioEngine.emaVol = 0;
+        audioEngine.lastVolPeakTs = 0;
+        audioEngine.lastLabiodentalTs = 0;
+        audioEngine.lastTriggerTs = 0;
+
+        state.voice.listening = true;
+        state.voice.paused = false;
+        updateVoiceStatusUI();
+        audioEngine.rafId = requestAnimationFrame(voiceAnalysisLoop);
+        showToast("已啟用麥克風聲學跟讀（關閉控制台後即開始推進）", "success");
+        return true;
+      } catch (err) {
+        console.error("麥克風啟動失敗:", err);
+        showToast(`無法啟用麥克風：${err.message || "請確認瀏覽器麥克風權限"}`, "error");
+        return false;
+      }
+    }
+
+    function stopVoiceListening(silent = false) {
+      cancelAnimationFrame(audioEngine.rafId);
+      audioEngine.rafId = 0;
+      if (audioEngine.source) {
+        try { audioEngine.source.disconnect(); } catch (_) {}
+      }
+      if (audioEngine.stream) {
+        audioEngine.stream.getTracks().forEach((t) => t.stop());
+      }
+      if (audioEngine.ctx) {
+        try { audioEngine.ctx.close(); } catch (_) {}
+      }
+      audioEngine.ctx = null;
+      audioEngine.stream = null;
+      audioEngine.source = null;
+      audioEngine.analyser = null;
+
+      state.voice.listening = false;
+      state.voice.paused = false;
+      state.voice.calibrating = false;
+
+      voiceMeterVolVal.textContent = "0";
+      voiceMeterVolBar.style.width = "0%";
+      voiceMeterHighVal.textContent = "0";
+      voiceMeterHighBar.style.width = "0%";
+      voiceLedVol.className = "w-2.5 h-2.5 rounded-full bg-neutral-500/40 transition-colors";
+      voiceLedHigh.className = "w-2.5 h-2.5 rounded-full bg-neutral-500/40 transition-colors";
+      updateVoiceStatusUI();
+
+      if (!silent) showToast("已停止麥克風跟讀", "info");
+    }
+
+    async function calibrateAmbientNoise() {
+      if (state.voice.calibrating) return;
+      if (!state.voice.listening) {
+        const started = await startVoiceListening();
+        if (!started) return;
+      }
+
+      state.voice.calibrating = true;
+      audioEngine.calibVols = [];
+      audioEngine.calibHighs = [];
+      btnVoiceCalibrate.disabled = true;
+      btnVoiceCalibrate.textContent = "請保持靜默 2.5s…";
+      updateVoiceStatusUI();
+
+      setTimeout(() => {
+        state.voice.calibrating = false;
+        btnVoiceCalibrate.disabled = false;
+        btnVoiceCalibrate.textContent = "環境底噪校準";
+
+        if (audioEngine.calibVols.length > 5) {
+          const pickP90 = (arr) => {
+            const sorted = [...arr].sort((a, b) => a - b);
+            return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.9))];
+          };
+          const ambVol = pickP90(audioEngine.calibVols);
+          const ambHigh = pickP90(audioEngine.calibHighs);
+
+          state.voice.volumeThreshold = Math.max(10, Math.min(75, Math.round(ambVol + 10)));
+          state.voice.fricativeThreshold = Math.max(10, Math.min(75, Math.round(ambHigh + 10)));
+          saveVoiceSettings();
+          syncVoiceControls();
+          showToast(
+            `底噪校準完成：音量門檻 ${state.voice.volumeThreshold}、唇齒高頻門檻 ${state.voice.fricativeThreshold}`,
+            "success"
+          );
+        }
+        updateVoiceStatusUI();
+      }, 2500);
+    }
+
+    // 聲學跟讀分頁事件綁定
+    btnVoiceToggle.addEventListener("click", () => {
+      if (state.voice.listening) {
+        stopVoiceListening(false);
+      } else {
+        startVoiceListening();
+      }
+    });
+
+    btnVoiceCalibrate.addEventListener("click", calibrateAmbientNoise);
+
+    btnVoiceStep.addEventListener("click", () => {
+      advanceVoiceChar();
+    });
+
+    btnVoiceSyncPage.addEventListener("click", () => {
+      syncCursorToVisiblePageStart(true);
+    });
+
+    btnVoiceReset.addEventListener("click", () => {
+      resetVoiceCursor(true);
+      showToast("已重設已唸字標注至起點", "info");
+    });
+
+    rangeVoiceVolThreshold.addEventListener("input", (e) => {
+      state.voice.volumeThreshold = Number(e.target.value);
+      syncVoiceControls();
+      saveVoiceSettings();
+    });
+
+    rangeVoiceHighThreshold.addEventListener("input", (e) => {
+      state.voice.fricativeThreshold = Number(e.target.value);
+      syncVoiceControls();
+      saveVoiceSettings();
+    });
+
+    rangeVoiceCooldown.addEventListener("input", (e) => {
+      state.voice.cooldownMs = Number(e.target.value);
+      syncVoiceControls();
+      saveVoiceSettings();
+    });
+
+    selectVoiceMarkStyle.addEventListener("change", (e) => {
+      state.voice.markStyle = e.target.value;
+      syncVoiceControls();
+      saveVoiceSettings();
+    });
+
+    checkVoiceAutoTurn.addEventListener("change", (e) => {
+      state.voice.autoPageTurn = e.target.checked;
+      saveVoiceSettings();
+    });
+
     // 全域鍵盤快捷鍵分流（依目前所在層級執行，互不干擾）
     window.addEventListener("keydown", (e) => {
       if (modalResolver) return;
@@ -2868,14 +3692,29 @@
 
       if (e.key === " ") {
         e.preventDefault();
-        state.autoScrollPaused = !state.autoScrollPaused;
-        showToast(state.autoScrollPaused ? "已暫停自動捲頁" : "繼續自動捲頁", "info");
-      } else if (e.key === "ArrowLeft") {
+        if (state.voice.listening) {
+          state.voice.paused = !state.voice.paused;
+          updateVoiceStatusUI();
+          showToast(state.voice.paused ? "已暫停聲學跟讀" : "繼續聲學跟讀", "info");
+        } else {
+          state.autoScrollPaused = !state.autoScrollPaused;
+          showToast(state.autoScrollPaused ? "已暫停自動捲頁" : "繼續自動捲頁", "info");
+        }
+      } else if (e.key === "ArrowLeft" || e.key === "PageDown") {
         e.preventDefault();
         stage.scrollBy({ left: -stage.clientWidth * 0.85, behavior: "smooth" });
-      } else if (e.key === "ArrowRight") {
+        if (state.voice.listening) {
+          setTimeout(() => syncCursorToVisiblePageStart(false), 480);
+        }
+      } else if (e.key === "ArrowRight" || e.key === "PageUp") {
         e.preventDefault();
         stage.scrollBy({ left: stage.clientWidth * 0.85, behavior: "smooth" });
+        if (state.voice.listening) {
+          setTimeout(() => syncCursorToVisiblePageStart(false), 480);
+        }
+      } else if ((e.key === "r" || e.key === "R") && state.voice.listening) {
+        e.preventDefault();
+        syncCursorToVisiblePageStart(true);
       } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
         e.preventDefault();
         const delta = e.key === "ArrowUp" ? 0.5 : -0.5;
@@ -2908,16 +3747,21 @@
     function init() {
       loadSavedUiTheme();
       loadSavedAppearance();
+      loadVoiceSettings();
       renderComboPlatter();
       renderStylePresetList();
 
       const cached = safeStorage.getJSON(STORAGE_KEYS.CACHED_DEFAULT);
-      if (cached?.content) {
+      if (
+        cached?.content &&
+        (cached.title === DEFAULT_PRELOAD_NAME || cached.id === DEFAULT_PRELOAD_NAME) &&
+        cached.source === DEFAULT_PRELOAD_SOURCE
+      ) {
         setActiveDocument({
           id: cached.id || DEFAULT_PRELOAD_NAME,
           title: cached.title || DEFAULT_PRELOAD_NAME,
           rawContent: cached.content,
-          source: cached.source || "master"
+          source: DEFAULT_PRELOAD_SOURCE
         });
       }
 
