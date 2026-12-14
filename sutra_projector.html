@@ -13,760 +13,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=LXGW+WenKai+TC:wght@300;400;700&family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+TC:wght@200..900&family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
 
-  <style>
-    :root {
-      --bg-color: #0b0b0c;
-      --text-color: #e8dec8;
-      --font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
-      --font-weight: 400;
-      --font-size: 42px;
-      --line-height: 1.9;
-      --letter-spacing: 0.14em;
-      --stage-padding-y: 8vh;
-      --stage-padding-x: 6vw;
-      --title-color: #e8dec8;
-      --title-font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
-      --title-font-weight: 400;
-      --title-font-size: 42px;
-      --title-line-height: 1.9;
-      --title-letter-spacing: 0.14em;
-      --note-color: #a8997c;
-      --note-font-family: "Noto Sans TC", sans-serif;
-      --note-font-weight: 400;
-      --note-font-size: 26px;
-      --note-line-height: 1.6;
-      --note-letter-spacing: 0.08em;
-
-      /* 操作介面語意變數（夜間模式） */
-      --ui-backdrop: rgba(0, 0, 0, 0.75);
-      --ui-panel: rgba(23, 23, 23, 0.95);
-      --ui-nav: rgba(10, 10, 10, 0.4);
-      --ui-platter: rgba(10, 10, 10, 0.75);
-      --ui-card: rgba(23, 23, 23, 0.76);
-      --ui-card-hover: rgba(38, 38, 38, 0.8);
-      --ui-input: #0a0a0a;
-      --ui-btn: #262626;
-      --ui-btn-hover: #404040;
-      --ui-border: #262626;
-      --ui-border-strong: rgba(64, 64, 64, 0.85);
-      --ui-text: #f5f5f5;
-      --ui-text-secondary: #d4d4d4;
-      --ui-muted: #a3a3a3;
-      --ui-subtle: #737373;
-      --ui-accent: #fcd34d;
-      --ui-accent-border: #fbbf24;
-      --ui-accent-soft: rgba(245, 158, 11, 0.16);
-      --ui-chip-bg: rgba(23, 23, 23, 0.9);
-      --ui-chip-border: rgba(245, 158, 11, 0.35);
-      --ui-chip-hover-bg: rgba(23, 23, 23, 0.95);
-      --ui-chip-hover-border: rgba(251, 191, 36, 0.8);
-      --ui-chip-rm-bg: #262626;
-      --ui-chip-rm-text: #a3a3a3;
-      --ui-chip-rm-hover-bg: rgba(127, 29, 29, 0.7);
-      --ui-chip-rm-hover-text: #fecaca;
-      --ui-range-accent: #d4b475;
-      --ui-scroll-thumb: rgba(255, 255, 255, 0.18);
-      --ui-scroll-thumb-hover: rgba(255, 255, 255, 0.3);
-      --ui-danger-bg: rgba(69, 10, 10, 0.4);
-      --ui-danger-border: rgba(239, 68, 68, 0.5);
-      --ui-danger-text: #fca5a5;
-      --ui-warn-bg: rgba(69, 26, 3, 0.4);
-      --ui-warn-border: rgba(245, 158, 11, 0.5);
-      --ui-warn-text: #fcd34d;
-      --ui-tab-bg: rgba(38, 38, 38, 0.4);
-      --ui-tab-hover-bg: rgba(56, 56, 56, 0.65);
-      --ui-tab-border: rgba(64, 64, 64, 0.55);
-      --ui-tab-active-bg: #262629;
-    }
-
-    /* 操作介面語意變數（日間模式，獨立於投影配色與 Firestore） */
-    body.ui-light {
-      --ui-backdrop: rgba(15, 23, 42, 0.35);
-      --ui-panel: rgba(250, 248, 244, 0.97);
-      --ui-nav: #f3efe6;
-      --ui-platter: #f3efe6;
-      --ui-card: #ffffff;
-      --ui-card-hover: #fdf9f0;
-      --ui-input: #ffffff;
-      --ui-btn: #e9e3d7;
-      --ui-btn-hover: #ddd5c5;
-      --ui-border: #dfd9cd;
-      --ui-border-strong: #cbc3b5;
-      --ui-text: #1c1917;
-      --ui-text-secondary: #292524;
-      --ui-muted: #57534e;
-      --ui-subtle: #78716c;
-      --ui-accent: #92400e;
-      --ui-accent-border: #b45309;
-      --ui-accent-soft: #fef3c7;
-      --ui-chip-bg: #ffffff;
-      --ui-chip-border: rgba(180, 83, 9, 0.45);
-      --ui-chip-hover-bg: #fffbeb;
-      --ui-chip-hover-border: #b45309;
-      --ui-chip-rm-bg: #ece6da;
-      --ui-chip-rm-text: #44403c;
-      --ui-chip-rm-hover-bg: #fee2e2;
-      --ui-chip-rm-hover-text: #b91c1c;
-      --ui-range-accent: #b45309;
-      --ui-scroll-thumb: rgba(28, 25, 23, 0.22);
-      --ui-scroll-thumb-hover: rgba(28, 25, 23, 0.38);
-      --ui-danger-bg: #fef2f2;
-      --ui-danger-border: #fca5a5;
-      --ui-danger-text: #b91c1c;
-      --ui-warn-bg: #fffbeb;
-      --ui-warn-border: #f59e0b;
-      --ui-warn-text: #92400e;
-      --ui-tab-bg: rgba(226, 219, 206, 0.55);
-      --ui-tab-hover-bg: rgba(236, 230, 219, 0.88);
-      --ui-tab-border: rgba(203, 195, 181, 0.72);
-      --ui-tab-active-bg: #ffffff;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      user-select: none;
-      -webkit-user-select: none;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    /* 主投影舞台容器：右側固定首行標題 + 左側可橫向捲動內文 */
-    #projector-shell {
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      flex-direction: row-reverse;
-      overflow: hidden;
-    }
-
-    /* 共用直排排版規則 */
-    #sutra-title-rail,
-    #stage,
-    #appearance-preview-box,
-    #editor-title,
-    #editor-content {
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      font-feature-settings: "vert" 1, "vhal" 1;
-    }
-
-    /* 共用隱藏原生捲軸規則 */
-    #stage,
-    #editor-title,
-    #editor-content {
-      scrollbar-width: none;
-    }
-    #stage::-webkit-scrollbar,
-    #editor-title::-webkit-scrollbar,
-    #editor-content::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* 共用標題字樣式變數組 */
-    #sutra-title-rail,
-    .sutra-title-line,
-    #editor-title,
-    #appearance-preview-box .preview-title-line {
-      color: var(--title-color);
-      font-family: var(--title-font-family);
-      font-weight: var(--title-font-weight);
-      font-size: var(--title-font-size);
-      line-height: var(--title-line-height);
-      letter-spacing: var(--title-letter-spacing);
-    }
-
-    /* 共用註解字樣式變數組 */
-    .sutra-note-line,
-    .sutra-note-inline {
-      color: var(--note-color);
-      font-family: var(--note-font-family);
-      font-weight: var(--note-font-weight);
-      font-size: var(--note-font-size);
-      line-height: var(--note-line-height);
-      letter-spacing: var(--note-letter-spacing);
-    }
-
-    /* 共用標準內文字樣式變數組 */
-    #sutra-content,
-    #editor-content,
-    #appearance-preview-box {
-      font-family: var(--font-family);
-      font-weight: var(--font-weight);
-      font-size: var(--font-size);
-      line-height: var(--line-height);
-      letter-spacing: var(--letter-spacing);
-    }
-
-    /* 1:1 舞台與全螢幕編輯層共用內文版面幾何 */
-    #sutra-content,
-    #editor-content {
-      height: 100vh;
-      padding: var(--stage-padding-y) 0.9em var(--stage-padding-y) var(--stage-padding-x);
-      white-space: pre-wrap;
-      word-break: break-all;
-      text-align: justify;
-    }
-
-    /* 共用橫排操作介面字體規則 */
-    #menu-overlay,
-    #editor-floating-capsule,
-    #confirm-modal {
-      writing-mode: horizontal-tb;
-      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    /* 右側常駐首行：固定顯示當前經文標題（左側附 2px、高 75% 垂直置中分隔線，色同標題字） */
-    #sutra-title-rail {
-      position: relative;
-      flex: 0 0 auto;
-      height: 100vh;
-      padding: var(--stage-padding-y) var(--stage-padding-x) var(--stage-padding-y) 0.9em;
-      white-space: pre-wrap;
-      overflow: hidden;
-    }
-
-    #sutra-title-rail::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 2px;
-      height: 75vh;
-      background-color: var(--title-color);
-      pointer-events: none;
-    }
-
-    #sutra-title-rail:empty {
-      display: none;
-    }
-
-    /* 主投影舞台：完全純粹，無任何裝飾、按鈕與捲軸 */
-    #stage {
-      flex: 1 1 auto;
-      min-width: 0;
-      height: 100vh;
-      overflow-x: auto;
-      overflow-y: hidden;
-      cursor: default;
-      display: flex;
-      align-items: flex-start;
-      touch-action: pan-x;
-    }
-
-    /* 經文主體排版 */
-    #sutra-content {
-      min-width: 100%;
-    }
-
-    /* 註解行樣式：於直排模式下預設向下對齊（inline end 即為底部） */
-    .sutra-note-line {
-      text-align: end;
-      text-align-last: end;
-    }
-
-    /* 組合內文各段標題行樣式：沿用「圖例標題字」字型、字重、大小、行距、字距與色彩 */
-    .sutra-title-line {
-      text-align: start;
-    }
-
-    /* 同行附帶註解樣式（當「註：」接續在經文後方至換行前） */
-    .sutra-note-inline {
-      margin-block-start: 0.5em;
-    }
-
-    /* 選單介面恢復文字選取 */
-    #menu-overlay {
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
-    /* 選單內自訂細緻捲軸 */
-    .menu-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .menu-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .menu-scroll::-webkit-scrollbar-thumb {
-      background: var(--ui-scroll-thumb);
-      border-radius: 9999px;
-    }
-    .menu-scroll::-webkit-scrollbar-thumb:hover {
-      background: var(--ui-scroll-thumb-hover);
-    }
-
-    /* 自訂滑桿配色 */
-    input[type="range"] {
-      accent-color: var(--ui-range-accent);
-    }
-
-    /* 語意介面元件與高頻共用佈局樣式（自動跟隨日／夜間變數切換） */
-    .ui-backdrop { background-color: var(--ui-backdrop); }
-    .ui-panel { background-color: var(--ui-panel); border-color: var(--ui-border-strong); color: var(--ui-text); }
-    .ui-nav { background-color: var(--ui-nav); border-color: var(--ui-border); }
-    .ui-card { background-color: var(--ui-card); border-color: var(--ui-border-strong); }
-    .ui-border { border-color: var(--ui-border); }
-    .ui-border-strong { border-color: var(--ui-border-strong); }
-    .ui-text { color: var(--ui-text); }
-    .ui-text-secondary { color: var(--ui-text-secondary); }
-    .ui-muted { color: var(--ui-muted); }
-    .ui-accent { color: var(--ui-accent); }
-
-    .ui-col { min-width: 0; display: flex; flex-direction: column; gap: 0.75rem; }
-    .ui-col-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 34px; flex-shrink: 0; }
-    .ui-btn-sm { padding: 0.375rem 0.75rem; font-size: 0.75rem; line-height: 1rem; border-radius: 0.5rem; transition: background-color 0.15s ease, color 0.15s ease; }
-    @media (min-width: 640px) { .ui-btn-sm { font-size: 0.875rem; line-height: 1.25rem; } }
-
-    /* 展開式單選按鈕（取代少於 4 項的下拉選單） */
-    .ui-choice-btn {
-      padding: 0.5rem;
-      border-radius: 0.5rem;
-      border: 1px solid var(--ui-border-strong);
-      font-size: 0.75rem;
-      line-height: 1rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      background-color: var(--ui-card);
-      color: var(--ui-text-secondary);
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-    .ui-choice-btn:hover {
-      background-color: var(--ui-card-hover);
-      color: var(--ui-text);
-    }
-    .ui-choice-btn[aria-checked="true"] {
-      background-color: var(--ui-accent-soft);
-      border-color: var(--ui-accent-border);
-      color: var(--ui-accent);
-      font-weight: 500;
-    }
-
-    .ui-input {
-      background-color: var(--ui-input);
-      border-color: var(--ui-border-strong);
-      color: var(--ui-text);
-    }
-    .ui-input::placeholder { color: var(--ui-subtle); }
-    .ui-input:focus { border-color: var(--ui-accent-border); }
-
-    .ui-btn { background-color: var(--ui-btn); color: var(--ui-text); }
-    .ui-btn:hover { background-color: var(--ui-btn-hover); }
-    .ui-btn-danger-hover:hover { background-color: var(--ui-danger-bg); color: var(--ui-danger-text); }
-
-    /* 分頁標籤（上半圓角分頁籤容器；啟用中顯眼抬升並無縫銜接下方內容，其餘略淡） */
-    .ui-tab {
-      position: relative;
-      margin-bottom: -1px;
-      border-radius: 0.625rem 0.625rem 0 0;
-      border: 1px solid var(--ui-tab-border);
-      border-bottom-color: var(--ui-border);
-      background-color: var(--ui-tab-bg);
-      color: var(--ui-muted);
-      opacity: 0.72;
-    }
-    .ui-tab:hover {
-      background-color: var(--ui-tab-hover-bg);
-      color: var(--ui-text);
-      opacity: 0.95;
-    }
-    .ui-tab[aria-selected="true"] {
-      z-index: 1;
-      background-color: var(--ui-tab-active-bg);
-      border-color: var(--ui-border-strong);
-      border-bottom-color: var(--ui-tab-active-bg);
-      color: var(--ui-accent);
-      font-weight: 600;
-      opacity: 1;
-      box-shadow: inset 0 2.5px 0 var(--ui-accent-border), 0 -2px 6px rgba(0, 0, 0, 0.08);
-    }
-
-    .ui-alert-warn {
-      background-color: var(--ui-warn-bg);
-      border-color: var(--ui-warn-border);
-      color: var(--ui-warn-text);
-    }
-    .ui-alert-error {
-      background-color: var(--ui-danger-bg);
-      border-color: var(--ui-danger-border);
-      color: var(--ui-danger-text);
-    }
-
-    .source-doc-card {
-      background-color: var(--ui-card);
-      border-color: var(--ui-border);
-    }
-    .source-doc-card:hover {
-      background-color: var(--ui-card-hover);
-      border-color: var(--ui-accent-border);
-    }
-    .source-doc-card.is-active {
-      background-color: var(--ui-accent-soft);
-      border-color: var(--ui-accent-border);
-    }
-
-    /* 組合引用：拖放視覺回饋 */
-    .combo-dragging {
-      opacity: 0.45;
-      transform: scale(0.97);
-    }
-    #combo-source-zone.combo-remove-active {
-      outline: 1.5px dashed rgba(248, 113, 113, 0.75);
-      background-color: rgba(239, 68, 68, 0.08);
-    }
-
-    /* 組合區：先水平往左排（最多 5 個），再往下一行向左排；4 行（20 個）內彈性縮放不溢排，超過啟用向下捲動 */
-    #combo-platter {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      grid-auto-rows: calc((100% - 1.5rem - 1px) / 4);
-      gap: 0.5rem;
-      direction: rtl;
-      align-content: start;
-      background-color: var(--ui-platter);
-      border-color: var(--ui-border-strong);
-    }
-    #combo-platter.combo-drop-active {
-      border-color: rgba(251, 191, 36, 0.85);
-      background-color: rgba(245, 158, 11, 0.08);
-    }
-    #combo-platter .combo-chip,
-    #combo-platter .combo-empty {
-      direction: ltr;
-    }
-    #combo-platter .combo-empty {
-      grid-column: 1 / -1;
-      grid-row: 1 / span 4;
-    }
-    #combo-platter .combo-chip {
-      background-color: var(--ui-chip-bg);
-      border-color: var(--ui-chip-border);
-      color: var(--ui-text);
-      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
-    }
-    #combo-platter .combo-chip:hover {
-      background-color: var(--ui-chip-hover-bg);
-      border-color: var(--ui-chip-hover-border);
-    }
-    #combo-platter .combo-chip [data-action="remove-combo"] {
-      background-color: var(--ui-chip-rm-bg);
-      color: var(--ui-chip-rm-text);
-    }
-    #combo-platter .combo-chip [data-action="remove-combo"]:hover {
-      background-color: var(--ui-chip-rm-hover-bg);
-      color: var(--ui-chip-rm-hover-text);
-    }
-
-    /* 雲端謄本：長按動作鈕（3 秒刪除／5 秒存成正本）與進度條動畫 */
-    .btn-hold-action {
-      position: relative;
-      overflow: hidden;
-      touch-action: none;
-      -webkit-touch-callout: none;
-    }
-    .btn-hold-action .hold-progress {
-      position: absolute;
-      inset: 0;
-      background-color: var(--hold-fill, rgba(220, 38, 38, 0.85));
-      transform-origin: left center;
-      transform: scaleX(0);
-      transition: none;
-      pointer-events: none;
-    }
-    .btn-hold-action.is-holding .hold-progress {
-      transform: scaleX(1);
-      transition: transform var(--hold-duration, 3s) linear;
-    }
-    .btn-delete-hold {
-      --hold-duration: 3s;
-      --hold-fill: rgba(220, 38, 38, 0.85);
-      background-color: var(--ui-danger-bg);
-      border-color: var(--ui-danger-border);
-      color: var(--ui-danger-text);
-    }
-    .btn-promote-hold {
-      --hold-duration: 5s;
-      --hold-fill: rgba(217, 119, 6, 0.88);
-      background-color: var(--ui-warn-bg);
-      border-color: var(--ui-warn-border);
-      color: var(--ui-warn-text);
-    }
-    .btn-hold-action.is-holding,
-    .preset-card .btn-hold-action.btn-delete-hold.is-holding {
-      color: #ffffff;
-    }
-
-    /* 字體與配色：右側即時圖例預覽框（真實套用目前直排樣式與配色變數） */
-    #appearance-preview-box {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      justify-content: safe center;
-      align-items: stretch;
-      cursor: pointer;
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    #appearance-preview-box.ui-border-strong.preview-bg-active {
-      border-color: rgba(251, 191, 36, 0.9);
-      box-shadow: inset 0 0 0 2px rgba(251, 191, 36, 0.75);
-    }
-
-    .style-prop-disabled {
-      opacity: 0.38;
-      pointer-events: none;
-    }
-
-    #appearance-preview-box .preview-line {
-      flex: 0 0 auto;
-      white-space: nowrap;
-      min-height: 100%;
-      cursor: pointer;
-      border-radius: 6px;
-      padding: 6px 4px;
-      outline: 1.5px solid transparent;
-      transition: opacity 0.2s ease, outline-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    #appearance-preview-box .preview-line:hover {
-      opacity: 0.86;
-      outline-color: rgba(251, 191, 36, 0.45);
-    }
-
-    /* 目前選中待調整的圖例項目 */
-    #appearance-preview-box .preview-line.preview-line-active {
-      outline-color: rgba(251, 191, 36, 0.9);
-      background-color: rgba(251, 191, 36, 0.1);
-    }
-
-    /* ==========================================
-       1:1 全螢幕編輯層（與主投影舞台像素級等高對齊，隱藏原生捲軸）
-       ========================================== */
-    #fullscreen-editor-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      flex-direction: row-reverse;
-      overflow: hidden;
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      user-select: text;
-      -webkit-user-select: text;
-      transition: opacity 0.14s ease, background-color 0.25s ease, color 0.25s ease;
-    }
-
-    #fullscreen-editor-layer.hidden {
-      display: none;
-    }
-
-    /* 按住預覽狀態：編輯層完全透明且穿透，原地透視真實投影排版 */
-    #fullscreen-editor-layer.editor-peeking {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* 1:1 右側常駐標題輸入欄（與 #sutra-title-rail 完全同字級、行高與邊距） */
-    #editor-title {
-      flex: 0 0 auto;
-      width: calc(var(--title-font-size) * var(--title-line-height) + var(--stage-padding-x) + 0.9em);
-      height: 100vh;
-      padding: var(--stage-padding-y) var(--stage-padding-x) var(--stage-padding-y) 0.9em;
-      background: transparent;
-      border: none;
-      border-left: 1px dashed rgba(212, 180, 117, 0.22);
-      outline: none;
-      resize: none;
-      white-space: pre-wrap;
-      overflow-x: hidden;
-      overflow-y: auto;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    #editor-title:hover,
-    #editor-title:focus {
-      background-color: rgba(212, 180, 117, 0.05);
-      border-left-color: rgba(212, 180, 117, 0.5);
-    }
-
-    /* 1:1 左側內文輸入區（與 #sutra-content 完全同字級、行高、字距與邊距，隱藏捲軸避免偷吃高度） */
-    #editor-content {
-      flex: 1 1 auto;
-      min-width: 0;
-      color: var(--text-color);
-      background: transparent;
-      border: none;
-      outline: none;
-      resize: none;
-      overflow-x: auto;
-      overflow-y: hidden;
-      touch-action: pan-x;
-    }
-
-    #editor-title::placeholder,
-    #editor-content::placeholder {
-      color: currentColor;
-      opacity: 0.28;
-    }
-
-    /* 左下角極簡浮動膠囊（不佔任何垂直高度，打字時自動淡化） */
-    #editor-floating-capsule {
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    #editor-floating-capsule.capsule-faded {
-      opacity: 0.16;
-    }
-
-    #editor-floating-capsule.capsule-faded:hover,
-    #editor-floating-capsule.capsule-faded:focus-within {
-      opacity: 1;
-    }
-
-    #editor-dirty-dot {
-      --tw-ring-color: var(--ui-panel);
-    }
-
-    /* 配色方案按鈕內刪除鈕：確保在深色與淺色方案底色上皆維持清晰對比 */
-    .preset-card .btn-hold-action.btn-delete-hold {
-      background-color: rgba(127, 29, 29, 0.82);
-      border-color: rgba(248, 113, 113, 0.65);
-      color: #fee2e2;
-    }
-
-    /* 配色方案拖放排序視覺回饋 */
-    .preset-card.preset-dragging {
-      opacity: 0.45;
-      transform: scale(0.98);
-    }
-    .preset-card.preset-insert-top {
-      box-shadow: 0 -3px 0 0 #fbbf24;
-    }
-    .preset-card.preset-insert-bottom {
-      box-shadow: 0 3px 0 0 #fbbf24;
-    }
-
-    /* ==========================================
-       聲學跟讀：已唸字標注樣式（零版面位移）與舞台微光指示點
-       ========================================== */
-    .sutra-char {
-      transition: color 0.16s ease, opacity 0.16s ease, text-shadow 0.16s ease, text-decoration-color 0.16s ease;
-    }
-    #stage .sutra-char {
-      cursor: pointer;
-    }
-
-    /* 樣式一：柔和淡化（預設，相容所有深淺投影主題） */
-    .voice-mark-fade .sutra-char.is-read {
-      opacity: 0.4;
-    }
-    .voice-mark-fade .sutra-char.is-current {
-      opacity: 1;
-      text-shadow: 0 0 14px currentColor;
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.18em;
-    }
-
-    /* 樣式二：暖金著色 */
-    .voice-mark-accent .sutra-char.is-read {
-      color: #f59e0b;
-      opacity: 0.78;
-    }
-    .voice-mark-accent .sutra-char.is-current {
-      color: #fbbf24;
-      opacity: 1;
-      text-shadow: 0 0 14px rgba(251, 191, 36, 0.7);
-    }
-
-    /* 樣式三：不顯示（.voice-mark-none 保留原字外觀不變，跑字游標與換頁照常） */
-
-    /* 舞台角落微光指示點（僅於啟用麥克風跟讀時顯現） */
-    #voice-stage-dot {
-      contain: layout style;
-      will-change: transform, opacity;
-      transition: opacity 0.25s ease;
-    }
-    #voice-stage-dot.is-paused {
-      background-color: #737373;
-      box-shadow: none;
-      opacity: 0.55;
-    }
-
-    /* 聲學辨識閥達標指示燈（以 .is-lit 切換，保留原佈局間距類別） */
-    .voice-gate-led {
-      background-color: rgba(115, 115, 115, 0.4);
-    }
-    .voice-led-emerald.is-lit {
-      background-color: #34d399;
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
-    }
-    .voice-led-sky.is-lit {
-      background-color: #38bdf8;
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
-    }
-
-    /* 聲學辨識閥：原生透明滑桿疊加跳表（門檻線即拉閥，0–100 與訊號條 1:1 對齊） */
-    .meter-gate {
-      background-color: rgba(128, 128, 128, 0.18);
-    }
-    .meter-threshold-input {
-      --meter-thumb: #f59e0b;
-      --meter-thumb-active: #fbbf24;
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      outline: none;
-      cursor: ew-resize;
-    }
-    .meter-threshold-input::-webkit-slider-runnable-track {
-      height: 100%;
-      background: transparent;
-    }
-    .meter-threshold-input::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 6px;
-      height: 24px;
-      border-radius: 2px;
-      background: var(--meter-thumb);
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 6px rgba(245, 158, 11, 0.45);
-      transition: background-color 0.12s ease, transform 0.12s ease;
-    }
-    .meter-threshold-input:hover::-webkit-slider-thumb,
-    .meter-threshold-input:active::-webkit-slider-thumb {
-      background: var(--meter-thumb-active);
-      transform: scaleX(1.25);
-    }
-    .meter-threshold-input::-moz-range-track {
-      height: 100%;
-      background: transparent;
-      border: none;
-    }
-    .meter-threshold-input::-moz-range-thumb {
-      width: 6px;
-      height: 24px;
-      border: 1px solid rgba(0, 0, 0, 0.45);
-      border-radius: 2px;
-      background: var(--meter-thumb);
-      box-shadow: 0 0 6px rgba(245, 158, 11, 0.45);
-    }
-    .meter-threshold-input:hover::-moz-range-thumb,
-    .meter-threshold-input:active::-moz-range-thumb {
-      background: var(--meter-thumb-active);
-    }
-  </style>
+  <!-- 分拆後的主投影與控制台樣式表（非階層式預覽環境自動回退至線上路徑） -->
+  <link id="main-stylesheet" rel="stylesheet" href="./css/sutra_projector.css?v=20261214" />
+  <script>
+    if (!/^(https?|file):/i.test(document.baseURI)) {
+      document.getElementById("main-stylesheet").href = "https://leonleedig.github.io/PJ_sutra/css/sutra_projector.css?v=20261214";
+    }
+  </script>
 </head>
 <body class="ui-light">
 
@@ -1100,9 +353,37 @@
   <!-- 輕量級通知訊息（最多同時顯示 3 則） -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- 主頁 UI 殼層：匯入獨立的資料層（js/store.js）與聲學宿主（js/audio-host.js） -->
+  <!-- 主頁核心邏輯與狀態控制：匯入資料層（store.js）、聲學宿主（audio-host.js）與前端介面呈現模組（ui-view.js） -->
   <script type="module">
-    import {
+    // 偵測目前執行環境是否具備階層式基礎網址（http://、https://、file://）
+    // 若處於預覽沙盒（about:srcdoc、data:、blob:），自動回退至線上 GitHub Pages 基底路徑
+    const FALLBACK_BASE_URL = "https://leonleedig.github.io/PJ_sutra/";
+    const isHierarchicalBase = /^(https?|file):/i.test(document.baseURI);
+    const resolveModuleUrl = (relPath) =>
+      isHierarchicalBase ? relPath : new URL(relPath.replace(/^\.\//, ""), FALLBACK_BASE_URL).href;
+
+    let storeMod;
+    let audioHostMod;
+    let uiViewMod;
+    try {
+      [storeMod, audioHostMod, uiViewMod] = await Promise.all([
+        import(resolveModuleUrl("./js/store.js?v=20261211")),
+        import(resolveModuleUrl("./js/audio-host.js?v=20261211")),
+        import(resolveModuleUrl("./js/ui-view.js?v=20261214"))
+      ]);
+    } catch (err) {
+      console.error("模組載入失敗：", err);
+      const stageEl = document.getElementById("sutra-content");
+      if (stageEl) {
+        stageEl.style.cssText = "padding: 2rem; font-family: sans-serif; line-height: 1.8;";
+        stageEl.textContent = isHierarchicalBase
+          ? `無法載入拆分後的 JS 模組，請確認 css/sutra_projector.css 與 js/ui-view.js 已放置於對應目錄。（${err.message}）`
+          : "目前處於非階層式預覽環境（about:srcdoc / data:），瀏覽器無法直接解析本地相對路徑模組。請將三個拆分檔案放入專案資料夾後，透過本機伺服器（如 Live Server）或 GitHub Pages 開啟。";
+      }
+      throw err;
+    }
+
+    const {
       COLLECTIONS,
       DEFAULT_PRELOAD_NAME,
       DEFAULT_PRELOAD_SOURCE,
@@ -1110,8 +391,39 @@
       STYLE_GROUP_KEYS,
       normalizeAppearance,
       store
-    } from "./js/store.js?v=20261211";
-    import { createAudioHost } from "./js/audio-host.js?v=20261211";
+    } = storeMod;
+    const { createAudioHost } = audioHostMod;
+    const {
+      showToast,
+      resolveReorderIndex,
+      createModalController,
+      cancelAllHoldActions,
+      bindHoldAction,
+      bindVerticalListSort,
+      renderUiTheme,
+      renderActiveTab,
+      renderMenuVisibility,
+      renderStageContent,
+      createStageCursor,
+      renderTextsFeedback,
+      hideTextsFeedback,
+      renderComboControls,
+      renderComboPlatter,
+      renderFirestoreList,
+      renderSourceTabSelection,
+      syncSharedStyleControls,
+      renderStyleTargetSelection,
+      applyAppearanceStyles,
+      renderStylePresetList,
+      renderEditorDirty,
+      renderEditorOpen,
+      renderEditorClose,
+      renderEditorPeek,
+      createVoiceGateMap,
+      renderVoiceMeters,
+      renderVoiceControls,
+      renderVoiceStatus
+    } = uiViewMod;
 
     const $ = (id) => document.getElementById(id);
 
@@ -1150,59 +462,18 @@
       voiceProgressText: $("voice-progress-text"),
       menuOverlay: $("menu-overlay"),
       appearancePreviewBox: $("appearance-preview-box"),
-      editorPunctHint: $("editor-punct-hint"),
-      toastContainer: $("toast-container")
+      editorPunctHint: $("editor-punct-hint")
     };
 
-    // --- 1. 通用介面與雲端非同步工具 ---
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
+    const modal = createModalController();
 
-    function renderHoldButton({ action, variant, label, title, extraClass = "" }) {
-      return `<button type="button" data-action="${escapeHtml(action)}" title="${escapeHtml(title)}"
-        class="btn-hold-action ${variant} ${extraClass} rounded border text-[10px] transition select-none">
-        <span class="hold-progress"></span>
-        <span class="hold-label relative z-10 pointer-events-none">${escapeHtml(label)}</span>
-      </button>`;
-    }
+    const stageCursor = createStageCursor({
+      dom,
+      getVoiceState: () => state.voice,
+      onBoundaryNotice: (msg) => showToast(msg, "info")
+    });
 
-    const MAX_VISIBLE_TOASTS = 3;
-
-    function showToast(message, type = "info") {
-      const palette =
-        type === "error" ? "bg-red-950/95 border-red-700 text-red-100"
-        : type === "success" ? "bg-emerald-950/95 border-emerald-700 text-emerald-100"
-        : type === "warn" ? "bg-amber-950/95 border-amber-700 text-amber-100"
-        : "bg-neutral-900/95 border-neutral-700 text-neutral-100";
-      const el = document.createElement("div");
-      el.className = `px-4 py-2.5 rounded-xl border text-xs sm:text-sm shadow-xl backdrop-blur-md transition-all duration-200 opacity-0 translate-y-2 ${palette}`;
-      el.textContent = message;
-
-      const dismiss = (immediate = false) => {
-        clearTimeout(el._hideTimer);
-        clearTimeout(el._removeTimer);
-        if (immediate) return el.remove();
-        el.classList.add("opacity-0", "translate-y-2");
-        el._removeTimer = setTimeout(() => el.remove(), 220);
-      };
-      el._dismissToast = dismiss;
-
-      dom.toastContainer.appendChild(el);
-      while (dom.toastContainer.children.length > MAX_VISIBLE_TOASTS) {
-        const oldest = dom.toastContainer.firstElementChild;
-        oldest?._dismissToast ? oldest._dismissToast(true) : oldest?.remove();
-      }
-
-      requestAnimationFrame(() => el.classList.remove("opacity-0", "translate-y-2"));
-      el._hideTimer = setTimeout(() => dismiss(false), 2600);
-    }
-
+    // --- 1. 雲端非同步與防覆蓋邏輯 ---
     async function runCloudTask(label, task, { silent = false, fallback = undefined, onOffline, onError } = {}) {
       if (!store.isConnected()) {
         if (onOffline) onOffline();
@@ -1219,187 +490,6 @@
       }
     }
 
-    function syncChoiceGroup(container, value) {
-      container?.querySelectorAll(".ui-choice-btn").forEach((btn) => {
-        btn.setAttribute("aria-checked", String(btn.dataset.value === value));
-      });
-    }
-
-    function resolveReorderIndex(length, fromIdx, rawToIdx) {
-      if (fromIdx < 0 || fromIdx >= length) return -1;
-      const adjusted = rawToIdx > fromIdx ? rawToIdx - 1 : rawToIdx;
-      const toIdx = Math.max(0, Math.min(length - 1, adjusted));
-      return toIdx === fromIdx ? -1 : toIdx;
-    }
-
-    const modal = (() => {
-      const el = $("confirm-modal");
-      const titleEl = $("confirm-modal-title");
-      const msgEl = $("confirm-modal-message");
-      const inputWrap = $("confirm-modal-input-wrap");
-      const inputEl = $("confirm-modal-input");
-      const btnOk = $("btn-confirm-ok");
-      let resolver = null;
-      let isPromptMode = false;
-
-      function close(result) {
-        el.classList.add("hidden");
-        const resolve = resolver;
-        resolver = null;
-        if (resolve) resolve(result);
-      }
-
-      function open({ title = "確認操作", message = "", confirmText = "確認", isPrompt = false, defaultValue = "", placeholder = "請輸入名稱" } = {}) {
-        if (resolver) close(isPromptMode ? null : false);
-        isPromptMode = isPrompt;
-        titleEl.textContent = title;
-        msgEl.textContent = message;
-        btnOk.textContent = confirmText;
-        inputWrap.classList.toggle("hidden", !isPrompt);
-        if (isPrompt) {
-          inputEl.value = defaultValue;
-          inputEl.placeholder = placeholder;
-        }
-        el.classList.remove("hidden");
-        if (isPrompt) setTimeout(() => { inputEl.focus(); inputEl.select(); }, 30);
-        return new Promise((resolve) => { resolver = resolve; });
-      }
-
-      $("btn-confirm-cancel").addEventListener("click", () => close(isPromptMode ? null : false));
-      btnOk.addEventListener("click", () => close(isPromptMode ? inputEl.value : true));
-      inputEl.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") { e.preventDefault(); close(inputEl.value); }
-        else if (e.key === "Escape") { e.preventDefault(); close(null); }
-      });
-      el.addEventListener("click", (e) => { if (e.target === el) close(isPromptMode ? null : false); });
-
-      return {
-        confirm: (opts = {}) => open({ ...opts, isPrompt: false }),
-        prompt: (opts = {}) => open({ title: "輸入名稱", ...opts, isPrompt: true }),
-        isOpen: () => Boolean(resolver)
-      };
-    })();
-
-    const holdControllers = [];
-
-    function bindHoldAction(container, { selector, getConfig, onComplete }) {
-      let ctx = null;
-
-      function cancel(showNotice = true) {
-        if (!ctx) return;
-        clearInterval(ctx.tickTimer);
-        clearTimeout(ctx.doneTimer);
-        const { btn, defaultLabel, cancelMessage } = ctx;
-        if (btn) {
-          btn.classList.remove("is-holding");
-          const labelEl = btn.querySelector(".hold-label");
-          if (labelEl) labelEl.textContent = defaultLabel;
-        }
-        ctx = null;
-        if (showNotice && cancelMessage) showToast(cancelMessage, "info");
-      }
-
-      container.addEventListener("pointerdown", (e) => {
-        const btn = e.target.closest(selector);
-        if (!btn || btn.disabled || (e.button !== undefined && e.button !== 0)) return;
-        const cfg = getConfig(btn);
-        if (!cfg) return;
-
-        e.stopPropagation();
-        e.preventDefault();
-        cancel(false);
-
-        const { durationSec, defaultLabel, cancelMessage, payload } = cfg;
-        btn.classList.add("is-holding");
-        const labelEl = btn.querySelector(".hold-label");
-        let remain = durationSec;
-        if (labelEl) labelEl.textContent = `按住 ${remain}s`;
-
-        const tickTimer = setInterval(() => {
-          remain -= 1;
-          if (remain > 0 && labelEl) labelEl.textContent = `按住 ${remain}s`;
-        }, 1000);
-
-        const doneTimer = setTimeout(async () => {
-          clearInterval(tickTimer);
-          btn.classList.remove("is-holding");
-          if (labelEl) labelEl.textContent = defaultLabel;
-          ctx = null;
-          await onComplete(payload, btn);
-        }, durationSec * 1000);
-
-        ctx = { btn, tickTimer, doneTimer, defaultLabel, cancelMessage };
-      });
-
-      container.addEventListener("pointerup", () => ctx && cancel(true));
-      container.addEventListener("pointerleave", () => ctx && cancel(true));
-      container.addEventListener("pointercancel", () => ctx && cancel(false));
-      container.addEventListener("contextmenu", (e) => { if (e.target.closest(".btn-hold-action")) e.preventDefault(); });
-
-      const controller = { cancel, isHolding: () => Boolean(ctx) };
-      holdControllers.push(controller);
-      return controller;
-    }
-
-    function bindVerticalListSort(container, { itemSelector, idAttr, getIsBlocked, getItems, onReorder }) {
-      let dragId = "";
-      const clearHints = () => container.querySelectorAll(".preset-insert-top, .preset-insert-bottom")
-        .forEach((el) => el.classList.remove("preset-insert-top", "preset-insert-bottom"));
-
-      container.addEventListener("dragstart", (e) => {
-        if (getIsBlocked?.() || e.target.closest(".btn-hold-action")) return e.preventDefault();
-        const card = e.target.closest(itemSelector);
-        dragId = card?.dataset[idAttr] || "";
-        if (!dragId) return;
-        card.classList.add("preset-dragging");
-        e.dataTransfer.effectAllowed = "move";
-        e.dataTransfer.setData("text/plain", dragId);
-      });
-
-      container.addEventListener("dragover", (e) => {
-        if (!dragId) return;
-        e.preventDefault();
-        e.dataTransfer.dropEffect = "move";
-        clearHints();
-        const targetCard = e.target.closest(itemSelector);
-        if (!targetCard || targetCard.dataset[idAttr] === dragId) return;
-        const rect = targetCard.getBoundingClientRect();
-        targetCard.classList.add(e.clientY < rect.top + rect.height / 2 ? "preset-insert-top" : "preset-insert-bottom");
-      });
-
-      container.addEventListener("dragleave", (e) => { if (e.target === container) clearHints(); });
-
-      container.addEventListener("drop", async (e) => {
-        if (!dragId) return;
-        e.preventDefault();
-        clearHints();
-
-        const list = getItems();
-        const fromIdx = list.findIndex((item) => item.id === dragId);
-        dragId = "";
-        if (fromIdx === -1) return;
-
-        const targetCard = e.target.closest(itemSelector);
-        let rawTargetIdx = list.length;
-        if (targetCard) {
-          const idx = list.findIndex((item) => item.id === targetCard.dataset[idAttr]);
-          if (idx !== -1) {
-            const rect = targetCard.getBoundingClientRect();
-            rawTargetIdx = e.clientY < rect.top + rect.height / 2 ? idx : idx + 1;
-          }
-        }
-
-        const toIdx = resolveReorderIndex(list.length, fromIdx, rawTargetIdx);
-        if (toIdx !== -1) await onReorder(fromIdx, toIdx);
-      });
-
-      container.addEventListener("dragend", (e) => {
-        e.target.closest(itemSelector)?.classList.remove("preset-dragging");
-        clearHints();
-        dragId = "";
-      });
-    }
-
     async function confirmCloudOverwrite(colName, cleanId, { ignoreSameId = "", title = "覆蓋同名資料？", message = (id) => `「${id}」已存在，是否確定覆蓋？`, confirmText = "覆蓋儲存" } = {}) {
       const check = await store.docExists(colName, cleanId);
       if (check.exists && check.id !== ignoreSameId) {
@@ -1409,339 +499,22 @@
       return { ok: true, existingData: check.data };
     }
 
-    // --- 2. 控制台日／夜間模式 ---
+    // --- 2. 控制台日／夜間模式與舞台文件載入 ---
     function applyUiTheme(theme, save = true) {
       const nextTheme = theme === "light" ? "light" : "dark";
       state.uiTheme = nextTheme;
-      document.body.classList.toggle("ui-light", nextTheme === "light");
-      $("ui-theme-icon").textContent = nextTheme === "light" ? "☾" : "☀";
-      $("ui-theme-label").textContent = nextTheme === "light" ? "夜間" : "日間";
+      renderUiTheme(nextTheme);
       if (save) store.saveUiTheme(nextTheme);
     }
 
-    // --- 3. 舞台渲染與游標換頁控制器 ---
-    const PUNCT_CHARS = "，。、；：？！「」『』（）《》〈〉【】…—,.!?;:\"'()\\[\\]";
-    const PUNCTUATION_REGEX = new RegExp(`[${PUNCT_CHARS}]+`, "g");
-    const NON_SPOKEN_CHAR_REGEX = new RegExp(`^[\\s\\u3000${PUNCT_CHARS}・●○◇◆□■※－–-]$`);
-
-    function formatTextByPunctuation(text, mode) {
-      if (!text || mode === "keep") return text;
-      if (mode === "space") return text.replace(PUNCTUATION_REGEX, " ").replace(/ +$/g, "");
-      if (mode === "remove") return text.replace(PUNCTUATION_REGEX, "");
-      return text;
-    }
-
-    function appendTrackableText(container, text, charCollector) {
-      const str = String(text || "");
-      if (!charCollector) {
-        container.appendChild(document.createTextNode(str));
-        return;
-      }
-      let plainBuf = "";
-      const flushPlain = () => {
-        if (plainBuf) {
-          container.appendChild(document.createTextNode(plainBuf));
-          plainBuf = "";
-        }
-      };
-      for (const ch of str) {
-        if (NON_SPOKEN_CHAR_REGEX.test(ch)) {
-          plainBuf += ch;
-        } else {
-          flushPlain();
-          const span = document.createElement("span");
-          span.className = "sutra-char";
-          span.dataset.charIndex = String(charCollector.length);
-          span.textContent = ch;
-          container.appendChild(span);
-          charCollector.push(span);
-        }
-      }
-      flushPlain();
-    }
-
-    function createStageCursor() {
-      let charEls = [];
-      let turningPage = false;
-      let pageTurnDelayTimer = 0;
-      let pageTurnCooldownTimer = 0;
-      let padRightCache = 24;
-      let padLeftCache = 24;
-      let dotAnim = null;
-
-      function refreshPaddingCache() {
-        const cs = getComputedStyle(dom.sutraContent);
-        padRightCache = parseFloat(cs.paddingRight) || 24;
-        padLeftCache = parseFloat(cs.paddingLeft) || 24;
-      }
-
-      function clearPageTimers() {
-        clearTimeout(pageTurnDelayTimer);
-        clearTimeout(pageTurnCooldownTimer);
-        pageTurnDelayTimer = 0;
-        pageTurnCooldownTimer = 0;
-        turningPage = false;
-      }
-
-      function applyMarkClass() {
-        const styleClass = `voice-mark-${state.voice.markStyle || "fade"}`;
-        [dom.sutraContent, dom.appearancePreviewBox].forEach((el) => {
-          el?.classList.remove("voice-mark-fade", "voice-mark-accent", "voice-mark-none");
-          el?.classList.add(styleClass);
-        });
-      }
-
-      function updateProgressUI() {
-        const total = charEls.length;
-        const current = Math.max(0, Math.min(total, state.voice.cursorIdx + 1));
-        dom.voiceProgressText.textContent = `${current} / ${total} 字`;
-      }
-
-      function syncAnnotations() {
-        applyMarkClass();
-        const total = charEls.length;
-        if (state.voice.cursorIdx >= total) state.voice.cursorIdx = total - 1;
-        const cur = state.voice.cursorIdx;
-        for (let i = 0; i < total; i++) {
-          charEls[i].classList.toggle("is-read", i <= cur);
-          charEls[i].classList.toggle("is-current", i === cur);
-        }
-        updateProgressUI();
-      }
-
-      function flashDot(type = "pulse") {
-        const dot = dom.voiceStageDot;
-        if (!dot || !state.voice.listening || typeof dot.animate !== "function") return;
-        dotAnim?.cancel();
-        const isPage = type === "page";
-        dotAnim = dot.animate(
-          [
-            {
-              transform: isPage ? "scale(1.9)" : "scale(1.65)",
-              backgroundColor: isPage ? "#38bdf8" : "#fbbf24",
-              boxShadow: isPage ? "0 0 16px rgba(56, 189, 248, 0.95)" : "0 0 14px rgba(251, 191, 36, 0.9)"
-            },
-            {
-              transform: "scale(1)",
-              backgroundColor: "rgba(52, 211, 153, 0.8)",
-              boxShadow: "0 0 8px rgba(52, 211, 153, 0.7)"
-            }
-          ],
-          { duration: isPage ? 420 : 200, easing: "ease-out" }
-        );
-        dotAnim.onfinish = () => { dotAnim = null; };
-      }
-
-      function scrollCharToPageStart(charEl) {
-        if (!charEl?.isConnected) return;
-        const stageRect = dom.stage.getBoundingClientRect();
-        const deltaLeft = charEl.getBoundingClientRect().right - (stageRect.right - padRightCache);
-        if (Math.abs(deltaLeft) > 2) dom.stage.scrollBy({ left: deltaLeft, behavior: "smooth" });
-      }
-
-      function checkEndOfPageAndTurn(curIdx) {
-        if (turningPage) return;
-        const curEl = charEls[curIdx];
-        if (!curEl?.isConnected) return;
-
-        const stageRect = dom.stage.getBoundingClientRect();
-        const curRect = curEl.getBoundingClientRect();
-        const nextEl = charEls[curIdx + 1] || null;
-        const nextBeyondLeft = nextEl && nextEl.getBoundingClientRect().left < stageRect.left + 6;
-        const curBeyondLeft = curRect.left < stageRect.left + 6 && curRect.right < stageRect.right;
-        if (!nextBeyondLeft && !curBeyondLeft) return;
-
-        const alignTarget = nextBeyondLeft ? nextEl : curEl;
-        turningPage = true;
-        flashDot("page");
-        pageTurnDelayTimer = setTimeout(() => {
-          pageTurnDelayTimer = 0;
-          scrollCharToPageStart(alignTarget);
-          pageTurnCooldownTimer = setTimeout(() => {
-            pageTurnCooldownTimer = 0;
-            turningPage = false;
-          }, 520);
-        }, 140);
-      }
-
-      function binarySearchFirst(predicate) {
-        let lo = 0;
-        let hi = charEls.length - 1;
-        let ans = -1;
-        while (lo <= hi) {
-          const mid = (lo + hi) >> 1;
-          if (predicate(charEls[mid])) { ans = mid; hi = mid - 1; }
-          else lo = mid + 1;
-        }
-        return ans;
-      }
-
-      function setCursor(targetIdx, { scrollMode = "none" } = {}) {
-        const total = charEls.length;
-        if (total === 0) return;
-
-        clearPageTimers();
-        const clamped = Math.max(-1, Math.min(total - 1, targetIdx));
-        const prevIdx = state.voice.cursorIdx;
-        state.voice.cursorIdx = clamped;
-
-        if (Math.abs(clamped - prevIdx) === 1) {
-          if (prevIdx >= 0 && charEls[prevIdx]) {
-            charEls[prevIdx].classList.remove("is-current");
-            charEls[prevIdx].classList.toggle("is-read", prevIdx <= clamped);
-          }
-          if (clamped >= 0 && charEls[clamped]) charEls[clamped].classList.add("is-read", "is-current");
-        } else {
-          for (let i = 0; i < total; i++) {
-            charEls[i].classList.toggle("is-read", i <= clamped);
-            charEls[i].classList.toggle("is-current", i === clamped);
-          }
-        }
-
-        updateProgressUI();
-
-        if (clamped === -1) {
-          if (scrollMode !== "none") dom.stage.scrollTo({ left: 0, behavior: "smooth" });
-          return;
-        }
-
-        const curEl = charEls[clamped];
-        if (!curEl || scrollMode === "none") return;
-        if (scrollMode === "voice") return checkEndOfPageAndTurn(clamped);
-        if (scrollMode === "align-start") return scrollCharToPageStart(curEl);
-
-        const stageRect = dom.stage.getBoundingClientRect();
-        const curRect = curEl.getBoundingClientRect();
-        if (scrollMode === "step-forward") {
-          if (curRect.left < stageRect.left + 8 || curRect.right > stageRect.right - 8) scrollCharToPageStart(curEl);
-        } else if (scrollMode === "step-backward") {
-          if (curRect.right > stageRect.right - 8) dom.stage.scrollBy({ left: curRect.left - (stageRect.left + padLeftCache), behavior: "smooth" });
-          else if (curRect.left < stageRect.left + 8) scrollCharToPageStart(curEl);
-        }
-      }
-
-      function step(delta) {
-        if (charEls.length === 0) return;
-        const nextIdx = state.voice.cursorIdx + delta;
-        if (nextIdx >= charEls.length) return showToast("已至經文結尾", "info");
-        if (nextIdx < -1) return;
-        setCursor(nextIdx, { scrollMode: delta > 0 ? "step-forward" : "step-backward" });
-        flashDot("pulse");
-      }
-
-      function turnPage(direction) {
-        if (charEls.length === 0) return;
-        const stageRect = dom.stage.getBoundingClientRect();
-        const startEdge = stageRect.right - padRightCache;
-        const stepPx = dom.stage.clientWidth * 0.85;
-
-        if (direction > 0) {
-          const targetX = startEdge - stepPx;
-          let targetIdx = binarySearchFirst((el) => el.getBoundingClientRect().right <= targetX + 12);
-          if (targetIdx === -1) targetIdx = binarySearchFirst((el) => el.getBoundingClientRect().left < stageRect.left + 8);
-          if (targetIdx === -1) return showToast("已至最後一頁", "info");
-          setCursor(targetIdx, { scrollMode: "align-start" });
-        } else {
-          const targetX = startEdge + stepPx;
-          const found = binarySearchFirst((el) => el.getBoundingClientRect().right <= targetX + 12);
-          const targetIdx = found === -1 ? 0 : found;
-          if (targetIdx === 0) {
-            setCursor(0, { scrollMode: "none" });
-            dom.stage.scrollTo({ left: 0, behavior: "smooth" });
-          } else {
-            setCursor(targetIdx, { scrollMode: "align-start" });
-          }
-        }
-        flashDot("page");
-      }
-
-      function advance() {
-        if (charEls.length === 0) return;
-        const nextIdx = state.voice.cursorIdx + 1;
-        if (nextIdx >= charEls.length) return showToast("已誦至經文結尾", "info");
-        setCursor(nextIdx, { scrollMode: "voice" });
-        flashDot("pulse");
-      }
-
-      function reset(scrollToStart = true) {
-        clearPageTimers();
-        state.voice.cursorIdx = -1;
-        syncAnnotations();
-        if (scrollToStart) dom.stage.scrollTo({ left: 0, behavior: "smooth" });
-      }
-
-      return {
-        refreshPaddingCache,
-        clearPageTimers,
-        applyMarkClass,
-        updateProgressUI,
-        flashDot,
-        setCharEls(els) { charEls = els; syncAnnotations(); },
-        setCursor,
-        step,
-        turnPage,
-        advance,
-        reset
-      };
-    }
-
-    const stageCursor = createStageCursor();
-
     function renderStageWith(titleText, rawContent, { trackChars = true } = {}) {
-      dom.titleRail.textContent = String(titleText || "").trim();
-      const mode = state.appearance.punctuation;
-      const lines = String(rawContent || "").replace(/\r\n/g, "\n").split("\n");
-      const fragment = document.createDocumentFragment();
-      const collectedChars = trackChars ? [] : null;
-
-      lines.forEach((rawLine) => {
-        const trimmed = rawLine.trim();
-        if (!trimmed) {
-          const spacer = document.createElement("div");
-          spacer.innerHTML = "&nbsp;";
-          fragment.appendChild(spacer);
-          return;
-        }
-
-        const titleMatch = trimmed.match(/^(?:標題|標)\s*[：:]\s*(.*)$/);
-        if (titleMatch) {
-          const div = document.createElement("div");
-          div.className = "sutra-title-line";
-          appendTrackableText(div, titleMatch[1] || " ", collectedChars);
-          fragment.appendChild(div);
-          return;
-        }
-
-        const fullNoteMatch = trimmed.match(/^註\s*[：:]\s*(.*)$/);
-        if (fullNoteMatch) {
-          const div = document.createElement("div");
-          div.className = "sutra-note-line";
-          div.textContent = formatTextByPunctuation(fullNoteMatch[1], mode) || " ";
-          fragment.appendChild(div);
-          return;
-        }
-
-        const inlineNoteIdx = rawLine.search(/註\s*[：:]/);
-        if (inlineNoteIdx > 0) {
-          const div = document.createElement("div");
-          appendTrackableText(div, formatTextByPunctuation(rawLine.slice(0, inlineNoteIdx), mode), collectedChars);
-          const noteSpan = document.createElement("span");
-          noteSpan.className = "sutra-note-inline";
-          noteSpan.textContent = formatTextByPunctuation(rawLine.slice(inlineNoteIdx).replace(/^註\s*[：:]\s*/, ""), mode);
-          div.appendChild(noteSpan);
-          fragment.appendChild(div);
-          return;
-        }
-
-        const div = document.createElement("div");
-        const formatted = formatTextByPunctuation(rawLine, mode);
-        if (formatted) appendTrackableText(div, formatted, collectedChars);
-        else div.textContent = " ";
-        fragment.appendChild(div);
+      renderStageContent(dom, {
+        titleText,
+        rawContent,
+        punctuationMode: state.appearance.punctuation,
+        trackChars,
+        onCharsCollected: (chars) => stageCursor.setCharEls(chars)
       });
-
-      dom.sutraContent.replaceChildren(fragment);
-      if (trackChars) stageCursor.setCharEls(collectedChars);
     }
 
     function renderStage() {
@@ -1756,7 +529,7 @@
       dom.stage.scrollLeft = 0;
     }
 
-    // --- 4. 控制台開關、分頁切換與舞台互動 ---
+    // --- 3. 控制台開關、分頁切換與舞台互動 ---
     let audioHost = null;
     let stageClickTimer = 0;
 
@@ -1765,23 +538,18 @@
       stageClickTimer = 0;
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach((btn) => btn.setAttribute("aria-selected", String(btn.dataset.tab === tabName)));
-      document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`));
-    }
-
     function openMenu(defaultTab = null) {
       cancelPendingStageClick();
       state.menuOpen = true;
-      dom.menuOverlay.classList.remove("hidden");
-      if (defaultTab) switchTab(defaultTab);
+      renderMenuVisibility(dom.menuOverlay, true);
+      if (defaultTab) renderActiveTab(defaultTab);
       audioHost?.wakeLoop();
     }
 
     function closeMenu() {
-      holdControllers.forEach((ctrl) => ctrl.cancel(false));
+      cancelAllHoldActions();
       state.menuOpen = false;
-      dom.menuOverlay.classList.add("hidden");
+      renderMenuVisibility(dom.menuOverlay, false);
       audioHost?.wakeLoop();
     }
 
@@ -1866,9 +634,9 @@
         showToast("目前瀏覽器視窗不支援切換全螢幕", "warn");
       }
     });
-    document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => renderActiveTab(btn.dataset.tab)));
 
-    // --- 5. 分頁 1：載入與組合拖放 ---
+    // --- 4. 分頁 1：載入與組合邏輯 ---
     function initTextsTab() {
       const feedbackEl = $("firestore-feedback");
       const sourceZoneEl = $("combo-source-zone");
@@ -1879,80 +647,35 @@
       const platterEl = $("combo-platter");
       const btnToEditor = $("btn-combo-to-editor");
 
-      function showFeedback(message, type = "info") {
-        feedbackEl.textContent = message;
-        feedbackEl.className = `mb-4 rounded-xl p-3.5 text-sm border ${type === "error" ? "ui-alert-error" : "ui-alert-warn"}`;
-        feedbackEl.classList.remove("hidden");
-      }
-
-      const hideFeedback = () => feedbackEl.classList.add("hidden");
       const buildCombinedText = () => state.comboItems.map((item) => `標題：${item.title}\n${item.content}`).join("\n\n");
 
       function updateComboControls() {
-        const count = state.comboItems.length;
-        comboCountEl.textContent = `${count} 段經文`;
-        comboTabBadgeEl.textContent = String(count);
-        comboTabBadgeEl.classList.toggle("hidden", count === 0);
-        btnToEditor.textContent = count > 0 || Boolean(state.selectedSourceDoc) ? "編輯" : "新增";
+        renderComboControls({
+          comboCountEl,
+          comboTabBadgeEl,
+          btnToEditor,
+          count: state.comboItems.length,
+          hasSelectedSourceDoc: Boolean(state.selectedSourceDoc)
+        });
       }
 
-      function renderComboPlatter() {
+      function syncComboPlatterUI() {
         updateComboControls();
-        if (state.comboItems.length === 0) {
-          platterEl.innerHTML = `<div class="combo-empty flex flex-col items-center justify-center text-center text-xs ui-muted select-none pointer-events-none gap-1">
-            <span>拖放左側文本在此組合</span><span class="text-[11px] opacity-75">後讀◀ ── 先讀</span>
-          </div>`;
-          return;
-        }
-
-        const fragment = document.createDocumentFragment();
-        state.comboItems.forEach((item, index) => {
-          const chip = document.createElement("div");
-          chip.draggable = true;
-          chip.dataset.comboIndex = String(index);
-          chip.className = "combo-chip relative rounded-xl border px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-grab active:cursor-grabbing transition select-none overflow-hidden";
-          chip.innerHTML = `<span class="text-xs font-medium ui-text truncate">${escapeHtml(item.title)}</span>
-            <button type="button" data-action="remove-combo" data-combo-index="${index}" title="移出組合" class="shrink-0 w-5 h-5 rounded-md text-xs flex items-center justify-center transition">×</button>`;
-          fragment.appendChild(chip);
-        });
-        platterEl.replaceChildren(fragment);
+        renderComboPlatter(platterEl, state.comboItems);
       }
 
-      function renderFirestoreList() {
-        const isMaster = state.activeSourceTab === "master";
-        const list = store.getDocs(state.activeSourceTab);
-        if (list.length === 0) {
-          listEl.innerHTML = `<div class="text-xs ui-muted text-center py-10 px-3">${isMaster ? "目前正本文庫尚無資料" : "目前雲端謄本尚無資料"}</div>`;
-          return;
-        }
-
-        const fragment = document.createDocumentFragment();
-        list.forEach((item) => {
-          const isCurrentStage = state.activeDoc.id === item.id && state.activeDoc.source === item.source;
-          const preview = String(item.content || "").replace(/^(?:標題|標|註)\s*[：:]\s*/gm, "").replace(/\s+/g, "").slice(0, 15);
-          const card = document.createElement("div");
-          card.draggable = true;
-          card.dataset.docId = item.id;
-          card.dataset.source = item.source;
-          card.className = `source-doc-card group rounded-xl border p-3 cursor-pointer transition select-none space-y-1 ${isCurrentStage ? "is-active" : ""}`;
-
-          const actionBtns = isMaster ? "" : `<div class="flex items-center gap-1 shrink-0">
-            ${renderHoldButton({ action: "promote-doc", variant: "btn-promote-hold", label: "存成正本", title: "按住超過 5 秒轉移至正本文庫", extraClass: "px-1.5 py-0.5" })}
-            ${renderHoldButton({ action: "delete-doc", variant: "btn-delete-hold", label: "刪除", title: "按住超過 3 秒刪除雲端謄本", extraClass: "px-1.5 py-0.5" })}
-          </div>`;
-
-          card.innerHTML = `<div class="flex items-center justify-between gap-2">
-            <h4 class="text-sm font-medium ui-text truncate">${escapeHtml(item.title)}</h4>${actionBtns}
-          </div><p class="text-xs ui-muted truncate">${escapeHtml(preview || "（空白內容）")}</p>`;
-          fragment.appendChild(card);
+      function syncFirestoreListUI() {
+        renderFirestoreList(listEl, {
+          list: store.getDocs(state.activeSourceTab),
+          isMaster: state.activeSourceTab === "master",
+          activeDoc: state.activeDoc
         });
-        listEl.replaceChildren(fragment);
       }
 
       function switchSourceTab(tab) {
         state.activeSourceTab = tab === "transcript" ? "transcript" : "master";
-        sourceTabsEl.querySelectorAll(".source-tab-btn").forEach((btn) => btn.setAttribute("aria-selected", String(btn.dataset.sourceTab === state.activeSourceTab)));
-        renderFirestoreList();
+        renderSourceTabSelection(sourceTabsEl, state.activeSourceTab);
+        syncFirestoreListUI();
       }
 
       function addDocToCombo(source, docId, insertIndex = state.comboItems.length) {
@@ -1960,21 +683,21 @@
         if (!found) return;
         const targetIdx = Math.max(0, Math.min(state.comboItems.length, insertIndex));
         state.comboItems.splice(targetIdx, 0, { id: found.id, title: found.title, content: found.content, source: found.source });
-        renderComboPlatter();
+        syncComboPlatterUI();
       }
 
       const loadTexts = ({ autoSelectDefault = false, silent = false } = {}) =>
         runCloudTask("讀取雲端經文", async () => {
-          hideFeedback();
+          hideTextsFeedback(feedbackEl);
           const { defaultDoc } = await store.loadCollections();
           if (defaultDoc && autoSelectDefault && (!state.activeDoc.rawContent || (state.activeDoc.id === defaultDoc.id && state.activeDoc.source === defaultDoc.source))) {
             setActiveDocument({ id: defaultDoc.id, title: defaultDoc.title, rawContent: defaultDoc.content, source: defaultDoc.source });
           }
-          renderFirestoreList();
+          syncFirestoreListUI();
         }, {
           silent,
-          onOffline() { if (!silent) showFeedback("尚未連線至 Firestore 資料庫", "error"); renderFirestoreList(); },
-          onError(err) { renderFirestoreList(); if (!silent) showFeedback(`讀取雲端經文失敗：${err.message || err}`, "error"); }
+          onOffline() { if (!silent) renderTextsFeedback(feedbackEl, "尚未連線至 Firestore 資料庫", "error"); syncFirestoreListUI(); },
+          onError(err) { syncFirestoreListUI(); if (!silent) renderTextsFeedback(feedbackEl, `讀取雲端經文失敗：${err.message || err}`, "error"); }
         });
 
       const saveTranscript = (rawTitle, rawContent, oldId = "") => {
@@ -1988,7 +711,7 @@
           });
           if (!ok) return "";
           await store.saveTranscript(cleanTitle, rawContent, oldId);
-          renderFirestoreList();
+          syncFirestoreListUI();
           showToast(`已儲存至雲端謄本：${cleanTitle}`, "success");
           return cleanTitle;
         }, { fallback: "" });
@@ -2002,7 +725,7 @@
             state.selectedSourceDoc = null;
             updateComboControls();
           }
-          renderFirestoreList();
+          syncFirestoreListUI();
           showToast(`已刪除雲端謄本：${docId}`, "success");
         });
 
@@ -2023,7 +746,7 @@
             state.activeDoc.source = "master";
           }
           if (state.editorEditingDocId === docId) state.editorEditingDocId = "";
-          renderFirestoreList();
+          syncFirestoreListUI();
           showToast(`已轉存至正本文庫：${cleanId}`, "success");
         });
       };
@@ -2059,7 +782,7 @@
         state.selectedSourceDoc = item;
         updateComboControls();
         setActiveDocument({ id: item.id, title: item.title, rawContent: item.content, source: item.source });
-        renderFirestoreList();
+        syncFirestoreListUI();
         closeMenu();
         showToast(`已載入「${item.title}」`, "success");
       });
@@ -2119,7 +842,7 @@
           if (toIdx !== -1) {
             const [moved] = state.comboItems.splice(dragPayload.index, 1);
             state.comboItems.splice(toIdx, 0, moved);
-            renderComboPlatter();
+            syncComboPlatterUI();
           }
         }
         dragPayload = null;
@@ -2132,7 +855,7 @@
         if (dragPayload?.kind === "combo") {
           e.preventDefault();
           state.comboItems.splice(dragPayload.index, 1);
-          renderComboPlatter();
+          syncComboPlatterUI();
           dragPayload = null;
         }
       });
@@ -2142,11 +865,11 @@
         const idx = Number(rmBtn?.dataset.comboIndex);
         if (rmBtn && Number.isFinite(idx)) {
           state.comboItems.splice(idx, 1);
-          renderComboPlatter();
+          syncComboPlatterUI();
         }
       });
 
-      $("btn-combo-clear").addEventListener("click", () => { state.comboItems = []; renderComboPlatter(); });
+      $("btn-combo-clear").addEventListener("click", () => { state.comboItems = []; syncComboPlatterUI(); });
       $("btn-combo-apply").addEventListener("click", () => {
         if (state.comboItems.length === 0) return showToast("請先將經文拖入組合區", "warn");
         const title = state.comboItems.map((i) => i.title).join("・");
@@ -2161,10 +884,10 @@
         else editorLayer.open({ title: "", content: "", docId: "", isBlank: true });
       });
 
-      return { renderFirestoreList, renderComboPlatter, loadTexts, saveTranscript };
+      return { syncFirestoreListUI, syncComboPlatterUI, loadTexts, saveTranscript };
     }
 
-    // --- 6. 分頁 2：字體與配色（dataset 自動同步控制項） ---
+    // --- 5. 分頁 2：字體與配色邏輯 ---
     function initAppearanceTab() {
       const presetListEl = $("style-preset-list");
       const sharedPanel = $("shared-style-panel");
@@ -2173,62 +896,37 @@
       const inputColor = $("input-shared-color");
       const valColor = $("val-shared-color");
       const punctOptions = $("punctuation-options");
-      const CSS_PREFIX = { title: "--title-", sutra: "--", note: "--note-" };
 
-      function syncSharedStyleControls() {
-        const isBg = state.activeStyleTarget === "bg";
-        const group = state.appearance.styles[state.activeStyleTarget] || state.appearance.styles.sutra;
-
-        labelColor.textContent = isBg ? "背景色" : "字色";
-        const colorHex = String((isBg ? state.appearance.bgColor : group.color) || "#e8dec8").toUpperCase();
-        inputColor.value = colorHex;
-        valColor.textContent = colorHex;
-        textOnlyControls.forEach((el) => el.classList.toggle("style-prop-disabled", isBg));
-
-        sharedPanel.querySelectorAll("[data-style-prop]").forEach((el) => {
-          const prop = el.dataset.styleProp;
-          if (prop !== "color") el.disabled = isBg;
-          if (isBg) return;
-          el.value = group[prop];
-          if (el.tagName === "SELECT" && !el.value && el.options.length > 0) el.selectedIndex = 0;
-          const valEl = el.dataset.valTarget && $(el.dataset.valTarget);
-          if (valEl) {
-            const dec = el.dataset.decimals;
-            valEl.textContent = `${dec ? Number(group[prop]).toFixed(Number(dec)) : group[prop]}${el.dataset.unit || ""}`;
-          }
+      function refreshSharedControlsUI() {
+        syncSharedStyleControls({
+          sharedPanel,
+          labelColor,
+          textOnlyControls,
+          inputColor,
+          valColor,
+          appearance: state.appearance,
+          activeStyleTarget: state.activeStyleTarget
         });
       }
 
       function selectStyleTarget(targetKey) {
         if (targetKey !== "bg" && !STYLE_GROUP_KEYS.includes(targetKey)) return;
         state.activeStyleTarget = targetKey;
-        dom.appearancePreviewBox.classList.toggle("preview-bg-active", targetKey === "bg");
-        dom.appearancePreviewBox.querySelectorAll("[data-style-target]").forEach((el) => el.classList.toggle("preview-line-active", el.dataset.styleTarget === targetKey));
-        syncSharedStyleControls();
+        renderStyleTargetSelection(dom.appearancePreviewBox, targetKey);
+        refreshSharedControlsUI();
       }
 
       function applyAppearance(save = true, { rerenderStage = false } = {}) {
-        const root = document.documentElement;
-        const ap = state.appearance;
-
-        root.style.setProperty("--bg-color", ap.bgColor);
-        STYLE_GROUP_KEYS.forEach((key) => {
-          const p = CSS_PREFIX[key];
-          const s = ap.styles[key];
-          root.style.setProperty(`${p}font-family`, s.font);
-          root.style.setProperty(`${p}font-weight`, String(s.weight));
-          root.style.setProperty(key === "sutra" ? "--text-color" : `${p}color`, s.color);
-          root.style.setProperty(`${p}font-size`, `${s.size}px`);
-          root.style.setProperty(`${p}letter-spacing`, `${s.letterSpacing}em`);
-          root.style.setProperty(`${p}line-height`, String(s.lineHeight));
+        applyAppearanceStyles({
+          appearance: state.appearance,
+          styleGroupKeys: STYLE_GROUP_KEYS,
+          punctOptions,
+          editorPunctHint: dom.editorPunctHint
         });
-
-        syncChoiceGroup(punctOptions, ap.punctuation);
-        dom.editorPunctHint.classList.toggle("hidden", ap.punctuation === "keep");
-        syncSharedStyleControls();
+        refreshSharedControlsUI();
         stageCursor.refreshPaddingCache();
         if (rerenderStage) renderStage();
-        if (save) store.saveLocalAppearance(ap);
+        if (save) store.saveLocalAppearance(state.appearance);
       }
 
       function applyStylePresetData(data, save = true) {
@@ -2238,38 +936,15 @@
         applyAppearance(save, { rerenderStage: state.appearance.punctuation !== prevPunct });
       }
 
-      function renderStylePresetList() {
+      function syncStylePresetListUI() {
         const allPresets = store.getPresets();
         if (!allPresets.some((p) => p.id === state.activePresetId)) state.activePresetId = "";
-        if (allPresets.length === 0) {
-          presetListEl.innerHTML = `<div class="text-xs ui-muted text-center py-10 px-3">目前沒有雲端樣式方案</div>`;
-          return;
-        }
-
-        const fragment = document.createDocumentFragment();
-        allPresets.forEach((preset, index) => {
-          const bgColor = preset.data?.bgColor || DEFAULT_APPEARANCE.bgColor;
-          const titleColor = preset.data?.styles?.title?.color || preset.data?.titleColor || DEFAULT_APPEARANCE.styles.title.color;
-          const isActive = state.activePresetId === preset.id;
-          const isProtected = store.isProtectedPreset(preset);
-
-          const card = document.createElement("div");
-          card.draggable = true;
-          card.dataset.presetId = preset.id;
-          card.dataset.presetIndex = String(index);
-          if (isProtected) card.dataset.protected = "true";
-          card.style.backgroundColor = bgColor;
-          card.style.color = titleColor;
-          card.className = `preset-card group rounded-xl border px-3 py-2.5 cursor-grab active:cursor-grabbing transition select-none flex items-center justify-between gap-2 ${
-            isActive ? "border-amber-400 ring-2 ring-amber-400/75 shadow-md" : "border-neutral-600/70 hover:border-amber-400/80"
-          }`;
-          card.innerHTML = `<div class="flex items-center gap-2 min-w-0">
-            <span class="opacity-55 group-hover:opacity-90 text-xs shrink-0 pointer-events-none" aria-hidden="true">⋮⋮</span>
-            <span class="text-sm font-medium truncate">${escapeHtml(preset.id)}</span>
-          </div>${isProtected ? "" : renderHoldButton({ action: "delete-preset", variant: "btn-delete-hold", label: "刪除", title: "按住超過 3 秒以刪除雲端樣式方案", extraClass: "shrink-0 px-2 py-0.5" })}`;
-          fragment.appendChild(card);
+        renderStylePresetList(presetListEl, {
+          presets: allPresets,
+          activePresetId: state.activePresetId,
+          defaultAppearance: DEFAULT_APPEARANCE,
+          isProtectedPreset: (preset) => store.isProtectedPreset(preset)
         });
-        presetListEl.replaceChildren(fragment);
       }
 
       const loadStylePresets = ({ autoApplyFirst = false, silent = false } = {}) =>
@@ -2279,8 +954,8 @@
             state.activePresetId = firstPreset.id;
             applyStylePresetData(firstPreset.data, false);
           }
-          renderStylePresetList();
-        }, { silent, onOffline: renderStylePresetList, onError: renderStylePresetList });
+          syncStylePresetListUI();
+        }, { silent, onOffline: syncStylePresetListUI, onError: syncStylePresetListUI });
 
       const saveStylePreset = (rawName) => {
         const cleanName = store.cleanDocId(rawName);
@@ -2293,7 +968,7 @@
           if (!ok) return;
           await store.saveStylePreset(cleanName, state.appearance, existingData);
           state.activePresetId = cleanName;
-          renderStylePresetList();
+          syncStylePresetListUI();
           showToast(`已儲存雲端樣式方案：${cleanName}`, "success");
         });
       };
@@ -2302,7 +977,7 @@
         runCloudTask("刪除樣式方案", async () => {
           if (!(await store.deleteStylePreset(presetId))) return;
           if (state.activePresetId === presetId) state.activePresetId = "";
-          renderStylePresetList();
+          syncStylePresetListUI();
           showToast(`已刪除雲端樣式方案：${presetId}`, "success");
         });
 
@@ -2349,7 +1024,7 @@
         if (!found) return;
         state.activePresetId = found.id;
         applyStylePresetData(found.data, true);
-        renderStylePresetList();
+        syncStylePresetListUI();
         showToast(`已套用樣式方案：${found.id}`, "success");
       });
 
@@ -2360,7 +1035,7 @@
         getItems: () => store.getPresets(),
         onReorder: (fromIdx, toIdx) => runCloudTask("排序同步雲端", async () => {
           if (await store.savePresetOrder(fromIdx, toIdx)) {
-            renderStylePresetList();
+            syncStylePresetListUI();
             showToast("已更新樣式方案排序", "success");
           }
         })
@@ -2398,10 +1073,10 @@
         }
       });
 
-      return { loadSavedAppearance, loadStylePresets, renderStylePresetList };
+      return { loadSavedAppearance, loadStylePresets, syncStylePresetListUI };
     }
 
-    // --- 7. 全螢幕編輯層與按住透視預覽 ---
+    // --- 6. 全螢幕編輯層與檔案匯入／匯出邏輯 ---
     function initEditorLayer() {
       const layerEl = $("fullscreen-editor-layer");
       const titleEl = $("editor-title");
@@ -2413,7 +1088,7 @@
 
       function setDirty(dirty) {
         state.editorDirty = Boolean(dirty);
-        dirtyDotEl.classList.toggle("hidden", !state.editorDirty);
+        renderEditorDirty(dirtyDotEl, state.editorDirty);
       }
 
       function startPeek() {
@@ -2422,13 +1097,13 @@
         const scrollRatio = contentEl.scrollLeft;
         renderStageWith(titleEl.value.trim(), contentEl.value, { trackChars: false });
         dom.stage.scrollLeft = scrollRatio;
-        layerEl.classList.add("editor-peeking");
+        renderEditorPeek(layerEl, true);
       }
 
       function stopPeek() {
         if (!state.editorPeeking) return;
         state.editorPeeking = false;
-        layerEl.classList.remove("editor-peeking");
+        renderEditorPeek(layerEl, false);
         renderStage();
       }
 
@@ -2437,16 +1112,21 @@
         state.editorOpen = true;
         state.editorPeeking = false;
         state.editorEditingDocId = docId || "";
-        titleEl.value = title;
-        contentEl.value = content;
         setDirty(false);
-
-        statusEl.textContent = docId ? `編輯雲端謄本：${docId}` : isBlank ? "新增空白謄本" : "編寫謄本";
-        dom.editorPunctHint.classList.toggle("hidden", state.appearance.punctuation === "keep");
-        drawerEl.classList.add("hidden");
-        capsuleEl.classList.remove("hidden", "capsule-faded");
-        layerEl.classList.remove("hidden", "editor-peeking");
-        setTimeout(() => (isBlank && !title ? titleEl : contentEl).focus(), 30);
+        renderEditorOpen({
+          layerEl,
+          titleEl,
+          contentEl,
+          capsuleEl,
+          drawerEl,
+          statusEl,
+          editorPunctHint: dom.editorPunctHint,
+          title,
+          content,
+          docId,
+          isBlank,
+          punctuationMode: state.appearance.punctuation
+        });
       }
 
       function close({ apply = false } = {}) {
@@ -2462,9 +1142,7 @@
           showToast("已套用至主投影畫面", "success");
         }
         state.editorOpen = false;
-        layerEl.classList.add("hidden");
-        capsuleEl.classList.add("hidden");
-        drawerEl.classList.add("hidden");
+        renderEditorClose({ layerEl, capsuleEl, drawerEl });
       }
 
       [titleEl, contentEl].forEach((el) => el.addEventListener("input", () => { setDirty(true); capsuleEl.classList.add("capsule-faded"); }));
@@ -2533,55 +1211,30 @@
       return { open, close, startPeek, stopPeek };
     }
 
-    // --- 8. 分頁 3：翻頁設定與聲控宿主串接（dataset 自動發現跳表與控制項） ---
+    // --- 7. 分頁 3：翻頁設定與聲控宿主串接 ---
     function initVoiceTab() {
       const tabVoiceEl = $("tab-voice");
       const statusBadgeEl = $("voice-status-badge");
       const btnToggle = $("btn-voice-toggle");
       const btnCalibrate = $("btn-voice-calibrate");
       const markStyleOptions = $("voice-mark-style-options");
-
-      const voiceGates = Object.fromEntries(
-        [...tabVoiceEl.querySelectorAll("[data-meter-gate]")].map((el) => [
-          el.dataset.meterGate,
-          { valEl: el.querySelector('[data-role="val"]'), barEl: el.querySelector('[data-role="bar"]'), ledEl: el.querySelector('[data-role="led"]') }
-        ])
-      );
+      const voiceGates = createVoiceGateMap(tabVoiceEl);
 
       function syncVoiceControls() {
-        tabVoiceEl.querySelectorAll("[data-voice-key]").forEach((input) => {
-          const val = state.voice[input.dataset.voiceKey];
-          input.value = val;
-          const valEl = input.dataset.valTarget && $(input.dataset.valTarget);
-          if (valEl) valEl.textContent = `${val}${input.dataset.unit || ""}`;
-        });
-        syncChoiceGroup(markStyleOptions, state.voice.markStyle);
+        renderVoiceControls({ tabVoiceEl, markStyleOptions, voiceState: state.voice });
         stageCursor.applyMarkClass();
         stageCursor.updateProgressUI();
       }
 
-      function updateVoiceStatusUI() {
-        const { listening, paused, calibrating } = state.voice;
-        dom.voiceTabDot.classList.toggle("hidden", !listening);
-        dom.voiceStageDot.classList.toggle("hidden", !listening);
-        dom.voiceStageDot.classList.toggle("is-paused", listening && paused);
-
-        const [statusText, statusClass] =
-          calibrating ? ["底噪校準中…", "ui-accent text-xs shrink-0"]
-          : listening && paused ? ["已暫停收音", "ui-muted text-xs shrink-0"]
-          : listening ? ["收音監聽中", "text-emerald-500 text-xs font-medium shrink-0"]
-          : ["待命中", "ui-muted text-xs shrink-0"];
-        statusBadgeEl.textContent = statusText;
-        statusBadgeEl.className = statusClass;
-
-        btnToggle.textContent = listening ? "停止麥克風跟讀" : "啟用麥克風跟讀";
-        btnToggle.classList.toggle("bg-red-600/90", listening);
-        btnToggle.classList.toggle("hover:bg-red-500", listening);
-        btnToggle.classList.toggle("bg-emerald-600/90", !listening);
-        btnToggle.classList.toggle("hover:bg-emerald-500", !listening);
-
-        btnCalibrate.disabled = calibrating;
-        btnCalibrate.textContent = calibrating ? "請保持靜默 2.5s…" : "環境底噪校準";
+      function syncVoiceStatusUI() {
+        renderVoiceStatus({
+          voiceTabDot: dom.voiceTabDot,
+          voiceStageDot: dom.voiceStageDot,
+          statusBadgeEl,
+          btnToggle,
+          btnCalibrate,
+          voiceState: state.voice
+        });
       }
 
       function saveVoiceSettings() {
@@ -2594,20 +1247,11 @@
         getParams: () => ({ volumeThreshold: state.voice.volumeThreshold, fricativeThreshold: state.voice.fricativeThreshold, cooldownMs: state.voice.cooldownMs }),
         canTrigger: () => !state.menuOpen && !state.editorOpen,
         shouldRenderMeters: () => state.menuOpen,
-        onMeters(meters) {
-          Object.entries(meters).forEach(([key, data]) => {
-            const gate = voiceGates[key];
-            if (gate) {
-              gate.valEl.textContent = String(data.value ?? 0);
-              gate.barEl.style.width = `${data.value ?? 0}%`;
-              gate.ledEl.classList.toggle("is-lit", Boolean(data.lit));
-            }
-          });
-        },
+        onMeters: (meters) => renderVoiceMeters(voiceGates, meters),
         onAdvance: () => stageCursor.advance(),
         onStateChange(next) {
           Object.assign(state.voice, next);
-          updateVoiceStatusUI();
+          syncVoiceStatusUI();
         },
         onCalibrateDone(suggested) {
           Object.assign(state.voice, suggested);
@@ -2628,7 +1272,7 @@
         if (VALID_MARK_STYLES.has(saved.markStyle)) state.voice.markStyle = saved.markStyle;
         else if (saved.markStyle === "underline") state.voice.markStyle = "none";
         syncVoiceControls();
-        updateVoiceStatusUI();
+        syncVoiceStatusUI();
       }
 
       btnToggle.addEventListener("click", async () => {
@@ -2668,7 +1312,7 @@
       return { audioHost: host, loadVoiceSettings };
     }
 
-    // --- 9. 模組實例化、全域鍵盤快捷鍵與啟動初始化 ---
+    // --- 8. 模組實例化、全域鍵盤快捷鍵與啟動初始化 ---
     const textsTab = initTextsTab();
     const appearanceTab = initAppearanceTab();
     const editorLayer = initEditorLayer();
@@ -2707,8 +1351,8 @@
       applyUiTheme(store.loadUiTheme(), false);
       appearanceTab.loadSavedAppearance();
       voiceTab.loadVoiceSettings();
-      textsTab.renderComboPlatter();
-      appearanceTab.renderStylePresetList();
+      textsTab.syncComboPlatterUI();
+      appearanceTab.syncStylePresetListUI();
 
       const cached = store.getCachedDefault();
       if (cached?.content && (cached.title === DEFAULT_PRELOAD_NAME || cached.id === DEFAULT_PRELOAD_NAME) && cached.source === DEFAULT_PRELOAD_SOURCE) {
