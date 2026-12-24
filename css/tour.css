@@ -1,0 +1,312 @@
+/* =====================================================================
+   PJ-sutra 導引式使用教學樣式表（css/tour.css）
+   ---------------------------------------------------------------------
+   1. 共用「使用教學」觸發按鈕（.ui-tour-btn 及其尺寸修飾類）
+   2. 導引覆蓋層、SVG 指標箭頭、聚光燈高光框、步驟說明卡與完成畫面
+   ===================================================================== */
+
+/* --- 共用「使用教學」按鈕（附單色問號圓圈圖標） --- */
+.ui-tour-btn {
+  --tour-icon-help: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M9.1 9.2a2.9 2.9 0 0 1 5.8.8c0 1.8-2.9 2.3-2.9 3.5'/%3E%3Ccircle cx='12' cy='17.2' r='1.2' fill='black' stroke='none'/%3E%3C/svg%3E");
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  background-color: #f59e0b;
+  color: #171717;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+.ui-tour-btn::before {
+  content: "";
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--tour-icon-help) center / contain no-repeat;
+  mask: var(--tour-icon-help) center / contain no-repeat;
+}
+.ui-tour-btn:hover {
+  background-color: #fbbf24;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+}
+.ui-tour-btn:active {
+  background-color: #d97706;
+  transform: scale(0.98);
+}
+.ui-tour-btn:focus-visible {
+  outline: 2px solid var(--ui-accent-border);
+  outline-offset: 2px;
+}
+
+/* 精簡尺寸：對齊控制台工具列與分頁標題列 */
+.ui-tour-btn-sm {
+  padding: 0.375rem 0.7rem;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+@media (min-width: 640px) {
+  .ui-tour-btn-sm { font-size: 0.875rem; line-height: 1.25rem; }
+}
+
+/* 膠囊尺寸：供 1:1 編輯層浮動工具列或舞台角落使用 */
+.ui-tour-btn-pill {
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* --- 導引層容器與層級（高於歡迎頁 z-[65] 與控制台 z-50） --- */
+#tour-root {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  writing-mode: horizontal-tb;
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#tour-root.hidden,
+#tour-root .tour-hidden {
+  display: none !important;
+}
+
+/* --- SVG 指標箭頭層 --- */
+#tour-arrow-svg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: visible;
+  animation: tour-arrow-bob 1.4s ease-in-out infinite;
+}
+@keyframes tour-arrow-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* --- 目標高光框與雙擊波紋 --- */
+#tour-spotlight {
+  position: fixed;
+  pointer-events: none;
+  border: 2.5px solid #fbbf24;
+  border-radius: 12px;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28), 0 0 20px rgba(251, 191, 36, 0.55);
+  transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+#tour-spotlight.is-dblclick-ring {
+  border-radius: 9999px;
+  background-color: rgba(245, 158, 11, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#tour-spotlight.is-dblclick-ring::before,
+#tour-spotlight.is-dblclick-ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid rgba(251, 191, 36, 0.85);
+  animation: tour-dblclick-ripple 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+#tour-spotlight.is-dblclick-ring::after {
+  animation-delay: 0.32s;
+}
+@keyframes tour-dblclick-ripple {
+  0% { transform: scale(0.82); opacity: 0.95; }
+  75% { transform: scale(1.75); opacity: 0; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+#tour-spotlight-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fbbf24;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  letter-spacing: 0.04em;
+}
+#tour-spotlight.is-nudge {
+  animation: tour-nudge-shake 0.36s ease;
+}
+@keyframes tour-nudge-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+/* --- 步驟說明浮動卡片（自動同步日／夜間語意變數） --- */
+#tour-card {
+  position: fixed;
+  pointer-events: auto;
+  width: min(330px, calc(100vw - 32px));
+  background-color: var(--ui-panel);
+  border: 1.5px solid var(--ui-accent-border);
+  color: var(--ui-text);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: top 0.2s ease, left 0.2s ease;
+}
+.tour-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tour-step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  background-color: var(--ui-accent-soft);
+  color: var(--ui-accent);
+  border: 1px solid var(--ui-accent-border);
+}
+.tour-abort-btn {
+  font-size: 11px;
+  color: var(--ui-muted);
+  background: transparent;
+  border: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.tour-abort-btn:hover {
+  background-color: var(--ui-btn);
+  color: var(--ui-text);
+}
+#tour-step-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ui-text);
+  line-height: 1.4;
+}
+#tour-step-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ui-text-secondary);
+  line-height: 1.6;
+}
+#tour-step-gate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: var(--ui-accent-soft);
+  color: var(--ui-accent);
+  border: 1px dashed var(--ui-accent-border);
+}
+#tour-step-gate::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  flex-shrink: 0;
+  animation: tour-gate-pulse 1.2s ease-in-out infinite;
+}
+@keyframes tour-gate-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+#tour-card-hint {
+  margin: 0;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: var(--ui-warn-bg);
+  border: 1px solid var(--ui-warn-border);
+  color: var(--ui-warn-text);
+}
+
+/* --- 全步驟完成畫面與「開始使用」按鈕 --- */
+#tour-complete-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: var(--ui-backdrop);
+  backdrop-filter: blur(4px);
+}
+.tour-complete-card {
+  width: min(380px, 100%);
+  background-color: var(--ui-panel);
+  border: 1px solid var(--ui-border-strong);
+  color: var(--ui-text);
+  border-radius: 18px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+.tour-complete-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background-color: rgba(16, 185, 129, 0.16);
+  border: 1.5px solid rgba(16, 185, 129, 0.65);
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#tour-complete-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ui-text);
+}
+#tour-complete-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ui-text-secondary);
+  line-height: 1.65;
+}
+#btn-tour-finish {
+  margin-top: 6px;
+  width: 100%;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  background-color: #f59e0b;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+#btn-tour-finish:hover { background-color: #fbbf24; }
+#btn-tour-finish:active { background-color: #d97706; transform: scale(0.99); }
